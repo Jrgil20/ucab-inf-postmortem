@@ -9,6 +9,7 @@ import {
   Settings,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { recapData } from "../data/recap";
 
 interface NavItem {
   to: string;
@@ -40,6 +41,10 @@ function handleSkipToContent(event: MouseEvent<HTMLAnchorElement>) {
 
 export function Layout() {
   const location = useLocation();
+  const hasGraduationMilestones = recapData.milestones.length > 0;
+  const primaryNav = PRIMARY_NAV.filter(
+    (item) => item.to !== "/cierre" || hasGraduationMilestones,
+  );
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -65,7 +70,7 @@ export function Layout() {
 
         <nav className="nav" aria-label="Secciones principales">
           <ol className="nav__list">
-            {PRIMARY_NAV.map((item, index) => {
+            {primaryNav.map((item, index) => {
               const Icon = item.icon;
               return (
                 <li key={item.to}>

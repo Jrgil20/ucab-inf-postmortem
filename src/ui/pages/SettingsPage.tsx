@@ -157,8 +157,8 @@ export function SettingsPage() {
             <dd>{stats.topicsTotal}</dd>
           </div>
           <div>
-            <dt>Hitos de egreso</dt>
-            <dd>{stats.milestonesTotal}</dd>
+            <dt>Planes de estudio</dt>
+            <dd>{recapData.studyPlans.length}</dd>
           </div>
           <div>
             <dt>Archivos de contenido</dt>

@@ -5,7 +5,7 @@ import {
   BookOpen,
   CheckCircle2,
   FileCheck2,
-  Flag,
+  GraduationCap,
   History,
   Layers,
   NotebookPen,
@@ -14,19 +14,16 @@ import { programsData } from "../../data/programs";
 import { recapData } from "../../data/recap";
 import { getProgramCoverage } from "../../domain/programSelectors";
 import {
-  getOpenMilestones,
   getOverviewStats,
   getPeriodCounts,
   getRecapSubjects,
+  getStudyPlans,
 } from "../../domain/selectors";
 import {
   countLabel,
-  formatIsoDate,
   periodCountsHint,
   programCoverageHint,
 } from "../format";
-import { MILESTONE_STATUS_META } from "../labels";
-import { Badge } from "../components/Badge";
 import { EmptyState } from "../components/EmptyState";
 import { PageHeader } from "../components/PageHeader";
 import { StatCard } from "../components/StatCard";
@@ -43,8 +40,8 @@ interface OpenItem {
 export function OverviewPage() {
   const data = recapData;
   const stats = getOverviewStats(data);
+  const plans = getStudyPlans(data);
   const programCoverage = getProgramCoverage(programsData);
-  const openMilestones = getOpenMilestones(data, 3);
   const recapSubjects = getRecapSubjects(data)
     .slice()
     .sort((a, b) => {
@@ -62,7 +59,8 @@ export function OverviewPage() {
   const unsummarized = stats.activeNotebooks - stats.summarizedNotebooks;
   const pendingDigitization = stats.activeNotebooks - stats.digitizationResolved;
   const pendingTopics = stats.topicsTotal - stats.topicsCompleted;
-  const periodHint = periodCountsHint(getPeriodCounts(data));
+  const periodCounts = getPeriodCounts(data);
+  const periodHint = periodCountsHint(periodCounts);
 
   const academicHint = countLabel(
     stats.gradedSubjects,
@@ -122,30 +120,12 @@ export function OverviewPage() {
     });
   }
 
-  if (stats.milestonesTotal === 0) {
-    openItems.push({
-      key: "milestones",
-      title: "Sin hitos de trayectoria registrados todavía",
-      detail: "TEG, etapa laboral y proyectos se organizan en Después de la carga",
-      to: "/cierre",
-      linkLabel: "Después de la carga",
-    });
-  } else if (stats.milestonesOpen > 0) {
-    openItems.push({
-      key: "milestones-open",
-      title: countLabel(stats.milestonesOpen, "hito abierto", "hitos abiertos"),
-      detail: `${stats.milestonesDone} de ${stats.milestonesTotal} hitos cumplidos`,
-      to: "/cierre",
-      linkLabel: "Después de la carga",
-    });
-  }
-
   return (
     <div className="page">
       <PageHeader
         eyebrow="Vistazo · Postmortem"
         title="Vistazo al postmortem"
-        description="Retrospectiva de la carga de Ingeniería Informática UCAB: histórico académico no oficial, análisis por materia, material de estudio e hitos siguientes. Todo se calcula con datos reales."
+        description="Retrospectiva de la carga de Ingeniería Informática UCAB: histórico académico no oficial, planes de estudio, análisis por materia, material de estudio y periodos. Todo se calcula con datos reales."
       />
 
       <section className="stat-grid stat-grid--six" aria-label="Resumen del postmortem">
@@ -188,13 +168,13 @@ export function OverviewPage() {
           }
         />
         <StatCard
-          icon={Flag}
-          label="Hitos de egreso"
-          value={stats.milestonesTotal}
+          icon={GraduationCap}
+          label="Planes de estudio"
+          value={plans.length}
           hint={
-            stats.milestonesTotal === 0
-              ? "Aún sin hitos registrados"
-              : `${stats.milestonesOpen} abiertos · ${stats.milestonesDone} cumplidos`
+            plans.length === 0
+              ? "Sin planes registrados"
+              : plans.map((plan) => plan.shortLabel).join(" · ")
           }
         />
       </section>
@@ -238,7 +218,7 @@ export function OverviewPage() {
 
         </div>
 
-        <aside className="overview-aside" aria-label="Pendientes y próximos hitos">
+        <aside className="overview-aside" aria-label="Pendientes y resumen de periodos">
           <section className="panel">
             <div className="section-head section-head--compact">
               <div>
@@ -250,8 +230,8 @@ export function OverviewPage() {
             {openItems.length === 0 ? (
               <EmptyState icon={CheckCircle2} title="Sin frentes abiertos con los datos actuales">
                 <p>
-                  Cuando registres materias, material de estudio o hitos, aquí aparecerá lo
-                  que falte por cerrar.
+                  Cuando registres materias o material de estudio, aquí aparecerá lo que
+                  falte por cerrar.
                 </p>
               </EmptyState>
             ) : (
@@ -276,44 +256,36 @@ export function OverviewPage() {
             )}
           </section>
 
-          <section className="panel">
+          <section className="panel" aria-labelledby="resumen-periodos">
             <div className="section-head section-head--compact">
               <div>
-                <p className="eyebrow">Después de la carga</p>
-                <h2>Próximos hitos</h2>
+                <p className="eyebrow">Histórico</p>
+                <h2 id="resumen-periodos">Periodos por tipo</h2>
               </div>
             </div>
-
-            {openMilestones.length === 0 ? (
-              <EmptyState icon={Flag} title="Sin hitos pendientes registrados">
-                <p>
-                  Los hitos de TEG, etapa laboral y proyectos se agrupan en{" "}
-                  <Link to="/cierre" className="text-link text-link--inline">
-                    Después de la carga
-                  </Link>
-                  .
-                </p>
-              </EmptyState>
-            ) : (
-              <ul className="milestone-mini-list">
-                {openMilestones.map((milestone) => {
-                  const status = MILESTONE_STATUS_META[milestone.status];
-                  return (
-                    <li key={milestone.id} className="milestone-mini">
-                      <div className="milestone-mini__top">
-                        <Badge tone={status.tone}>{status.label}</Badge>
-                        <span className="milestone-mini__date">
-                          {milestone.targetDate
-                            ? formatIsoDate(milestone.targetDate)
-                            : "Sin fecha objetivo"}
-                        </span>
-                      </div>
-                      <p className="milestone-mini__title">{milestone.title}</p>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
+            <dl className="data-grid period-summary-grid">
+              <div>
+                <dt>Semestrales</dt>
+                <dd>{periodCounts.semestrales}</dd>
+              </div>
+              <div>
+                <dt>Intensivos</dt>
+                <dd>{periodCounts.intensivos}</dd>
+              </div>
+              <div>
+                <dt>Pandemia</dt>
+                <dd>{periodCounts.pandemia}</dd>
+              </div>
+              <div>
+                <dt>Extensión</dt>
+                <dd>{periodCounts.extension}</dd>
+              </div>
+            </dl>
+            {periodCounts.pandemia > 0 ? (
+              <p className="panel-note">
+                Pandemia es un subconjunto de los periodos semestrales.
+              </p>
+            ) : null}
           </section>
         </aside>
       </div>

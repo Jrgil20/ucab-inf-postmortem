@@ -29,4 +29,23 @@ describe("OverviewPage", () => {
     expect(screen.getByRole("heading", { level: 3, name: "Cálculo Vectorial" })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 3, name: "Algoritmos y Programación I" })).toBeTruthy();
   });
+
+  it("sustituye los hitos de egreso por planes y resumen de periodos", () => {
+    render(
+      <MemoryRouter>
+        <OverviewPage />
+      </MemoryRouter>,
+    );
+
+    expect(screen.queryByText(/Hitos de egreso/i)).toBeNull();
+    expect(screen.queryByText(/Próximos hitos/i)).toBeNull();
+    expect(screen.queryByText(/Sin hitos/i)).toBeNull();
+
+    expect(screen.getByText("Planes de estudio")).toBeTruthy();
+    expect(screen.getByText("Periodos por tipo")).toBeTruthy();
+    expect(screen.getByText("Pandemia")).toBeTruthy();
+    expect(screen.getByText("Semestrales")).toBeTruthy();
+    expect(screen.getByText("Intensivos")).toBeTruthy();
+    expect(screen.getByText("Extensión")).toBeTruthy();
+  });
 });

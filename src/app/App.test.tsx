@@ -30,6 +30,7 @@ describe("skip link con HashRouter", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: /Periodos y histórico académico/i }),
     ).toBeTruthy();
+    expect(screen.queryByRole("link", { name: /Después de la carga/i })).toBeNull();
   });
 
   it("redirige el índice antiguo /materias a /periodos", async () => {
