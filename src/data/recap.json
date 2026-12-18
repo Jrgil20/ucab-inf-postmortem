@@ -1,0 +1,1854 @@
+{
+  "schemaVersion": 2,
+  "programId": "ucab-ing-informatica",
+  "academicRecord": {
+    "holder": "Jesús R. Gil Farías",
+    "source": "UCAB Record Académico UCAB (No es Oficial)",
+    "official": false,
+    "programLabel": "Ing. Informática CC PN8",
+    "school": "Ing. Informática",
+    "campus": "UCAB Montalbán",
+    "career": "en Informática PN8"
+  },
+  "periods": [
+    {
+      "id": "per_2019-2020_abr-ago",
+      "label": "Semestre Abr/Ago 2019-2020 PR",
+      "category": "pregrado",
+      "periodType": "semestral",
+      "studyPlanId": "plan_2015-2019",
+      "tags": [
+        "pandemia"
+      ],
+      "order": 1
+    },
+    {
+      "id": "per_2020-2021_oct-feb",
+      "label": "Semestre Oct/Feb 2020-2021 Pre",
+      "category": "pregrado",
+      "periodType": "semestral",
+      "studyPlanId": "plan_2015-2019",
+      "tags": [
+        "pandemia"
+      ],
+      "order": 2
+    },
+    {
+      "id": "per_2021-2022_oct-feb",
+      "label": "Semestre Oct/Feb 2021-2022 Pre",
+      "category": "pregrado",
+      "periodType": "semestral",
+      "studyPlanId": "plan_2015-2019",
+      "tags": [
+        "pandemia"
+      ],
+      "order": 3
+    },
+    {
+      "id": "per_2021-2022_abr-ago",
+      "label": "Semestre Abr/Ago 2021-2022 PR",
+      "category": "pregrado",
+      "periodType": "semestral",
+      "studyPlanId": "plan_2015-2019",
+      "order": 4
+    },
+    {
+      "id": "per_extension-2023",
+      "label": "Periodo Acad. Exten.Cursos2023",
+      "category": "extension",
+      "order": 5
+    },
+    {
+      "id": "per_2022-2023_sep-ene",
+      "label": "Semestre Sep/Ene 2022-2023 Pre",
+      "category": "pregrado",
+      "periodType": "semestral",
+      "studyPlanId": "plan_2022-sep",
+      "order": 6
+    },
+    {
+      "id": "per_2022-2023_mar-jul",
+      "label": "Semestre Mar/Jul 2022-2023 PR",
+      "category": "pregrado",
+      "periodType": "semestral",
+      "studyPlanId": "plan_2022-sep",
+      "order": 7
+    },
+    {
+      "id": "per_202415",
+      "code": "202415",
+      "label": "Sem Sep/Ene 23-24 Pre",
+      "category": "pregrado",
+      "periodType": "semestral",
+      "studyPlanId": "plan_202415",
+      "order": 8
+    },
+    {
+      "id": "per_202420",
+      "code": "202420",
+      "label": "Intensivo Feb 2024 PR",
+      "category": "pregrado",
+      "periodType": "intensivo",
+      "studyPlanId": "plan_202415",
+      "order": 9
+    },
+    {
+      "id": "per_202425",
+      "code": "202425",
+      "label": "Sem Mar/Jul 23-24 PR",
+      "category": "pregrado",
+      "periodType": "semestral",
+      "studyPlanId": "plan_202415",
+      "order": 10
+    },
+    {
+      "id": "per_202507",
+      "code": "202507",
+      "label": "Per. Acad. de Extensión",
+      "category": "extension",
+      "order": 11
+    },
+    {
+      "id": "per_202515",
+      "code": "202515",
+      "label": "Sem Sep/Ene 24-25 PR",
+      "category": "pregrado",
+      "periodType": "semestral",
+      "studyPlanId": "plan_202415",
+      "order": 12
+    },
+    {
+      "id": "per_202525",
+      "code": "202525",
+      "label": "Sem Mar/Jul 24-25 PR",
+      "category": "pregrado",
+      "periodType": "semestral",
+      "studyPlanId": "plan_202415",
+      "order": 13
+    },
+    {
+      "id": "per_202615",
+      "code": "202615",
+      "label": "Sem Sep/Ene 25-26 PR",
+      "category": "pregrado",
+      "periodType": "semestral",
+      "studyPlanId": "plan_202415",
+      "order": 14
+    },
+    {
+      "id": "per_202625",
+      "code": "202625",
+      "label": "Sem Mar/Jul 25-26 PR",
+      "category": "pregrado",
+      "periodType": "semestral",
+      "studyPlanId": "plan_202415",
+      "order": 15
+    },
+    {
+      "id": "per_202630",
+      "code": "202630",
+      "label": "Intensivo Ago-2026 PR",
+      "category": "pregrado",
+      "periodType": "intensivo",
+      "studyPlanId": "plan_202415",
+      "order": 16
+    },
+    {
+      "id": "per_202715",
+      "code": "202715",
+      "label": "Sem Sep/Ene 26-27 PR",
+      "category": "pregrado",
+      "periodType": "semestral",
+      "studyPlanId": "plan_202415-2026",
+      "order": 17
+    }
+  ],
+  "subjects": [
+    {
+      "id": "sub_comprension-produccion-textos",
+      "name": "Comprensión y Producción de Textos",
+      "code": "FING 00006",
+      "topics": []
+    },
+    {
+      "id": "sub_matematica-basica",
+      "name": "Matemática Básica",
+      "code": "FING 00018",
+      "topics": []
+    },
+    {
+      "id": "sub_introduccion-informatica",
+      "name": "Introducción a la Informática",
+      "code": "INFO 00020",
+      "topics": [],
+      "links": [
+        {
+          "label": "Pseudocode: fundamentos de lógica, algoritmos y pseudocódigo (PSeInt)",
+          "url": "https://github.com/Jrgil20/Pseudocode",
+          "kind": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sub_identidad-liderazgo-compromiso-i",
+      "name": "Identidad, Liderazgo y Compromiso I",
+      "code": "UCAB 00001",
+      "topics": []
+    },
+    {
+      "id": "sub_geometria-plana-trigonometria",
+      "name": "Geometría Plana y Trigonometría",
+      "code": "UCAB 00007",
+      "topics": []
+    },
+    {
+      "id": "sub_identidad-liderazgo-compromiso-ii",
+      "name": "Identidad, Liderazgo y Compromiso II",
+      "code": "UCAB 00002",
+      "topics": []
+    },
+    {
+      "id": "sub_fisica-general",
+      "name": "Física General",
+      "code": "FING 00011",
+      "topics": []
+    },
+    {
+      "id": "sub_algoritmos-programacion-i",
+      "name": "Algoritmos y Programación I",
+      "code": "INFO 00037",
+      "topics": [],
+      "links": [
+        {
+          "label": "AlgProg1: Juego de la Vida en Pascal (proyecto 2022)",
+          "url": "https://github.com/Jrgil20/AlgProg1",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Algoritmos y Programación 1: 7 retos de repaso semanal en Python",
+          "url": "https://github.com/Jrgil20/Algoritmos_y_Programacion1_kike",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Juego de la Vida de Conway recreado con IA (v0)",
+          "url": "https://github.com/Jrgil20/Conway-Game_v0",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Pascal_: ejercicios de lógica y algoritmos en Pascal",
+          "url": "https://github.com/Jrgil20/Pascal_",
+          "kind": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sub_logica-computacional",
+      "name": "Lógica Computacional",
+      "code": "INFO 00038",
+      "topics": []
+    },
+    {
+      "id": "sub_bases-para-emprender",
+      "name": "Bases para Emprender",
+      "code": "EXTE 20360",
+      "topics": []
+    },
+    {
+      "id": "sub_protocolo-academico-social",
+      "name": "Protocolo Académico, Social e Imagen del funcionario de Protocolo",
+      "code": "RRHH RR039",
+      "topics": []
+    },
+    {
+      "id": "sub_calculo-i",
+      "name": "Cálculo I",
+      "code": "FING 00001",
+      "topics": []
+    },
+    {
+      "id": "sub_calculo-ii",
+      "name": "Cálculo II",
+      "code": "FING 00002",
+      "topics": []
+    },
+    {
+      "id": "sub_matematicas-discretas",
+      "name": "Matemáticas Discretas",
+      "code": "INFO 00060",
+      "topics": []
+    },
+    {
+      "id": "sub_algoritmos-programacion-ii",
+      "name": "Algoritmos y Programación II",
+      "code": "INFO 00061",
+      "topics": [],
+      "links": [
+        {
+          "label": "Centro de Estudiantes: proyecto en C (Mar/Jul 2022-2023)",
+          "url": "https://github.com/Jrgil20/Proyecto_AlgProgram2",
+          "kind": "repositorio"
+        },
+        {
+          "label": "C_: ejercicios de programación en C++",
+          "url": "https://github.com/Jrgil20/C_",
+          "kind": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sub_innovacion-emprendimiento",
+      "name": "Innovación y Emprendimiento",
+      "code": "UCAB 00008",
+      "topics": []
+    },
+    {
+      "id": "sub_contabilidad-financiera",
+      "name": "Contabilidad Financiera",
+      "code": "FACE 00024",
+      "topics": []
+    },
+    {
+      "id": "sub_algebra-lineal",
+      "name": "Álgebra Lineal",
+      "code": "FING 02001",
+      "topics": [
+        {
+          "id": "top_algebra-lineal_numeros-complejos",
+          "title": "Números complejos",
+          "status": "en_proceso",
+          "summary": "Definición axiomática, operaciones y propiedades; interpretación geométrica; módulo y conjugado; plano complejo; formas binomial, polar y exponencial; potencias y raíces con fórmula de De Moivre; lugares geométricos, conjuntos y regiones.",
+          "contentRef": {
+            "format": "markdown",
+            "ref": "topics/algebra-lineal/numeros-complejos.md"
+          }
+        },
+        {
+          "id": "top_algebra-lineal_matrices-determinantes",
+          "title": "Matrices y determinantes",
+          "status": "en_proceso",
+          "summary": "Álgebra de matrices (suma, multiplicación por escalares, producto y trasposición); operaciones elementales por filas, forma escalonada y rango; determinantes, propiedades y cálculo por cofactores; inversa de matrices y método de Gauss-Jordan. Tema priorizado para el cierre de la materia.",
+          "contentRef": {
+            "format": "markdown",
+            "ref": "topics/algebra-lineal/matrices-y-determinantes.md"
+          }
+        },
+        {
+          "id": "top_algebra-lineal_sistemas-ecuaciones",
+          "title": "Sistemas de ecuaciones lineales",
+          "status": "en_proceso",
+          "summary": "Sistemas de ecuaciones lineales y teorema de Rouché–[Frobenius/Capelli]; en la planificación aparece junto con la inversión de matrices por Gauss-Jordan. El nombre del teorema quedó cortado en la transcripción.",
+          "contentRef": {
+            "format": "markdown",
+            "ref": "topics/algebra-lineal/sistemas-de-ecuaciones-lineales.md"
+          }
+        },
+        {
+          "id": "top_algebra-lineal_espacios-vectoriales",
+          "title": "Espacios vectoriales",
+          "status": "en_proceso",
+          "summary": "Definición de espacios vectoriales; vectores linealmente dependientes e independientes; subespacios generados; base y dimensión de un espacio vectorial.",
+          "contentRef": {
+            "format": "markdown",
+            "ref": "topics/algebra-lineal/espacios-vectoriales.md"
+          }
+        },
+        {
+          "id": "top_algebra-lineal_transformaciones-lineales",
+          "title": "Transformaciones lineales",
+          "status": "en_proceso",
+          "summary": "Definición y propiedades; núcleo e imagen de una transformación lineal; nulidad, rango y teorema de la dimensión.",
+          "contentRef": {
+            "format": "markdown",
+            "ref": "topics/algebra-lineal/transformaciones-lineales.md"
+          }
+        },
+        {
+          "id": "top_algebra-lineal_valores-vectores-propios",
+          "title": "Valores y vectores propios",
+          "status": "en_proceso",
+          "summary": "Valores y vectores propios de una matriz; polinomio característico; diagonalización de matrices; potencia de matrices. Aparece en la planificación semanal (semana 10), aunque no en la lista literal de contenido general de la hoja 1.",
+          "contentRef": {
+            "format": "markdown",
+            "ref": "topics/algebra-lineal/valores-y-vectores-propios.md"
+          }
+        },
+        {
+          "id": "top_algebra-lineal_producto-interno",
+          "title": "Espacios con producto interno",
+          "status": "en_proceso",
+          "summary": "Definición de producto interno; ortogonalidad y norma; bases ortogonales; matriz ortogonal; ortogonalización de Gram–Schmidt. Aparece en la planificación semanal (semana 11), aunque no en la lista literal de contenido general de la hoja 1.",
+          "contentRef": {
+            "format": "markdown",
+            "ref": "topics/algebra-lineal/espacios-con-producto-interno.md"
+          }
+        },
+        {
+          "id": "top_algebra-lineal_geometria-espacio",
+          "title": "Vectores y geometría del espacio",
+          "status": "en_proceso",
+          "summary": "Tema de la semana 12 de la planificación, sin desglose de subtemas en la transcripción visible. En la lista general de la hoja 1 aparece como «Vector y geometria del espacio».",
+          "contentRef": {
+            "format": "markdown",
+            "ref": "topics/algebra-lineal/vectores-y-geometria-del-espacio.md"
+          }
+        },
+        {
+          "id": "top_algebra-lineal_rectas-planos-esferas",
+          "title": "Ecuaciones de rectas y planos. Esferas",
+          "status": "en_proceso",
+          "summary": "Ecuaciones de rectas y planos (semanas 13–14, con contenido parcialmente cortado en la transcripción). Las esferas figuran en el contenido general, pero no aparecen en las semanas visibles 1–13; probablemente estaban en la parte recortada.",
+          "contentRef": {
+            "format": "markdown",
+            "ref": "topics/algebra-lineal/ecuaciones-de-rectas-planos-y-esferas.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sub_ecuaciones-diferenciales-ordinarias",
+      "name": "Ecuaciones Diferenciales Ordinarias",
+      "code": "FING 02006",
+      "topics": []
+    },
+    {
+      "id": "sub_programacion-orientada-objetos",
+      "name": "Programación Orientada a Objetos",
+      "code": "INFO 02003",
+      "topics": [],
+      "links": [
+        {
+          "label": "POO Laboratorio Evaluado: gestión de medicamentos en Java MVC",
+          "url": "https://github.com/Jrgil20/POO_LaboratorioEvaluado",
+          "kind": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sub_organizacion-computador",
+      "name": "Organización del Computador",
+      "code": "INFO 02005",
+      "topics": [],
+      "links": [
+        {
+          "label": "Assembly-NASM: ensamblador NASM en Linux x86",
+          "url": "https://github.com/Jrgil20/Assembly-NASM",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Calculadora en ensamblador NASM x86",
+          "url": "https://github.com/Jrgil20/Assembler-Calculator",
+          "kind": "repositorio"
+        },
+        {
+          "label": "nasm_logic: ejemplos y práctica de NASM de 32 bits",
+          "url": "https://github.com/Jrgil20/nasm_logic",
+          "kind": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sub_sistemas-informacion",
+      "name": "Sistemas de Información",
+      "code": "INFO 2T204",
+      "topics": []
+    },
+    {
+      "id": "sub_principios-marketing",
+      "name": "Principios de Marketing",
+      "code": "INFO 2T350",
+      "topics": []
+    },
+    {
+      "id": "sub_ecologia-ambiente-sustentabilidad",
+      "name": "Ecología, Ambiente y Sustentabilidad",
+      "code": "UCAB 00003",
+      "topics": []
+    },
+    {
+      "id": "sub_calculo-vectorial",
+      "name": "Cálculo Vectorial",
+      "code": "FING 02005",
+      "topics": [
+        {
+          "id": "top_calculo-vectorial_coordenadas-r3-funciones-vectoriales",
+          "title": "Coordenadas en R³ y funciones vectoriales",
+          "status": "en_proceso",
+          "summary": "Sistema de coordenadas rectangulares en R³; punto frente a vector geométrico; funciones vectoriales de una variable: definición, dominio, derivada, límite y continuidad; noción de curva en R³ y recta tangente.",
+          "contentRef": {
+            "format": "markdown",
+            "ref": "topics/calculo-vectorial/coordenadas-r3-y-funciones-vectoriales.md"
+          }
+        },
+        {
+          "id": "top_calculo-vectorial_curvas-frenet-serret",
+          "title": "Curvas en R³: Frenet-Serret, curvatura y torsión",
+          "status": "en_proceso",
+          "summary": "Triedro de Frenet-Serret; planos osculador, normal y rectificante; curvatura y torsión.",
+          "contentRef": {
+            "format": "markdown",
+            "ref": "topics/calculo-vectorial/curvas-frenet-serret.md"
+          }
+        },
+        {
+          "id": "top_calculo-vectorial_funciones-varias-variables",
+          "title": "Funciones de varias variables y derivadas parciales",
+          "status": "en_proceso",
+          "summary": "Definición, dominio, límite y continuidad; diferencia entre incremento, derivadas parciales y diferencial total; derivadas parciales de primer orden y diagrama de árbol.",
+          "contentRef": {
+            "format": "markdown",
+            "ref": "topics/calculo-vectorial/funciones-de-varias-variables.md"
+          }
+        },
+        {
+          "id": "top_calculo-vectorial_derivada-direccional-optimizacion",
+          "title": "Derivada direccional, gradiente y optimización",
+          "status": "en_proceso",
+          "summary": "Derivada direccional y gradiente; aplicaciones (recta normal, plano tangente y recta tangente); puntos críticos con Hessiano; optimización con multiplicadores de Lagrange. El temario ubica aquí el alcance del Parcial 1 y del Parcial 2.",
+          "contentRef": {
+            "format": "markdown",
+            "ref": "topics/calculo-vectorial/derivada-direccional-gradiente-optimizacion.md"
+          }
+        },
+        {
+          "id": "top_calculo-vectorial_polares-cuadricas-integracion-multiple",
+          "title": "Coordenadas polares, superficies cuádricas e integración múltiple",
+          "status": "en_proceso",
+          "summary": "Coordenadas polares y superficies cuádricas; integración múltiple (noción, dominio y orden de integración); integrales dobles para áreas de superficies planas y alabeadas; integrales triples para volúmenes. Alcance del Parcial 3.",
+          "contentRef": {
+            "format": "markdown",
+            "ref": "topics/calculo-vectorial/polares-cuadricas-e-integracion-multiple.md"
+          }
+        },
+        {
+          "id": "top_calculo-vectorial_campos-vectoriales-integrales",
+          "title": "Campos vectoriales, integrales de línea y de superficie",
+          "status": "en_proceso",
+          "summary": "Campo vectorial; integrales de línea; campo conservativo; integral de superficie. Base del alcance del Parcial 4.",
+          "contentRef": {
+            "format": "markdown",
+            "ref": "topics/calculo-vectorial/campos-vectoriales-e-integrales.md"
+          }
+        },
+        {
+          "id": "top_calculo-vectorial_teoremas-green-stokes-gauss",
+          "title": "Teoremas de Green, Stokes y Gauss",
+          "status": "en_proceso",
+          "summary": "Teorema de Green, teorema de Stokes y teorema de Gauss. En la hoja, el Teorema de Gauss tiene la anotación manuscrita «No va» junto al miércoles de la semana 5.",
+          "contentRef": {
+            "format": "markdown",
+            "ref": "topics/calculo-vectorial/teoremas-green-stokes-gauss.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sub_probabilidad-estadistica",
+      "name": "Probabilidad y Estadística",
+      "code": "FING 02011",
+      "topics": []
+    },
+    {
+      "id": "sub_laboratorio-fisica",
+      "name": "Laboratorio de Física",
+      "code": "FING 02013",
+      "topics": []
+    },
+    {
+      "id": "sub_ingenieria-economica",
+      "name": "Ingeniería Económica",
+      "code": "FING 02016",
+      "topics": []
+    },
+    {
+      "id": "sub_programacion-orientada-web",
+      "name": "Programación Orientada a la Web",
+      "code": "INFO 02006",
+      "topics": [],
+      "links": [
+        {
+          "label": "ucab-pow-sveltekit: proyecto SvelteKit y TypeScript (POW 2024-15)",
+          "url": "https://github.com/Jrgil20/ucab-pow-sveltekit",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Parcial 202425: Piedra, Papel o Tijera en HTML, CSS y JavaScript",
+          "url": "https://github.com/Jrgil20/Parcial-202425-JRG",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Barra Azul: taller de Programación Orientada a la Web",
+          "url": "https://github.com/Jrgil20/Barra_Azul",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Cinex-Unidos: taller de front-end, butacas y WebSockets",
+          "url": "https://github.com/Jrgil20/Cinex-Unidos",
+          "kind": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sub_ingenieria-software",
+      "name": "Ingeniería de Software",
+      "code": "INFO 02007",
+      "topics": [],
+      "links": [
+        {
+          "label": "ReserveHoy: sistema de reservas en línea (proyecto de equipo)",
+          "url": "https://github.com/Jrgil20/ReserveHoy",
+          "kind": "repositorio"
+        },
+        {
+          "label": "TriUnityHR: sistema de gestión de RRHH en Java MVC",
+          "url": "https://github.com/Jrgil20/TriUnityHR",
+          "kind": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sub_interaccion-humano-computador",
+      "name": "Interacción Humano-Computador",
+      "code": "INFO 02008",
+      "topics": []
+    },
+    {
+      "id": "sub_desarrollo-blockchain-web3",
+      "name": "Desarrollo Blockchain y Web3",
+      "code": "DIPL H7001",
+      "topics": [],
+      "links": [
+        {
+          "label": "Diplomado Blockchain: clase práctica 1 (contratos Solidity)",
+          "url": "https://github.com/Jrgil20/DiplomadoBlockchain_ClasePractica1",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Workshop Avalanche Bootcamp 2025: contratos Solidity",
+          "url": "https://github.com/Jrgil20/WorkshoopAvalancheBootcamp2025",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Workshop Chainlink: contratos y documentación",
+          "url": "https://github.com/Jrgil20/Chainlink_Workshop",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Workshop Arbitrum: Hardhat y contratos Solidity",
+          "url": "https://github.com/Jrgil20/Arbitrum_Workshop",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Guía para desplegar una Orbit Chain de Arbitrum",
+          "url": "https://github.com/Jrgil20/Deploy-an-Orbit-Chain",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Bitcoin Core: notas y Dockerfile",
+          "url": "https://github.com/Jrgil20/Bitcoin_Core",
+          "kind": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sub_sistemas-operativos",
+      "name": "Sistemas Operativos",
+      "code": "INFO 02010",
+      "topics": [],
+      "links": [
+        {
+          "label": "S.O. Tarea 1: procesos, hilos y barreras en C",
+          "url": "https://github.com/Jrgil20/S.O.Tarea1-Procesos",
+          "kind": "repositorio"
+        },
+        {
+          "label": "S.O. Tarea 2: sincronización, IPC y señales en C",
+          "url": "https://github.com/Jrgil20/S.O.Tarea2-Sincronizacion",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Seguridad en sistemas operativos: notas de protección y amenazas",
+          "url": "https://github.com/Jrgil20/Security_in_OperatingSystems",
+          "kind": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sub_topicos-especiales-programacion",
+      "name": "Tópicos Especiales de Programación",
+      "code": "INFO 02011",
+      "topics": [],
+      "links": [
+        {
+          "label": "Proyecto TEP 202515 (sección 16012, grupo 1): integración de APIs",
+          "url": "https://github.com/Jrgil20/TEP_Proyecto_202515-16012_G1",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Material del curso TEP: sistemas de tipos, genéricos y asincronía",
+          "url": "https://github.com/Jrgil20/Topicos_especiales_de_programacion",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Guía paso a paso: API REST con Node.js, Express y MongoDB (TEP)",
+          "url": "https://github.com/Jrgil20/APiREST_Guide_TEP",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Borrador del proyecto TEP 202515",
+          "url": "https://github.com/Jrgil20/-draft_TEP-project",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Vault UCAB — Semestre 5: Tópicos Especiales de Programación (5 clases)",
+          "url": "https://github.com/Jrgil20/UCAB/tree/main/Semestres/Semestre5/T%C3%B3picos%20Especiales%20de%20Programaci%C3%B3n",
+          "kind": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sub_sistemas-bases-datos",
+      "name": "Sistemas de Bases de Datos",
+      "code": "INFO 02012",
+      "topics": [],
+      "links": [
+        {
+          "label": "SBD_G9: proyecto de Sistemas de Bases de Datos (Sep24-Ene25, grupo 9)",
+          "url": "https://github.com/Jrgil20/SBD_G9",
+          "kind": "repositorio"
+        },
+        {
+          "label": "ValProyecto: diseño ER y SQL para museo y RRHH (SBD 202525)",
+          "url": "https://github.com/Jrgil20/ValProyecto",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Vault UCAB — Semestre 5: Sistemas de Bases de Datos (documentos de referencia)",
+          "url": "https://github.com/Jrgil20/UCAB/tree/main/Semestres/Semestre5/Sistemas%20de%20Bases%20de%20Datos",
+          "kind": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sub_gestion-proyectos-software",
+      "name": "Gestión de Proyectos de Software",
+      "code": "INFO 02013",
+      "topics": [],
+      "links": [
+        {
+          "label": "Vault UCAB — Semestre 5: Gestión de Proyectos de Software (lecturas y EDT)",
+          "url": "https://github.com/Jrgil20/UCAB/tree/main/Semestres/Semestre5/Gesti%C3%B3n%20de%20Proyectos%20de%20Software",
+          "kind": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sub_electricidad-magnetismo",
+      "name": "Electricidad y Magnetismo",
+      "code": "FING 02007",
+      "topics": [],
+      "links": [
+        {
+          "label": "Analizador de circuitos con leyes de Kirchhoff (React y Konva)",
+          "url": "https://github.com/Jrgil20/Kirchhoff",
+          "kind": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sub_redes-comunicacion-datos",
+      "name": "Redes de Comunicación de Datos",
+      "code": "INFO 02016",
+      "topics": [],
+      "links": [
+        {
+          "label": "RCD Práctica 9: sockets TCP en C (servidor y cliente)",
+          "url": "https://github.com/Jrgil20/RCD_practica9",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Proyecto de Redes: monitoreo y telemetría con MQTT y Telegram",
+          "url": "https://github.com/Jrgil20/MQTT-ProyectoRedes",
+          "kind": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sub_topicos-especiales-gestion-datos",
+      "name": "Tópicos Especiales para la Gestión de Datos",
+      "code": "INFO 02017",
+      "topics": [],
+      "links": [
+        {
+          "label": "TEGD Práctica 3: backup y restore de PostgreSQL",
+          "url": "https://github.com/Jrgil20/TEGD_Practica3",
+          "kind": "repositorio"
+        },
+        {
+          "label": "TEGD Práctica 4: bases de datos distribuidas con fragmentación horizontal",
+          "url": "https://github.com/Jrgil20/TEGD_Practica4",
+          "kind": "repositorio"
+        },
+        {
+          "label": "ETL de sentimientos de la Vinotinto (Twitter, Azure AI, Supabase)",
+          "url": "https://github.com/Jrgil20/ETL_pipeline_vinotinto-sentiment",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Orquestador ETL: panel web para el pipeline de sentimientos",
+          "url": "https://github.com/Jrgil20/Orquestador_ETL",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Agente analizador de sentimientos (Azure AI Foundry y OpenAI)",
+          "url": "https://github.com/Jrgil20/AgenteAnalizadorSentimientos",
+          "kind": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sub_ingenieria-requisitos",
+      "name": "Ingeniería de Requisitos",
+      "code": "INFO 02018",
+      "topics": []
+    },
+    {
+      "id": "sub_aseguramiento-calidad-software",
+      "name": "Aseguramiento de la Calidad del Software",
+      "code": "INFO 02019",
+      "topics": [],
+      "links": [
+        {
+          "label": "Vault UCAB — Semestre 6: Aseguramiento de la Calidad del Software (Actividad 1)",
+          "url": "https://github.com/Jrgil20/UCAB/tree/main/Semestres/Semestre6/Aseguramiento%20de%20la%20Calidad%20del%20Software",
+          "kind": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sub_etica-profesional",
+      "name": "Ética Profesional",
+      "code": "FING 02014",
+      "topics": []
+    },
+    {
+      "id": "sub_ingles-i",
+      "name": "Inglés I",
+      "code": "INFO 02014",
+      "topics": []
+    },
+    {
+      "id": "sub_ciberseguridad",
+      "name": "Ciberseguridad",
+      "code": "INFO 02023",
+      "topics": [],
+      "links": [
+        {
+          "label": "Prácticas de Ciberseguridad: análisis web, contraseñas, criptografía y exploración",
+          "url": "https://github.com/Jrgil20/PracticasCiberSeguridad",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Keylogger educativo para Linux X11 (demostración de vulnerabilidad)",
+          "url": "https://github.com/Jrgil20/KeyloggerEducativoParaLinuxX11",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Clicker payload delivery service: PoC de entrega de malware e ingeniería social",
+          "url": "https://github.com/Jrgil20/Clicker_payload-delivery-service",
+          "kind": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sub_inteligencia-negocios",
+      "name": "Inteligencia de Negocios",
+      "code": "INFO 02024",
+      "topics": [],
+      "links": [
+        {
+          "label": "Proyecto BI Stands: ETL, data warehouse y análisis para alquiler de stands",
+          "url": "https://github.com/Jrgil20/Proyecto-BI-Stands",
+          "kind": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sub_metodos-numericos",
+      "name": "Métodos Numéricos",
+      "code": "FING 02010",
+      "topics": [],
+      "links": [
+        {
+          "label": "Métodos Numéricos: algoritmos en MATLAB/Octave (raíces, sistemas, interpolación)",
+          "url": "https://github.com/Jrgil20/Numerical_methods",
+          "kind": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sub_inteligencia-artificial-aprendizaje-automatico",
+      "name": "Inteligencia Artificial: Aprendizaje Automático",
+      "code": "INFO 02020",
+      "topics": [],
+      "links": [
+        {
+          "label": "IA-AprendizajeAutomatico_Labs: laboratorios de ML y Deep Learning (MLP, CNN, Seq2Seq)",
+          "url": "https://github.com/Jrgil20/IA-AprendizajeAutomatico_Labs",
+          "kind": "repositorio"
+        },
+        {
+          "label": "IA-AprendizajeAutomatico: prácticas de clasificación con scikit-learn y MNIST",
+          "url": "https://github.com/Jrgil20/IA-AprendizajeAutomatico",
+          "kind": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sub_ingles-ii",
+      "name": "Inglés II",
+      "code": "INFO 02021",
+      "topics": []
+    },
+    {
+      "id": "sub_desarrollo-software",
+      "name": "Desarrollo de Software",
+      "code": "INFO 02025",
+      "topics": [],
+      "links": [
+        {
+          "label": "Vault Obsidian: notas, ejercicios y recursos de Desarrollo de Software",
+          "url": "https://github.com/Jrgil20/Obsidian_Desarrollo-de-software",
+          "kind": "repositorio"
+        },
+        {
+          "label": "DesarrolloDeSoftware: notas de SOLID, patrones GoF y estrategias de construcción",
+          "url": "https://github.com/Jrgil20/DesarrolloDeSoftware",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Event Management Platform Practices: DDD, hexagonal, RabbitMQ, Keycloak y SignalR (UCAB DS 2025)",
+          "url": "https://github.com/Jrgil20/event-management-platform-practices",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Design-Pattern: 23 patrones GoF en TypeScript y Pattern Quest",
+          "url": "https://github.com/Jrgil20/Design-Pattern",
+          "kind": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sub_computacion-nube",
+      "name": "Computación en la Nube",
+      "code": "INFO 02028",
+      "topics": [],
+      "links": [
+        {
+          "label": "compuNube_Labs: laboratorios de computación en la nube (Docker, backup y Linux)",
+          "url": "https://github.com/Jrgil20/compuNube_Labs",
+          "kind": "repositorio"
+        },
+        {
+          "label": "CompuNube Lab 4: alta disponibilidad",
+          "url": "https://github.com/Jrgil20/CompuNubeLAb_4-HighAvailability",
+          "kind": "repositorio"
+        },
+        {
+          "label": "CompuNube Lab: sistemas distribuidos con Docker Compose y NGINX",
+          "url": "https://github.com/Jrgil20/CompuNubeLAb_SistemasDistribuidores",
+          "kind": "repositorio"
+        },
+        {
+          "label": "TechCorp SSO Demo: SSO con Keycloak y OIDC entre dos aplicaciones Express",
+          "url": "https://github.com/Jrgil20/techcorp-sso-demo",
+          "kind": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sub_arquitecturas-empresariales",
+      "name": "Arquitecturas Empresariales",
+      "code": "INFO 02029",
+      "topics": []
+    },
+    {
+      "id": "sub_curso-trabajo-grado",
+      "name": "Curso de Trabajo de Grado",
+      "code": "INFO IILCT",
+      "topics": []
+    },
+    {
+      "id": "sub_arquitectura-computador-aplicada",
+      "name": "Arquitectura del Computador Aplicada",
+      "code": "INFO 02015",
+      "topics": [],
+      "links": [
+        {
+          "label": "Monitor de cadena de frío con ESP32-S3 (proyecto de Arquitectura del Computador Aplicada)",
+          "url": "https://github.com/Jrgil20/watchdog-cadena-frio",
+          "kind": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sub_investigacion-operaciones",
+      "name": "Investigación de Operaciones",
+      "code": "INFO 02022",
+      "topics": [],
+      "links": [
+        {
+          "label": "simio-agent-toolkit: mini-MCP, CLI y guías para operar Simio 20.290",
+          "url": "https://github.com/Jrgil20/simio-agent-toolkit",
+          "kind": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sub_ingles-tecnico",
+      "name": "Inglés Técnico",
+      "code": "INFO 02026",
+      "topics": []
+    },
+    {
+      "id": "sub_evaluacion-sistemas-informaticos",
+      "name": "Evaluación de Sistemas Informáticos",
+      "code": "INFO 02027",
+      "topics": [],
+      "links": [
+        {
+          "label": "Evaluación comparativa de algoritmos de ordenamiento con ANOVA y pruebas post-hoc",
+          "url": "https://github.com/Jrgil20/evaluacion-algoritmos-ordenamiento",
+          "kind": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sub_electiva-inteligencia-artificial-aplicada",
+      "name": "Ele: Inte. Artif. Aplic.",
+      "code": "TELE 82003",
+      "topics": [],
+      "links": [
+        {
+          "label": "IA_Aplicada: repositorio central de Inteligencia Artificial Aplicada (2026-2027)",
+          "url": "https://github.com/Jrgil20/IA_Aplicada",
+          "kind": "repositorio"
+        },
+        {
+          "label": "DevSecOps Local: proyecto final del curso (LLM local, RAG, LoRA, MCP y seguridad)",
+          "url": "https://github.com/Jrgil20/devsecops-local",
+          "kind": "repositorio"
+        }
+      ]
+    },
+    {
+      "id": "sub_electiva-ingles-intercultural",
+      "name": "Electiva: Inglés Intercultural",
+      "code": "UCAB 80011",
+      "topics": []
+    }
+  ],
+  "academicRecords": [
+    {
+      "id": "rec_2019-2020_abr-ago_comprension-produccion-textos",
+      "subjectId": "sub_comprension-produccion-textos",
+      "periodId": "per_2019-2020_abr-ago",
+      "order": 1,
+      "credits": 5,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_2019-2020_abr-ago_matematica-basica",
+      "subjectId": "sub_matematica-basica",
+      "periodId": "per_2019-2020_abr-ago",
+      "order": 2,
+      "credits": 7,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_2019-2020_abr-ago_introduccion-informatica",
+      "subjectId": "sub_introduccion-informatica",
+      "periodId": "per_2019-2020_abr-ago",
+      "order": 3,
+      "credits": 5,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_2019-2020_abr-ago_identidad-liderazgo-compromiso-i",
+      "subjectId": "sub_identidad-liderazgo-compromiso-i",
+      "periodId": "per_2019-2020_abr-ago",
+      "order": 4,
+      "credits": 3,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_2019-2020_abr-ago_geometria-plana-trigonometria",
+      "subjectId": "sub_geometria-plana-trigonometria",
+      "periodId": "per_2019-2020_abr-ago",
+      "order": 5,
+      "credits": 5,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_2020-2021_oct-feb_identidad-liderazgo-compromiso-ii",
+      "subjectId": "sub_identidad-liderazgo-compromiso-ii",
+      "periodId": "per_2020-2021_oct-feb",
+      "order": 1,
+      "credits": 3,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_2021-2022_oct-feb_fisica-general",
+      "subjectId": "sub_fisica-general",
+      "periodId": "per_2021-2022_oct-feb",
+      "order": 1,
+      "credits": 6,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_2021-2022_abr-ago_algoritmos-programacion-i",
+      "subjectId": "sub_algoritmos-programacion-i",
+      "periodId": "per_2021-2022_abr-ago",
+      "order": 1,
+      "credits": 8,
+      "campus": "UCAB Montalbán",
+      "level": "PR",
+      "grade": 20
+    },
+    {
+      "id": "rec_2021-2022_abr-ago_logica-computacional",
+      "subjectId": "sub_logica-computacional",
+      "periodId": "per_2021-2022_abr-ago",
+      "order": 2,
+      "credits": 5,
+      "campus": "UCAB Montalbán",
+      "level": "PR",
+      "grade": 18
+    },
+    {
+      "id": "rec_extension-2023_bases-para-emprender",
+      "subjectId": "sub_bases-para-emprender",
+      "periodId": "per_extension-2023",
+      "order": 1,
+      "credits": 0,
+      "campus": "UCAB Ccs - Centro Javier",
+      "level": "EX"
+    },
+    {
+      "id": "rec_extension-2023_protocolo-academico-social",
+      "subjectId": "sub_protocolo-academico-social",
+      "periodId": "per_extension-2023",
+      "order": 2,
+      "credits": 0,
+      "campus": "UCAB Ccs - Centro Javier",
+      "level": "EX"
+    },
+    {
+      "id": "rec_2022-2023_sep-ene_calculo-i",
+      "subjectId": "sub_calculo-i",
+      "periodId": "per_2022-2023_sep-ene",
+      "order": 1,
+      "credits": 9,
+      "campus": "UCAB Montalbán",
+      "level": "PR",
+      "grade": 18
+    },
+    {
+      "id": "rec_2022-2023_mar-jul_calculo-ii",
+      "subjectId": "sub_calculo-ii",
+      "periodId": "per_2022-2023_mar-jul",
+      "order": 1,
+      "credits": 8,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_2022-2023_mar-jul_matematicas-discretas",
+      "subjectId": "sub_matematicas-discretas",
+      "periodId": "per_2022-2023_mar-jul",
+      "order": 2,
+      "credits": 5,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_2022-2023_mar-jul_algoritmos-programacion-ii",
+      "subjectId": "sub_algoritmos-programacion-ii",
+      "periodId": "per_2022-2023_mar-jul",
+      "order": 3,
+      "credits": 8,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_2022-2023_mar-jul_innovacion-emprendimiento",
+      "subjectId": "sub_innovacion-emprendimiento",
+      "periodId": "per_2022-2023_mar-jul",
+      "order": 4,
+      "credits": 3,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202415_contabilidad-financiera",
+      "subjectId": "sub_contabilidad-financiera",
+      "periodId": "per_202415",
+      "order": 1,
+      "credits": 5,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202415_algebra-lineal",
+      "subjectId": "sub_algebra-lineal",
+      "periodId": "per_202415",
+      "order": 2,
+      "credits": 6,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202415_ecuaciones-diferenciales-ordinarias",
+      "subjectId": "sub_ecuaciones-diferenciales-ordinarias",
+      "periodId": "per_202415",
+      "order": 3,
+      "credits": 4,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202415_programacion-orientada-objetos",
+      "subjectId": "sub_programacion-orientada-objetos",
+      "periodId": "per_202415",
+      "order": 4,
+      "credits": 7,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202415_organizacion-computador",
+      "subjectId": "sub_organizacion-computador",
+      "periodId": "per_202415",
+      "order": 5,
+      "credits": 5,
+      "campus": "UCAB Montalbán",
+      "level": "PR",
+      "grade": 17
+    },
+    {
+      "id": "rec_202415_sistemas-informacion",
+      "subjectId": "sub_sistemas-informacion",
+      "periodId": "per_202415",
+      "order": 6,
+      "credits": 4,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202415_principios-marketing",
+      "subjectId": "sub_principios-marketing",
+      "periodId": "per_202415",
+      "order": 7,
+      "credits": 5,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202415_ecologia-ambiente-sustentabilidad",
+      "subjectId": "sub_ecologia-ambiente-sustentabilidad",
+      "periodId": "per_202415",
+      "order": 8,
+      "credits": 3,
+      "campus": "UCAB Montalbán",
+      "level": "PR",
+      "grade": 18
+    },
+    {
+      "id": "rec_202420_calculo-vectorial",
+      "subjectId": "sub_calculo-vectorial",
+      "periodId": "per_202420",
+      "order": 1,
+      "credits": 5,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202425_probabilidad-estadistica",
+      "subjectId": "sub_probabilidad-estadistica",
+      "periodId": "per_202425",
+      "order": 1,
+      "credits": 5,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202425_laboratorio-fisica",
+      "subjectId": "sub_laboratorio-fisica",
+      "periodId": "per_202425",
+      "order": 2,
+      "credits": 2,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202425_ingenieria-economica",
+      "subjectId": "sub_ingenieria-economica",
+      "periodId": "per_202425",
+      "order": 3,
+      "credits": 4,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202425_programacion-orientada-web",
+      "subjectId": "sub_programacion-orientada-web",
+      "periodId": "per_202425",
+      "order": 4,
+      "credits": 3,
+      "campus": "UCAB Montalbán",
+      "level": "PR",
+      "grade": 17
+    },
+    {
+      "id": "rec_202425_ingenieria-software",
+      "subjectId": "sub_ingenieria-software",
+      "periodId": "per_202425",
+      "order": 5,
+      "credits": 5,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202425_interaccion-humano-computador",
+      "subjectId": "sub_interaccion-humano-computador",
+      "periodId": "per_202425",
+      "order": 6,
+      "credits": 5,
+      "campus": "UCAB Montalbán",
+      "level": "PR",
+      "grade": 17
+    },
+    {
+      "id": "rec_202507_desarrollo-blockchain-web3",
+      "subjectId": "sub_desarrollo-blockchain-web3",
+      "periodId": "per_202507",
+      "order": 1,
+      "credits": 0,
+      "campus": "UCAB Ccs - Centro Javier",
+      "level": "EX",
+      "grade": 17
+    },
+    {
+      "id": "rec_202515_sistemas-operativos",
+      "subjectId": "sub_sistemas-operativos",
+      "periodId": "per_202515",
+      "order": 1,
+      "credits": 5,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202515_topicos-especiales-programacion",
+      "subjectId": "sub_topicos-especiales-programacion",
+      "periodId": "per_202515",
+      "order": 2,
+      "credits": 3,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202515_sistemas-bases-datos",
+      "subjectId": "sub_sistemas-bases-datos",
+      "periodId": "per_202515",
+      "order": 3,
+      "credits": 6,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202515_gestion-proyectos-software",
+      "subjectId": "sub_gestion-proyectos-software",
+      "periodId": "per_202515",
+      "order": 4,
+      "credits": 4,
+      "campus": "UCAB Montalbán",
+      "level": "PR",
+      "grade": 18
+    },
+    {
+      "id": "rec_202525_electricidad-magnetismo",
+      "subjectId": "sub_electricidad-magnetismo",
+      "periodId": "per_202525",
+      "order": 1,
+      "credits": 6,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202525_redes-comunicacion-datos",
+      "subjectId": "sub_redes-comunicacion-datos",
+      "periodId": "per_202525",
+      "order": 2,
+      "credits": 6,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202525_topicos-especiales-gestion-datos",
+      "subjectId": "sub_topicos-especiales-gestion-datos",
+      "periodId": "per_202525",
+      "order": 3,
+      "credits": 4,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202525_ingenieria-requisitos",
+      "subjectId": "sub_ingenieria-requisitos",
+      "periodId": "per_202525",
+      "order": 4,
+      "credits": 4,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202525_aseguramiento-calidad-software",
+      "subjectId": "sub_aseguramiento-calidad-software",
+      "periodId": "per_202525",
+      "order": 5,
+      "credits": 4,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202615_etica-profesional",
+      "subjectId": "sub_etica-profesional",
+      "periodId": "per_202615",
+      "order": 1,
+      "credits": 3,
+      "campus": "UCAB Montalbán",
+      "level": "PR",
+      "grade": 17
+    },
+    {
+      "id": "rec_202615_ingles-i",
+      "subjectId": "sub_ingles-i",
+      "periodId": "per_202615",
+      "order": 2,
+      "credits": 4,
+      "campus": "UCAB Montalbán",
+      "level": "PR",
+      "grade": 18
+    },
+    {
+      "id": "rec_202615_ciberseguridad",
+      "subjectId": "sub_ciberseguridad",
+      "periodId": "per_202615",
+      "order": 3,
+      "credits": 5,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202615_inteligencia-negocios",
+      "subjectId": "sub_inteligencia-negocios",
+      "periodId": "per_202615",
+      "order": 4,
+      "credits": 3,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202625_metodos-numericos",
+      "subjectId": "sub_metodos-numericos",
+      "periodId": "per_202625",
+      "order": 1,
+      "credits": 2,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202625_inteligencia-artificial-aprendizaje-automatico",
+      "subjectId": "sub_inteligencia-artificial-aprendizaje-automatico",
+      "periodId": "per_202625",
+      "order": 2,
+      "credits": 4,
+      "campus": "UCAB Montalbán",
+      "level": "PR",
+      "grade": 18
+    },
+    {
+      "id": "rec_202625_ingles-ii",
+      "subjectId": "sub_ingles-ii",
+      "periodId": "per_202625",
+      "order": 3,
+      "credits": 4,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202625_desarrollo-software",
+      "subjectId": "sub_desarrollo-software",
+      "periodId": "per_202625",
+      "order": 4,
+      "credits": 5,
+      "campus": "UCAB Montalbán",
+      "level": "PR",
+      "grade": 17
+    },
+    {
+      "id": "rec_202625_computacion-nube",
+      "subjectId": "sub_computacion-nube",
+      "periodId": "per_202625",
+      "order": 5,
+      "credits": 5,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202625_arquitecturas-empresariales",
+      "subjectId": "sub_arquitecturas-empresariales",
+      "periodId": "per_202625",
+      "order": 6,
+      "credits": 4,
+      "campus": "UCAB Montalbán",
+      "level": "PR",
+      "grade": 19
+    },
+    {
+      "id": "rec_202630_curso-trabajo-grado",
+      "subjectId": "sub_curso-trabajo-grado",
+      "periodId": "per_202630",
+      "order": 1,
+      "credits": 0,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202715_arquitectura-computador-aplicada",
+      "subjectId": "sub_arquitectura-computador-aplicada",
+      "periodId": "per_202715",
+      "order": 1,
+      "credits": 5,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202715_investigacion-operaciones",
+      "subjectId": "sub_investigacion-operaciones",
+      "periodId": "per_202715",
+      "order": 2,
+      "credits": 5,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202715_ingles-tecnico",
+      "subjectId": "sub_ingles-tecnico",
+      "periodId": "per_202715",
+      "order": 3,
+      "credits": 4,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202715_evaluacion-sistemas-informaticos",
+      "subjectId": "sub_evaluacion-sistemas-informaticos",
+      "periodId": "per_202715",
+      "order": 4,
+      "credits": 4,
+      "campus": "UCAB Guayana - Puerto Ordaz",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202715_electiva-inteligencia-artificial-aplicada",
+      "subjectId": "sub_electiva-inteligencia-artificial-aplicada",
+      "periodId": "per_202715",
+      "order": 5,
+      "credits": 4,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    },
+    {
+      "id": "rec_202715_electiva-ingles-intercultural",
+      "subjectId": "sub_electiva-ingles-intercultural",
+      "periodId": "per_202715",
+      "order": 6,
+      "credits": 3,
+      "campus": "UCAB Montalbán",
+      "level": "PR"
+    }
+  ],
+  "notebooks": [
+    {
+      "id": "nb_algebra-lineal-202415",
+      "title": "Álgebra Lineal — Temario y planificación 2024 (202415)",
+      "kind": "extracto",
+      "medium": "fisico",
+      "subjectIds": [
+        "sub_algebra-lineal"
+      ],
+      "period": "202415",
+      "year": 2024,
+      "section": "16365",
+      "instructors": [
+        "Elvira Sabal"
+      ],
+      "topicIds": [
+        "top_algebra-lineal_numeros-complejos",
+        "top_algebra-lineal_matrices-determinantes",
+        "top_algebra-lineal_sistemas-ecuaciones",
+        "top_algebra-lineal_espacios-vectoriales",
+        "top_algebra-lineal_transformaciones-lineales",
+        "top_algebra-lineal_valores-vectores-propios",
+        "top_algebra-lineal_producto-interno",
+        "top_algebra-lineal_geometria-espacio",
+        "top_algebra-lineal_rectas-planos-esferas"
+      ],
+      "digitizationStatus": "en_proceso",
+      "summaryStatus": "pendiente",
+      "disposition": "activo",
+      "summary": "Extracto de un cuaderno físico cuadriculado: por ahora solo está registrado el temario (hoja 1) y la planificación semanal (hojas 2–3); el desarrollo de las clases no está transcrito. El código de período 202415 corresponde al año 2024.",
+      "contentRef": {
+        "format": "markdown",
+        "ref": "algebra-lineal.md"
+      },
+      "tags": [
+        "temario",
+        "extracto",
+        "2024"
+      ]
+    },
+    {
+      "id": "nb_calculo-vectorial-202420",
+      "title": "Cálculo Vectorial — Temario 202420",
+      "kind": "temario",
+      "medium": "fisico",
+      "subjectIds": [
+        "sub_calculo-vectorial"
+      ],
+      "period": "202420",
+      "year": 2024,
+      "topicIds": [
+        "top_calculo-vectorial_coordenadas-r3-funciones-vectoriales",
+        "top_calculo-vectorial_curvas-frenet-serret",
+        "top_calculo-vectorial_funciones-varias-variables",
+        "top_calculo-vectorial_derivada-direccional-optimizacion",
+        "top_calculo-vectorial_polares-cuadricas-integracion-multiple",
+        "top_calculo-vectorial_campos-vectoriales-integrales",
+        "top_calculo-vectorial_teoremas-green-stokes-gauss"
+      ],
+      "digitizationStatus": "en_proceso",
+      "summaryStatus": "pendiente",
+      "disposition": "activo",
+      "summary": "Hoja impresa con la distribución de contenidos del Intensivo Febrero 2024 (5 semanas). Solo está registrado el temario/planificación: no hay apuntes de clase, ponderaciones ni notas de parciales en la hoja. El Teorema de Gauss aparece con la anotación manuscrita «No va».",
+      "contentRef": {
+        "format": "markdown",
+        "ref": "calculo-vectorial.md"
+      },
+      "tags": [
+        "temario",
+        "2024"
+      ]
+    }
+  ],
+  "studyPlans": [
+    {
+      "id": "plan_2015-2019",
+      "name": "Plan por competencias 2015 (malla 2019)",
+      "shortLabel": "Plan 2015/2019",
+      "code": "PN8 · malla 202015",
+      "approval": "Normas transitorias CU 02/06/2015 · malla actualizada aprobada CU 11/06/2019",
+      "effectiveFrom": "Octubre 2015",
+      "effectiveTo": "Febrero 2022",
+      "summary": "Plan inicial del estudiante. En el récord no oficial figura como «PN8» y «CC»; la malla vigente al ingresar (octubre 2019) corresponde al código 202015. Cubre los periodos Abr/Ago 2019-2020 a Abr/Ago 2021-2022.",
+      "notes": [
+        "«PN8» y «CC» solo aparecen en el récord académico no oficial: no figuran como códigos públicos de la UCAB.",
+        "Los PDFs de programa «mar-2022» corresponden a la vigencia oct-2015/2016/2017/2019 y a la fecha de publicación en el sitio (2022), no al código de un plan.",
+        "El plan 202225 (CU 14/12/2021) rigió desde marzo de 2022 durante un semestre; el récord local no permite confirmar si hubo inscripción formal en él."
+      ],
+      "sources": [
+        {
+          "label": "Enfoque por competencias (Ingeniería Informática UCAB)",
+          "url": "https://ingenieria.ucab.edu.ve/informatica/estudios/descripcion-de-la-carrera/enfoque-por-competencias/",
+          "kind": "documento"
+        },
+        {
+          "label": "Reglamento 9.04.04 (02/06/2015)",
+          "url": "https://www.ucab.edu.ve/wp-content/uploads/2017/07/SEC-REG-9.04.04.pdf",
+          "kind": "documento"
+        },
+        {
+          "label": "Malla curricular 202015 (octubre 2019)",
+          "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2019/07/202015-malla-curricular-1.pdf",
+          "kind": "documento"
+        },
+        {
+          "label": "Folleto Pensum (octubre 2021)",
+          "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2021/10/Pensum-UCAB-Ingenieria-Informatica-v2-1.pdf",
+          "kind": "documento"
+        }
+      ]
+    },
+    {
+      "id": "plan_2022-sep",
+      "name": "Plan 2022-SEP / 202315 («Plan Transitorio»)",
+      "shortLabel": "Plan 2022-SEP",
+      "code": "2022-SEP · 202315",
+      "approval": "CU 26/07/2022 (Acta 1318)",
+      "effectiveFrom": "Septiembre 2022",
+      "effectiveTo": "Marzo–julio 2024 (Secretaría)",
+      "semesters": 10,
+      "summary": "Plan intermedio cursado en Sep/Ene 2022-2023 y Mar/Jul 2022-2023. Ajustó el plan vigente: Innovación y Emprendimiento pasó del 9.º al 3.er semestre y Comprensión y Producción de Textos fue sustituida por Competencia Textual en Español.",
+      "notes": [
+        "Sustituye al 202225 (CU 14/12/2021, vigente desde marzo 2022), aprobado un semestre antes; no se localizaron normas transitorias propias del 202225.",
+        "La versión 02/05/2023 del Reglamento 9.04.04 llama «202215» al plan derogado y la del 11/07/2023 alterna «202315» y «202215»; el plan derogado real es el 2022-SEP (202315)."
+      ],
+      "sources": [
+        {
+          "label": "Plan 2022-SEP (PDF oficial)",
+          "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/09/2022-SEP-plan_de_estudio-info.pdf",
+          "kind": "documento"
+        },
+        {
+          "label": "Malla 2022-SEP (PDF oficial)",
+          "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/09/2022-SEP-malla_curricular-info.pdf",
+          "kind": "documento"
+        },
+        {
+          "label": "Secretaría: Transitorio 26/07/2022 (vigente hasta marzo-julio 2024)",
+          "url": "https://www.ucab.edu.ve/wp-content/uploads/2023/11/Ingenieria-Informatica-26-07-2022-Transitorio.-Vigente-hasta-marzo-julio-2024.pdf",
+          "kind": "documento"
+        },
+        {
+          "label": "Gaceta Universitaria N° 4 2021-2022 (Acta 1318)",
+          "url": "https://www.ucab.edu.ve/wp-content/uploads/2023/03/Gaceta-Universitaria-N%C2%B0-4-2021-2022_compressed.pdf",
+          "kind": "documento"
+        },
+        {
+          "label": "Contexto: Plan 202225 (marzo 2022)",
+          "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/03/202225-plan_de_estudio-info.pdf",
+          "kind": "documento"
+        }
+      ]
+    },
+    {
+      "id": "plan_202415",
+      "name": "Plan 202415",
+      "shortLabel": "Plan 202415",
+      "code": "202415",
+      "approval": "CU 02/05/2023 (Acta 1334) · normas transitorias 02/05/2023 y 11/07/2023 (Acta 1339)",
+      "effectiveFrom": "Septiembre 2023",
+      "effectiveTo": "Agosto 2026",
+      "semesters": 8,
+      "totalCredits": 265,
+      "summary": "Plan vigente desde 202415 (sep-2023/ene-2024) hasta 202630 (ago-2026), de 8 semestres y 265 UC. Cursado en 8 periodos (202415 a 202630); las materias aprobadas del plan anterior se reconocen por la tabla de equivalencias y exoneraciones del Reglamento 9.04.04.",
+      "notes": [
+        "El ajuste 2026 del 202415 (CU 23/06/2026) rige desde 202715 y se registra como plan independiente (plan_202415-2026).",
+        "Las normas transitorias de 2023 ofrecen materias del plan derogado hasta 202425 a estudiantes de 9.º y 10.º semestre y exoneran por semestre completo aprobado (Principios de Marketing, Sistemas de Información, Programación Orientada a la Web, Tópicos Especiales de Programación, Aseguramiento de la Calidad, IA e Inteligencia de Negocios, Arquitecturas Empresariales)."
+      ],
+      "sources": [
+        {
+          "label": "Plan 202415 (PDF oficial)",
+          "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2024/06/202415-INFO-plan_de_estudio.pdf",
+          "kind": "documento"
+        },
+        {
+          "label": "Malla curricular 202415 (PDF oficial)",
+          "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2024/01/202415-malla_curricular.pdf",
+          "kind": "documento"
+        },
+        {
+          "label": "Reglamento 9.04.04 (02/05/2023)",
+          "url": "https://www.ucab.edu.ve/wp-content/uploads/2023/05/9.04.04-modificado-el-2-5-2023.pdf",
+          "kind": "documento"
+        },
+        {
+          "label": "Reglamento 9.04.04 (11/07/2023)",
+          "url": "https://www.ucab.edu.ve/wp-content/uploads/2023/07/9.04.04-modificado-el-11-7-2023.pdf",
+          "kind": "documento"
+        },
+        {
+          "label": "Gaceta Universitaria N° 3 2022-2023",
+          "url": "https://www.ucab.edu.ve/wp-content/uploads/2025/06/Gaceta-Universitaria-N%C2%B0-3-2022-2023.pdf",
+          "kind": "documento"
+        },
+        {
+          "label": "Noticia UCAB: actualización del plan de estudios (2023)",
+          "url": "https://ingenieria.ucab.edu.ve/informatica/?noticia=de-la-inteligencia-artificial-al-machine-learning-ingenieria-informatica-actualizo-su-plan-de-estudios",
+          "kind": "documento"
+        },
+        {
+          "label": "Contexto: Plan 202415 ajustado 2026 (CU 23/06/2026)",
+          "url": "https://www.ucab.edu.ve/wp-content/uploads/2026/10/Ingenieria-Informatica-CU-23-06-2026.pdf",
+          "kind": "documento"
+        }
+      ]
+    },
+    {
+      "id": "plan_202415-2026",
+      "name": "Plan 202415 ajustado 2026",
+      "shortLabel": "Plan 202415-2026",
+      "code": "202415 · ajuste 2026",
+      "approval": "CU 02/05/2023 (Acta 1334) · ajustado CU 23/06/2026",
+      "effectiveFrom": "Septiembre 2026",
+      "semesters": 8,
+      "summary": "Ajuste del plan 202415 aprobado por el Consejo Universitario el 23/06/2026, vigente a partir del semestre septiembre 2026-enero 2027 (202715). El estudiante cursa en este plan el periodo 202715 (Arquitectura del Computador Aplicada, Investigación de Operaciones, Inglés Técnico, Evaluación de Sistemas Informáticos y dos electivas).",
+      "notes": [
+        "El PDF oficial no asigna un código numérico distinto: se identifica como «Ingeniería Informática (aprobado CU 02/05/2023) (ajustado CU 23/06/2026), plan vigente a partir del semestre sep 2026-ene 2027».",
+        "El ajuste incorpora cambios en la malla como Ciberseguridad Ofensiva, Ciberseguridad Defensiva y Mecánica. No se localizaron normas transitorias específicas para estudiantes ya inscritos.",
+        "El periodo intensivo 202630 (agosto 2026) permanece en el plan 202415 porque el ajuste rige a partir de septiembre 2026."
+      ],
+      "sources": [
+        {
+          "label": "Secretaría UCAB: Plan ajustado CU 23/06/2026 (PDF oficial)",
+          "url": "https://www.ucab.edu.ve/wp-content/uploads/2026/10/Ingenieria-Informatica-CU-23-06-2026.pdf",
+          "kind": "documento"
+        },
+        {
+          "label": "Secretaría UCAB: Planes de estudio (listado oficial)",
+          "url": "https://www.ucab.edu.ve/informacion-institucional/secretaria/servicios/plan-de-estudios/",
+          "kind": "documento"
+        },
+        {
+          "label": "Plan 202415 original (PDF oficial)",
+          "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2024/06/202415-INFO-plan_de_estudio.pdf",
+          "kind": "documento"
+        },
+        {
+          "label": "Malla curricular 202415 (PDF oficial)",
+          "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2024/01/202415-malla_curricular.pdf",
+          "kind": "documento"
+        }
+      ]
+    }
+  ],
+  "milestones": [],
+  "periodMilestones": [
+    {
+      "id": "hito_cierre-pandemia",
+      "periodId": "per_2021-2022_abr-ago",
+      "title": "Cierre de la pandemia",
+      "description": "Primer semestre completamente presencial tras la cuarentena (inicio 25/04/2022): regreso al campus y cierre de la etapa pandémica."
+    },
+    {
+      "id": "hito_irrupcion-ia",
+      "periodId": "per_202525",
+      "title": "Irrupción de la IA",
+      "description": "La IA ya existía, pero este semestre marcó el boom: el punto de inflexión de la irrupción de la IA."
+    },
+    {
+      "id": "hito_embajador-ibm-z",
+      "periodId": "per_202615",
+      "title": "Embajador estudiantil de IBM Z",
+      "description": "Nombramiento como embajador estudiantil de IBM Z.",
+      "dateLabel": "Septiembre 2025"
+    }
+  ]
+}

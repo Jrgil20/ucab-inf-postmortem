@@ -1,0 +1,1564 @@
+{
+  "generatedAt": "2026-12-18",
+  "scope": "55 materias de pregrado del histórico de ucab-inf-postmortem; 3 cursos de extensión fuera de alcance",
+  "sources": {
+    "planAnteriorPdfs": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/ y 2022/08 (media library de WordPress)",
+    "plan202415Fichas": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa (52 fichas) y páginas https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/<slug>/",
+    "planDeEstudio202415": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2024/06/202415-INFO-plan_de_estudio.pdf"
+  },
+  "resumen": {
+    "totalPregrado": 55,
+    "confirmados": 52,
+    "confirmadosPdfPlanAnterior": 14,
+    "confirmadosFichaPlan202415": 38,
+    "pendientes": 3,
+    "fueraDeAlcanceExtension": 3
+  },
+  "entradas": [
+    {
+      "subjectId": "sub_comprension-produccion-textos",
+      "asignatura": "Comprensión y Producción de Textos",
+      "codigoHistorico": "FING 00006",
+      "periodoCursado": "Semestre Abr/Ago 2019-2020 PR",
+      "periodoCodigo": null,
+      "plan": "Plan anterior (PN8; PDFs mar-2022)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "pdf",
+        "formato": "PDF oficial",
+        "titulo": "Comprensión y Producción de Textos",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-comprension-y-produccion-de-textos.pdf",
+        "archivoLocal": "docs/programas/pdfs/mar-2022-comprension-y-produccion-de-textos.pdf",
+        "pdfId": 8257,
+        "paginas": 4,
+        "textoExtraido": true,
+        "sha256": "32ffa16d718c7240af4ddbde0dd1a2a4469de8cb87de8b8e51467ddcec13ef63",
+        "vigencia": "Octubre 2015"
+      },
+      "notas": [
+        "PDF oficial del plan anterior (publicado en el sitio en 2022).",
+        "Vigencia indicada en el PDF: Octubre 2015."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_matematica-basica",
+      "asignatura": "Matemática Básica",
+      "codigoHistorico": "FING 00018",
+      "periodoCursado": "Semestre Abr/Ago 2019-2020 PR",
+      "periodoCodigo": null,
+      "plan": "Plan anterior (PN8; PDFs mar-2022)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "pdf",
+        "formato": "PDF oficial",
+        "titulo": "Matemática Básica",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-matematica-basica.pdf",
+        "archivoLocal": "docs/programas/pdfs/mar-2022-matematica-basica.pdf",
+        "pdfId": 8302,
+        "paginas": 4,
+        "textoExtraido": true,
+        "sha256": "33c9a86331be4c9b8d03da8dd847c0ca160252dc507fea34d034f5065b86a007",
+        "vigencia": "Octubre 2016"
+      },
+      "notas": [
+        "PDF oficial del plan anterior (publicado en el sitio en 2022).",
+        "Vigencia indicada en el PDF: Octubre 2016."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_introduccion-informatica",
+      "asignatura": "Introducción a la Informática",
+      "codigoHistorico": "INFO 00020",
+      "periodoCursado": "Semestre Abr/Ago 2019-2020 PR",
+      "periodoCodigo": null,
+      "plan": "Plan anterior (PN8; PDFs mar-2022)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "pdf",
+        "formato": "PDF oficial",
+        "titulo": "Introducción a la Informática",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-introduccion-a-la-informatica.pdf",
+        "archivoLocal": "docs/programas/pdfs/mar-2022-introduccion-a-la-informatica.pdf",
+        "pdfId": 8277,
+        "paginas": 4,
+        "textoExtraido": false,
+        "sha256": "b0855b5df2659042d748b06680f881729ccf0a80b31e9039b99b148567188888",
+        "vigencia": null
+      },
+      "notas": [
+        "PDF oficial del plan anterior (publicado en el sitio en 2022).",
+        "PDF escaneado sin capa de texto (4 páginas). Se verificó visualmente la primera página: «PROGRAMA DE ASIGNATURA», Introducción a la Informática, 5 UC, vigente desde Octubre 2015. Requiere OCR/transcripción para la Fase 2."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_identidad-liderazgo-compromiso-i",
+      "asignatura": "Identidad, Liderazgo y Compromiso I",
+      "codigoHistorico": "UCAB 00001",
+      "periodoCursado": "Semestre Abr/Ago 2019-2020 PR",
+      "periodoCodigo": null,
+      "plan": "Plan anterior (PN8; PDFs mar-2022)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "pdf",
+        "formato": "PDF oficial",
+        "titulo": "Identidad, Liderazgo y Compromiso I",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-identidad-liderazgo-y-compromiso-i.pdf",
+        "archivoLocal": "docs/programas/pdfs/mar-2022-identidad-liderazgo-y-compromiso-i.pdf",
+        "pdfId": 8307,
+        "paginas": 13,
+        "textoExtraido": true,
+        "sha256": "743c23e69ac8c9533ac2aab5a3af1c71791d6b263c1fd9048b76b258fbf27422",
+        "vigencia": "Aprobación: 10/09/2019"
+      },
+      "notas": [
+        "PDF oficial del plan anterior (publicado en el sitio en 2022).",
+        "Vigencia indicada en el PDF: Aprobación: 10/09/2019."
+      ],
+      "fuentesRelacionadas": [
+        {
+          "tipo": "ficha_programa",
+          "titulo": "Identidad, Liderazgo y Compromiso I",
+          "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/identidad-liderazgo-y-compromiso-i/",
+          "postId": 12733,
+          "nota": "Ficha del plan 202415 con el mismo nombre: «Identidad, Liderazgo y Compromiso I» (curso 00001, 3 UC, vigente desde 2024-04-09)."
+        }
+      ]
+    },
+    {
+      "subjectId": "sub_geometria-plana-trigonometria",
+      "asignatura": "Geometría Plana y Trigonometría",
+      "codigoHistorico": "UCAB 00007",
+      "periodoCursado": "Semestre Abr/Ago 2019-2020 PR",
+      "periodoCodigo": null,
+      "plan": "Plan anterior (PN8; PDFs mar-2022)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "pdf",
+        "formato": "PDF oficial",
+        "titulo": "Geometría Plana y Trigonometría",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-geometria-plana-y-trigonometria.pdf",
+        "archivoLocal": "docs/programas/pdfs/mar-2022-geometria-plana-y-trigonometria.pdf",
+        "pdfId": 8301,
+        "paginas": 4,
+        "textoExtraido": true,
+        "sha256": "d117978569844c912c118e851d74bec75d1b74ab274a4f879f578093337a4994",
+        "vigencia": "Octubre 2017"
+      },
+      "notas": [
+        "PDF oficial del plan anterior (publicado en el sitio en 2022).",
+        "Vigencia indicada en el PDF: Octubre 2017."
+      ],
+      "fuentesRelacionadas": [
+        {
+          "tipo": "ficha_programa",
+          "titulo": "Geometría Plana y Trigonometría",
+          "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/geometria-plana-y-trigonometria/",
+          "postId": 8178,
+          "nota": "Ficha del plan 202415 con el mismo nombre: «Geometría Plana y Trigonometría» (curso 00007, 5 UC, vigente desde 2017-10-01)."
+        }
+      ]
+    },
+    {
+      "subjectId": "sub_identidad-liderazgo-compromiso-ii",
+      "asignatura": "Identidad, Liderazgo y Compromiso II",
+      "codigoHistorico": "UCAB 00002",
+      "periodoCursado": "Semestre Oct/Feb 2020-2021 Pre",
+      "periodoCodigo": null,
+      "plan": "Plan anterior (PN8; PDFs mar-2022)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "pdf",
+        "formato": "PDF oficial",
+        "titulo": "Identidad, Liderazgo y Compromiso II",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-identidad-liderazgo-y-compromiso-ii.pdf",
+        "archivoLocal": "docs/programas/pdfs/mar-2022-identidad-liderazgo-y-compromiso-ii.pdf",
+        "pdfId": 8308,
+        "paginas": 12,
+        "textoExtraido": true,
+        "sha256": "7d56c04099dac4ddc1100f1e130d7bf2feaf53fb2be097fed3e7c31b1f769b53",
+        "vigencia": "Aprobación: 10/09/2019"
+      },
+      "notas": [
+        "PDF oficial del plan anterior (publicado en el sitio en 2022).",
+        "Vigencia indicada en el PDF: Aprobación: 10/09/2019."
+      ],
+      "fuentesRelacionadas": [
+        {
+          "tipo": "ficha_programa",
+          "titulo": "Identidad, Liderazgo y Compromiso II",
+          "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/identidad-liderazgo-y-compromiso-ii/",
+          "postId": 12739,
+          "nota": "Ficha del plan 202415 con el mismo nombre: «Identidad, Liderazgo y Compromiso II» (curso 00002, 3 UC, vigente desde 2019-09-10)."
+        }
+      ]
+    },
+    {
+      "subjectId": "sub_fisica-general",
+      "asignatura": "Física General",
+      "codigoHistorico": "FING 00011",
+      "periodoCursado": "Semestre Oct/Feb 2021-2022 Pre",
+      "periodoCodigo": null,
+      "plan": "Plan anterior (PN8; PDFs mar-2022)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "pdf",
+        "formato": "PDF oficial",
+        "titulo": "Física General",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-fisica-general.pdf",
+        "archivoLocal": "docs/programas/pdfs/mar-2022-fisica-general.pdf",
+        "pdfId": 8266,
+        "paginas": 3,
+        "textoExtraido": true,
+        "sha256": "963d6866fe50801fcbda7a1d02a1fe01921c5383c1ed1857e49ff04f30a5680e",
+        "vigencia": "Octubre 2015"
+      },
+      "notas": [
+        "PDF oficial del plan anterior (publicado en el sitio en 2022).",
+        "Vigencia indicada en el PDF: Octubre 2015."
+      ],
+      "fuentesRelacionadas": [
+        {
+          "tipo": "ficha_programa",
+          "titulo": "Física General",
+          "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/fisica-general/",
+          "postId": 12743,
+          "nota": "Ficha del plan 202415 con el mismo nombre: «Física General» (curso 02015, 6 UC, vigente desde 2023-05-22). El plan 202415 tiene ficha actualizada como Física General (curso 02015, 6 UC); el PDF corresponde al código histórico FING-00011."
+        }
+      ]
+    },
+    {
+      "subjectId": "sub_algoritmos-programacion-i",
+      "asignatura": "Algoritmos y Programación I",
+      "codigoHistorico": "INFO 00037",
+      "periodoCursado": "Semestre Abr/Ago 2021-2022 PR",
+      "periodoCodigo": null,
+      "plan": "Plan anterior (PN8; PDFs mar-2022)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "pdf",
+        "formato": "PDF oficial",
+        "titulo": "Algoritmos y Programación I",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-algoritmos-y-programacion-i.pdf",
+        "archivoLocal": "docs/programas/pdfs/mar-2022-algoritmos-y-programacion-i.pdf",
+        "pdfId": 8247,
+        "paginas": 4,
+        "textoExtraido": true,
+        "sha256": "ae1bbecff1bfd6cb5358c270392ace6ad1f60bef81b90a65dd3c56410b886a4a",
+        "vigencia": "Octubre 2015"
+      },
+      "notas": [
+        "PDF oficial del plan anterior (publicado en el sitio en 2022).",
+        "Vigencia indicada en el PDF: Octubre 2015."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_logica-computacional",
+      "asignatura": "Lógica Computacional",
+      "codigoHistorico": "INFO 00038",
+      "periodoCursado": "Semestre Abr/Ago 2021-2022 PR",
+      "periodoCodigo": null,
+      "plan": "Plan anterior (PN8; PDFs mar-2022)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "pdf",
+        "formato": "PDF oficial",
+        "titulo": "Lógica Computacional",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/08/mar-2022-logica-computacional.pdf",
+        "archivoLocal": "docs/programas/pdfs/mar-2022-logica-computacional.pdf",
+        "pdfId": 10559,
+        "paginas": 4,
+        "textoExtraido": true,
+        "sha256": "056bca965f60f98407e18513db390460d3793a27eb7b56739da0cbdbd606767a",
+        "vigencia": null
+      },
+      "notas": [
+        "PDF oficial del plan anterior (publicado en el sitio en 2022)."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_calculo-i",
+      "asignatura": "Cálculo I",
+      "codigoHistorico": "FING 00001",
+      "periodoCursado": "Semestre Sep/Ene 2022-2023 Pre",
+      "periodoCodigo": null,
+      "plan": "Plan anterior (PN8; PDFs mar-2022)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "pdf",
+        "formato": "PDF oficial",
+        "titulo": "Cálculo I",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-calculo-i.pdf",
+        "archivoLocal": "docs/programas/pdfs/mar-2022-calculo-i.pdf",
+        "pdfId": 8310,
+        "paginas": 4,
+        "textoExtraido": true,
+        "sha256": "4b49e73b3e617854896a802553bbeaf1be7ce61365b67a504175b73cc1a6328a",
+        "vigencia": "Aprobación: octubre 2016"
+      },
+      "notas": [
+        "PDF oficial del plan anterior (publicado en el sitio en 2022).",
+        "Vigencia indicada en el PDF: Aprobación: octubre 2016."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_calculo-ii",
+      "asignatura": "Cálculo II",
+      "codigoHistorico": "FING 00002",
+      "periodoCursado": "Semestre Mar/Jul 2022-2023 PR",
+      "periodoCodigo": null,
+      "plan": "Plan anterior (PN8; PDFs mar-2022)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "pdf",
+        "formato": "PDF oficial",
+        "titulo": "Cálculo II",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-calculo-ii.pdf",
+        "archivoLocal": "docs/programas/pdfs/mar-2022-calculo-ii.pdf",
+        "pdfId": 8309,
+        "paginas": 5,
+        "textoExtraido": true,
+        "sha256": "9952856e3031fda6f046336253f1f392c34fa05d83039049d782a601ac0caa08",
+        "vigencia": "Aprobación: octubre 2016"
+      },
+      "notas": [
+        "PDF oficial del plan anterior (publicado en el sitio en 2022).",
+        "Vigencia indicada en el PDF: Aprobación: octubre 2016."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_matematicas-discretas",
+      "asignatura": "Matemáticas Discretas",
+      "codigoHistorico": "INFO 00060",
+      "periodoCursado": "Semestre Mar/Jul 2022-2023 PR",
+      "periodoCodigo": null,
+      "plan": "Plan anterior (PN8; PDFs mar-2022)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "pdf",
+        "formato": "PDF oficial",
+        "titulo": "Matemáticas Discretas",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-matematicas-discretas.pdf",
+        "archivoLocal": "docs/programas/pdfs/mar-2022-matematicas-discretas.pdf",
+        "pdfId": 8282,
+        "paginas": 4,
+        "textoExtraido": true,
+        "sha256": "693dd1768b9e855a994e026d539ec604d76cafacd0987054ecb38c7d88b034d4",
+        "vigencia": "Octubre 2015"
+      },
+      "notas": [
+        "PDF oficial del plan anterior (publicado en el sitio en 2022).",
+        "Vigencia indicada en el PDF: Octubre 2015."
+      ],
+      "fuentesRelacionadas": [
+        {
+          "tipo": "ficha_programa",
+          "titulo": "Matemáticas Discretas",
+          "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/matematicas-discretas/",
+          "postId": 12666,
+          "nota": "Ficha del plan 202415 con el mismo nombre: «Matemáticas Discretas» (curso 02000, 6 UC, vigente desde 2023-07-10). El plan 202415 tiene ficha actualizada como Matemáticas Discretas (curso 02000, 6 UC); el PDF corresponde al código histórico INFO-00060 (5 UC)."
+        }
+      ]
+    },
+    {
+      "subjectId": "sub_algoritmos-programacion-ii",
+      "asignatura": "Algoritmos y Programación II",
+      "codigoHistorico": "INFO 00061",
+      "periodoCursado": "Semestre Mar/Jul 2022-2023 PR",
+      "periodoCodigo": null,
+      "plan": "Plan anterior (PN8; PDFs mar-2022)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "pdf",
+        "formato": "PDF oficial",
+        "titulo": "Algoritmos y Programación II",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-algoritmos-y-programacion-ii.pdf",
+        "archivoLocal": "docs/programas/pdfs/mar-2022-algoritmos-y-programacion-ii.pdf",
+        "pdfId": 8248,
+        "paginas": 4,
+        "textoExtraido": true,
+        "sha256": "cafcf05d22e7d4b23fd18888b4258ca84f022cf2938db40d4da64f865a11e7f2",
+        "vigencia": "Octubre 2015"
+      },
+      "notas": [
+        "PDF oficial del plan anterior (publicado en el sitio en 2022).",
+        "Vigencia indicada en el PDF: Octubre 2015."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_innovacion-emprendimiento",
+      "asignatura": "Innovación y Emprendimiento",
+      "codigoHistorico": "UCAB 00008",
+      "periodoCursado": "Semestre Mar/Jul 2022-2023 PR",
+      "periodoCodigo": null,
+      "plan": "Plan anterior (PN8; PDFs mar-2022)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "pdf",
+        "formato": "PDF oficial",
+        "titulo": "Innovación y Emprendimiento",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-innovacion-y-emprendimiento.pdf",
+        "archivoLocal": "docs/programas/pdfs/mar-2022-innovacion-y-emprendimiento.pdf",
+        "pdfId": 8275,
+        "paginas": 4,
+        "textoExtraido": true,
+        "sha256": "eb2f3174630217af946a86fd56788d418888d7841b9411ef5a45d35ed3b7cd01",
+        "vigencia": "Aprobación: 26/11/2019; reformado: 28 de enero de 2020"
+      },
+      "notas": [
+        "PDF oficial del plan anterior (publicado en el sitio en 2022).",
+        "Vigencia indicada en el PDF: Aprobación: 26/11/2019; reformado: 28 de enero de 2020.",
+        "El PDF indica «Código del curso: Por definir» y 2 UC; el histórico y la ficha del plan 202415 registran UCAB-00008 y 3 UC. Se conserva el dato del histórico."
+      ],
+      "fuentesRelacionadas": [
+        {
+          "tipo": "ficha_programa",
+          "titulo": "Innovación y Emprendimiento",
+          "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/innovacion-y-emprendimiento/",
+          "postId": 12749,
+          "nota": "Ficha del plan 202415 con el mismo nombre: «Innovación y Emprendimiento» (curso 00008, 3 UC, vigente desde 2019-11-26)."
+        }
+      ]
+    },
+    {
+      "subjectId": "sub_contabilidad-financiera",
+      "asignatura": "Contabilidad Financiera",
+      "codigoHistorico": "FACE 00024",
+      "periodoCursado": "202415 · Sem Sep/Ene 23-24 Pre",
+      "periodoCodigo": "202415",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Contabilidad Financiera",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/contabilidad-financiera/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12745",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12745,
+        "course": "00024",
+        "creditos": "5",
+        "vigencia": "2021-07-23"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_algebra-lineal",
+      "asignatura": "Álgebra Lineal",
+      "codigoHistorico": "FING 02001",
+      "periodoCursado": "202415 · Sem Sep/Ene 23-24 Pre",
+      "periodoCodigo": "202415",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Álgebra Lineal",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/algebra-lineal/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12737",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12737,
+        "course": "02001",
+        "creditos": "6",
+        "vigencia": "2024-02-19"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_ecuaciones-diferenciales-ordinarias",
+      "asignatura": "Ecuaciones Diferenciales Ordinarias",
+      "codigoHistorico": "FING 02006",
+      "periodoCursado": "202415 · Sem Sep/Ene 23-24 Pre",
+      "periodoCodigo": "202415",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Ecuaciones Diferenciales Ordinarias",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/ecuaciones-diferenciales-ordinarias/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12753",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12753,
+        "course": "02006",
+        "creditos": "4",
+        "vigencia": "2023-05-22"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_programacion-orientada-objetos",
+      "asignatura": "Programación Orientada a Objetos",
+      "codigoHistorico": "INFO 02003",
+      "periodoCursado": "202415 · Sem Sep/Ene 23-24 Pre",
+      "periodoCodigo": "202415",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Programación Orientada a Objetos",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/programacion-orientada-a-objetos/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12670",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12670,
+        "course": "02003",
+        "creditos": "7",
+        "vigencia": "2023-07-10"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_organizacion-computador",
+      "asignatura": "Organización del Computador",
+      "codigoHistorico": "INFO 02005",
+      "periodoCursado": "202415 · Sem Sep/Ene 23-24 Pre",
+      "periodoCodigo": "202415",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Organización del Computador",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/organizacion-del-computador/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12675",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12675,
+        "course": "02005",
+        "creditos": "5",
+        "vigencia": "2023-07-10"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_sistemas-informacion",
+      "asignatura": "Sistemas de Información",
+      "codigoHistorico": "INFO 2T204",
+      "periodoCursado": "202415 · Sem Sep/Ene 23-24 Pre",
+      "periodoCodigo": "202415",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Sistemas de Información",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/sistemas-de-informacion/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12672",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12672,
+        "course": "02004",
+        "creditos": "4",
+        "vigencia": "2023-07-10"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST.",
+        "Código del histórico: INFO 2T204; la ficha oficial registra el curso 02004. Se valida por nombre exacto de la asignatura."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_principios-marketing",
+      "asignatura": "Principios de Marketing",
+      "codigoHistorico": "INFO 2T350",
+      "periodoCursado": "202415 · Sem Sep/Ene 23-24 Pre",
+      "periodoCodigo": "202415",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Principios de Marketing",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/principios-de-marketing/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12729",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12729,
+        "course": "00350",
+        "creditos": "5",
+        "vigencia": "2021-07-23"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST.",
+        "Código del histórico: INFO 2T350; la ficha oficial registra el curso 00350. Se valida por nombre exacto de la asignatura."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_ecologia-ambiente-sustentabilidad",
+      "asignatura": "Ecología, Ambiente y Sustentabilidad",
+      "codigoHistorico": "UCAB 00003",
+      "periodoCursado": "202415 · Sem Sep/Ene 23-24 Pre",
+      "periodoCodigo": "202415",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Ecología, Ambiente y Sustentabilidad",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/ecologia-ambiente-y-sustentabilidad/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12747",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12747,
+        "course": "00003",
+        "creditos": "3",
+        "vigencia": "2015-04-21"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_calculo-vectorial",
+      "asignatura": "Cálculo Vectorial",
+      "codigoHistorico": "FING 02005",
+      "periodoCursado": "202420 · Intensivo Feb 2024 PR",
+      "periodoCodigo": "202420",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Cálculo Vectorial",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/calculo-vectorial/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12751",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12751,
+        "course": "02005",
+        "creditos": "5",
+        "vigencia": "2023-05-22"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_probabilidad-estadistica",
+      "asignatura": "Probabilidad y Estadística",
+      "codigoHistorico": "FING 02011",
+      "periodoCursado": "202425 · Sem Mar/Jul 23-24 PR",
+      "periodoCodigo": "202425",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Probabilidad y Estadística",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/probabilidad-y-estadistica/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12757",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12757,
+        "course": "02011",
+        "creditos": "5",
+        "vigencia": "2023-05-22"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_laboratorio-fisica",
+      "asignatura": "Laboratorio de Física",
+      "codigoHistorico": "FING 02013",
+      "periodoCursado": "202425 · Sem Mar/Jul 23-24 PR",
+      "periodoCodigo": "202425",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Laboratorio de Física",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/laboratorio-de-fisica/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12761",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12761,
+        "course": "02013",
+        "creditos": "2",
+        "vigencia": "2023-05-22"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_ingenieria-economica",
+      "asignatura": "Ingeniería Económica",
+      "codigoHistorico": "FING 02016",
+      "periodoCursado": "202425 · Sem Mar/Jul 23-24 PR",
+      "periodoCodigo": "202425",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Ingeniería Económica",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/ingenieria-economica/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12755",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12755,
+        "course": "02016",
+        "creditos": "4",
+        "vigencia": "2023-05-22"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_programacion-orientada-web",
+      "asignatura": "Programación Orientada a la Web",
+      "codigoHistorico": "INFO 02006",
+      "periodoCursado": "202425 · Sem Mar/Jul 23-24 PR",
+      "periodoCodigo": "202425",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Programación Orientada a la Web",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/programacion-orientada-a-la-web/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12677",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12677,
+        "course": "02006",
+        "creditos": "3",
+        "vigencia": "2023-07-10"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_ingenieria-software",
+      "asignatura": "Ingeniería de Software",
+      "codigoHistorico": "INFO 02007",
+      "periodoCursado": "202425 · Sem Mar/Jul 23-24 PR",
+      "periodoCodigo": "202425",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Ingeniería de Software",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/ingenieria-de-software/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12679",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12679,
+        "course": "02007",
+        "creditos": "5",
+        "vigencia": "2023-07-10"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_interaccion-humano-computador",
+      "asignatura": "Interacción Humano-Computador",
+      "codigoHistorico": "INFO 02008",
+      "periodoCursado": "202425 · Sem Mar/Jul 23-24 PR",
+      "periodoCodigo": "202425",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Interacción Humano-Computador",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/interaccion-humano-computador/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12681",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12681,
+        "course": "02008",
+        "creditos": "5",
+        "vigencia": "2023-07-10"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_sistemas-operativos",
+      "asignatura": "Sistemas Operativos",
+      "codigoHistorico": "INFO 02010",
+      "periodoCursado": "202515 · Sem Sep/Ene 24-25 PR",
+      "periodoCodigo": "202515",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Sistemas Operativos",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/sistemas-operativos/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12683",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12683,
+        "course": "02010",
+        "creditos": "5",
+        "vigencia": "2024-02-19"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_topicos-especiales-programacion",
+      "asignatura": "Tópicos Especiales de Programación",
+      "codigoHistorico": "INFO 02011",
+      "periodoCursado": "202515 · Sem Sep/Ene 24-25 PR",
+      "periodoCodigo": "202515",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Tópicos Especiales de Programación",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/topicos-especiales-de-programacion/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12685",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12685,
+        "course": "02011",
+        "creditos": "3",
+        "vigencia": "2023-07-10"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_sistemas-bases-datos",
+      "asignatura": "Sistemas de Bases de Datos",
+      "codigoHistorico": "INFO 02012",
+      "periodoCursado": "202515 · Sem Sep/Ene 24-25 PR",
+      "periodoCodigo": "202515",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Sistemas de Bases de Datos",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/sistemas-de-bases-de-datos/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12689",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12689,
+        "course": "02012",
+        "creditos": "6",
+        "vigencia": "2023-07-10"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_gestion-proyectos-software",
+      "asignatura": "Gestión de Proyectos de Software",
+      "codigoHistorico": "INFO 02013",
+      "periodoCursado": "202515 · Sem Sep/Ene 24-25 PR",
+      "periodoCodigo": "202515",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Gestión de Proyectos de Software",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/gestion-de-proyectos-de-software/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12687",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12687,
+        "course": "02013",
+        "creditos": "4",
+        "vigencia": "2023-07-10"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_electricidad-magnetismo",
+      "asignatura": "Electricidad y Magnetismo",
+      "codigoHistorico": "FING 02007",
+      "periodoCursado": "202525 · Sem Mar/Jul 24-25 PR",
+      "periodoCodigo": "202525",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Electricidad y Magnetismo",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/electricidad-y-magnetismo/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12759",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12759,
+        "course": "02007",
+        "creditos": "6",
+        "vigencia": "2023-05-22"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_redes-comunicacion-datos",
+      "asignatura": "Redes de Comunicación de Datos",
+      "codigoHistorico": "INFO 02016",
+      "periodoCursado": "202525 · Sem Mar/Jul 24-25 PR",
+      "periodoCodigo": "202525",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Redes de Comunicación de Datos",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/redes-de-comunicacion-de-datos/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12695",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12695,
+        "course": "02016",
+        "creditos": "6",
+        "vigencia": "2023-07-10"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_topicos-especiales-gestion-datos",
+      "asignatura": "Tópicos Especiales para la Gestión de Datos",
+      "codigoHistorico": "INFO 02017",
+      "periodoCursado": "202525 · Sem Mar/Jul 24-25 PR",
+      "periodoCodigo": "202525",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Tópicos Especiales para la Gestión de Datos",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/topicos-especiales-para-la-gestion-de-datos/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12702",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12702,
+        "course": "02017",
+        "creditos": "4",
+        "vigencia": "2023-07-10"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_ingenieria-requisitos",
+      "asignatura": "Ingeniería de Requisitos",
+      "codigoHistorico": "INFO 02018",
+      "periodoCursado": "202525 · Sem Mar/Jul 24-25 PR",
+      "periodoCodigo": "202525",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Ingeniería de Requisitos",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/ingenieria-de-requisitos/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12700",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12700,
+        "course": "02018",
+        "creditos": "4",
+        "vigencia": "2023-07-10"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_aseguramiento-calidad-software",
+      "asignatura": "Aseguramiento de la Calidad del Software",
+      "codigoHistorico": "INFO 02019",
+      "periodoCursado": "202525 · Sem Mar/Jul 24-25 PR",
+      "periodoCodigo": "202525",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Aseguramiento de la Calidad del Software",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/aseguramiento-de-la-calidad-del-software/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12697",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12697,
+        "course": "02019",
+        "creditos": "4",
+        "vigencia": "2023-07-10"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_etica-profesional",
+      "asignatura": "Ética Profesional",
+      "codigoHistorico": "FING 02014",
+      "periodoCursado": "202615 · Sem Sep/Ene 25-26 PR",
+      "periodoCodigo": "202615",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Ética Profesional",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/etica-profesional/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12769",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12769,
+        "course": "02014",
+        "creditos": "3",
+        "vigencia": "2023-05-22"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_ingles-i",
+      "asignatura": "Inglés I",
+      "codigoHistorico": "INFO 02014",
+      "periodoCursado": "202615 · Sem Sep/Ene 25-26 PR",
+      "periodoCodigo": "202615",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Inglés I",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/ingles-i/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12693",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12693,
+        "course": "02014",
+        "creditos": "4",
+        "vigencia": "2023-07-10"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_ciberseguridad",
+      "asignatura": "Ciberseguridad",
+      "codigoHistorico": "INFO 02023",
+      "periodoCursado": "202615 · Sem Sep/Ene 25-26 PR",
+      "periodoCodigo": "202615",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Ciberseguridad",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/ciberseguridad/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12710",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12710,
+        "course": "02023",
+        "creditos": "5",
+        "vigencia": "2023-07-10"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_inteligencia-negocios",
+      "asignatura": "Inteligencia de Negocios",
+      "codigoHistorico": "INFO 02024",
+      "periodoCursado": "202615 · Sem Sep/Ene 25-26 PR",
+      "periodoCodigo": "202615",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Inteligencia de Negocios",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/inteligencia-de-negocios/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12712",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12712,
+        "course": "02024",
+        "creditos": "3",
+        "vigencia": "2023-07-10"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST.",
+        "La ficha oficial no lista estrategias de evaluación (campo vacío en el origen)."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_metodos-numericos",
+      "asignatura": "Métodos Numéricos",
+      "codigoHistorico": "FING 02010",
+      "periodoCursado": "202625 · Sem Mar/Jul 25-26 PR",
+      "periodoCodigo": "202625",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Métodos Numéricos",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/metodos-numericos/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12763",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12763,
+        "course": "02010",
+        "creditos": "2",
+        "vigencia": "2023-05-22"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_inteligencia-artificial-aprendizaje-automatico",
+      "asignatura": "Inteligencia Artificial: Aprendizaje Automático",
+      "codigoHistorico": "INFO 02020",
+      "periodoCursado": "202625 · Sem Mar/Jul 25-26 PR",
+      "periodoCodigo": "202625",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Inteligencia Artificial: Aprendizaje Automático",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/inteligencia-artificial-aprendizaje-automatico/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12706",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12706,
+        "course": "02020",
+        "creditos": "4",
+        "vigencia": "2023-07-10"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_ingles-ii",
+      "asignatura": "Inglés II",
+      "codigoHistorico": "INFO 02021",
+      "periodoCursado": "202625 · Sem Mar/Jul 25-26 PR",
+      "periodoCodigo": "202625",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Inglés II",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/ingles-ii/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12708",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12708,
+        "course": "02021",
+        "creditos": "4",
+        "vigencia": "2023-07-10"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_desarrollo-software",
+      "asignatura": "Desarrollo de Software",
+      "codigoHistorico": "INFO 02025",
+      "periodoCursado": "202625 · Sem Mar/Jul 25-26 PR",
+      "periodoCodigo": "202625",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Desarrollo de Software",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/desarrollo-de-software/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12714",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12714,
+        "course": "02025",
+        "creditos": "5",
+        "vigencia": "2023-07-10"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_computacion-nube",
+      "asignatura": "Computación en la Nube",
+      "codigoHistorico": "INFO 02028",
+      "periodoCursado": "202625 · Sem Mar/Jul 25-26 PR",
+      "periodoCodigo": "202625",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Computación en la Nube",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/computacion-en-la-nube/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12721",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12721,
+        "course": "02028",
+        "creditos": "5",
+        "vigencia": "2023-07-10"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_arquitecturas-empresariales",
+      "asignatura": "Arquitecturas Empresariales",
+      "codigoHistorico": "INFO 02029",
+      "periodoCursado": "202625 · Sem Mar/Jul 25-26 PR",
+      "periodoCodigo": "202625",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Arquitecturas Empresariales",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/arquitecturas-empresariales/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12723",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12723,
+        "course": "02029",
+        "creditos": "4",
+        "vigencia": "2023-07-10"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_curso-trabajo-grado",
+      "asignatura": "Curso de Trabajo de Grado",
+      "codigoHistorico": "INFO IILCT",
+      "periodoCursado": "202630 · Intensivo Ago-2026 PR",
+      "periodoCodigo": "202630",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "NO ENCONTRADO / PENDIENTE",
+      "fuente": null,
+      "notas": [
+        "No existe ficha `programa` ni PDF de Programa de Asignatura para INFO IILCT en el sitio de Ingeniería Informática.",
+        "Solo figura como unidad curricular especial en el Plan de Estudio 202415 y en la página de Trabajo de Grado."
+      ],
+      "fuentesRelacionadas": [
+        {
+          "label": "Plan de Estudio 202415 (PDF oficial)",
+          "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2024/06/202415-INFO-plan_de_estudio.pdf"
+        },
+        {
+          "label": "Trabajo de Grado (página oficial)",
+          "url": "https://ingenieria.ucab.edu.ve/informatica/la-escuela/caracas/procesos-academicos/ingenieria-informatica/trabajo-de-grado/"
+        }
+      ]
+    },
+    {
+      "subjectId": "sub_arquitectura-computador-aplicada",
+      "asignatura": "Arquitectura del Computador Aplicada",
+      "codigoHistorico": "INFO 02015",
+      "periodoCursado": "202715 · Sem Sep/Ene 26-27 PR",
+      "periodoCodigo": "202715",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Arquitectura del Computador Aplicada",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/arquitectura-del-computador-aplicada/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12691",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12691,
+        "course": "02015",
+        "creditos": "7",
+        "vigencia": "2023-07-10"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST.",
+        "Créditos: el histórico registra 5 y la ficha oficial 7 UC. Se conserva el dato del histórico."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_investigacion-operaciones",
+      "asignatura": "Investigación de Operaciones",
+      "codigoHistorico": "INFO 02022",
+      "periodoCursado": "202715 · Sem Sep/Ene 26-27 PR",
+      "periodoCodigo": "202715",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Investigación de Operaciones",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/investigacion-de-operaciones/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12704",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12704,
+        "course": "02022",
+        "creditos": "5",
+        "vigencia": "2023-07-10"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_ingles-tecnico",
+      "asignatura": "Inglés Técnico",
+      "codigoHistorico": "INFO 02026",
+      "periodoCursado": "202715 · Sem Sep/Ene 26-27 PR",
+      "periodoCodigo": "202715",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Inglés Técnico",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/ingles-tecnico/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12718",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12718,
+        "course": "02026",
+        "creditos": "4",
+        "vigencia": "2023-07-10"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_evaluacion-sistemas-informaticos",
+      "asignatura": "Evaluación de Sistemas Informáticos",
+      "codigoHistorico": "INFO 02027",
+      "periodoCursado": "202715 · Sem Sep/Ene 26-27 PR",
+      "periodoCodigo": "202715",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "CONFIRMADO",
+      "fuente": {
+        "tipo": "ficha_programa",
+        "formato": "Ficha web oficial estructurada (HTML + API REST)",
+        "titulo": "Evaluación de Sistemas Informáticos",
+        "url": "https://ingenieria.ucab.edu.ve/informatica/plan-de-estudios/evaluacion-de-sistemas-informaticos/",
+        "urlApi": "https://ingenieria.ucab.edu.ve/informatica/wp-json/wp/v2/programa/12716",
+        "archivoLocal": "docs/programas/programas-plan-202415.json",
+        "postId": 12716,
+        "course": "02027",
+        "creditos": "4",
+        "vigencia": "2023-07-10"
+      },
+      "notas": [
+        "El sitio oficial publica este programa como ficha estructurada (post type `programa`), no como PDF; nombre, curso, créditos, unidades temáticas, resumen y bibliografía se verificaron en la ficha oficial y su API REST."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_electiva-inteligencia-artificial-aplicada",
+      "asignatura": "Ele: Inte. Artif. Aplic.",
+      "codigoHistorico": "TELE 82003",
+      "periodoCursado": "202715 · Sem Sep/Ene 26-27 PR",
+      "periodoCodigo": "202715",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "NO ENCONTRADO / PENDIENTE",
+      "fuente": null,
+      "notas": [
+        "No se localizó ficha `programa` ni PDF del programa para TELE 82003 («Ele: Inte. Artif. Aplic.») en el sitio de Ingeniería Informática ni mediante búsqueda en Google.",
+        "Puede tratarse de una electiva ofertada por otro departamento o con otro nombre oficial; se necesita el programa o enlace directo."
+      ],
+      "fuentesRelacionadas": []
+    },
+    {
+      "subjectId": "sub_electiva-ingles-intercultural",
+      "asignatura": "Electiva: Inglés Intercultural",
+      "codigoHistorico": "UCAB 80011",
+      "periodoCursado": "202715 · Sem Sep/Ene 26-27 PR",
+      "periodoCodigo": "202715",
+      "plan": "Plan 202415 (Septiembre 2023)",
+      "estado": "NO ENCONTRADO / PENDIENTE",
+      "fuente": null,
+      "notas": [
+        "No se localizó ficha `programa` ni PDF del programa en el sitio de Ingeniería Informática.",
+        "La electiva se oferta desde Lenguas Extranjeras (lenguasextranjeras.ucab.edu.ve), fuera del repositorio de programas de Ingeniería Informática; se necesita el programa/syllabus oficial."
+      ],
+      "fuentesRelacionadas": [
+        {
+          "label": "Lenguas Extranjeras UCAB",
+          "url": "https://lenguasextranjeras.ucab.edu.ve/"
+        }
+      ]
+    }
+  ],
+  "fueraDeAlcance": [
+    {
+      "subjectId": "sub_bases-para-emprender",
+      "asignatura": "Bases para Emprender",
+      "codigoHistorico": "EXTE 20360",
+      "motivo": "Curso de extensión; no forma parte del plan de pregrado de Ingeniería Informática y no se buscó programa de asignatura."
+    },
+    {
+      "subjectId": "sub_protocolo-academico-social",
+      "asignatura": "Protocolo Académico, Social e Imagen del funcionario de Protocolo",
+      "codigoHistorico": "RRHH RR039",
+      "motivo": "Curso de extensión; no forma parte del plan de pregrado de Ingeniería Informática y no se buscó programa de asignatura."
+    },
+    {
+      "subjectId": "sub_desarrollo-blockchain-web3",
+      "asignatura": "Desarrollo Blockchain y Web3",
+      "codigoHistorico": "DIPL H7001",
+      "motivo": "Curso de extensión; no forma parte del plan de pregrado de Ingeniería Informática y no se buscó programa de asignatura."
+    }
+  ],
+  "pdfs": [
+    {
+      "id": 8257,
+      "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-comprension-y-produccion-de-textos.pdf",
+      "title": "Comprensión y Producción de Textos",
+      "bytes": 97259,
+      "sha256": "32ffa16d718c7240af4ddbde0dd1a2a4469de8cb87de8b8e51467ddcec13ef63"
+    },
+    {
+      "id": 8302,
+      "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-matematica-basica.pdf",
+      "title": "Matemática Básica",
+      "bytes": 153517,
+      "sha256": "33c9a86331be4c9b8d03da8dd847c0ca160252dc507fea34d034f5065b86a007"
+    },
+    {
+      "id": 8277,
+      "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-introduccion-a-la-informatica.pdf",
+      "title": "Introducción a la Informática",
+      "bytes": 828355,
+      "sha256": "b0855b5df2659042d748b06680f881729ccf0a80b31e9039b99b148567188888"
+    },
+    {
+      "id": 8307,
+      "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-identidad-liderazgo-y-compromiso-i.pdf",
+      "title": "Identidad, Liderazgo y Compromiso I",
+      "bytes": 484662,
+      "sha256": "743c23e69ac8c9533ac2aab5a3af1c71791d6b263c1fd9048b76b258fbf27422"
+    },
+    {
+      "id": 8301,
+      "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-geometria-plana-y-trigonometria.pdf",
+      "title": "Geometría Plana y Trigonometría",
+      "bytes": 114525,
+      "sha256": "d117978569844c912c118e851d74bec75d1b74ab274a4f879f578093337a4994"
+    },
+    {
+      "id": 8308,
+      "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-identidad-liderazgo-y-compromiso-ii.pdf",
+      "title": "Identidad, Liderazgo y Compromiso II",
+      "bytes": 502191,
+      "sha256": "7d56c04099dac4ddc1100f1e130d7bf2feaf53fb2be097fed3e7c31b1f769b53"
+    },
+    {
+      "id": 8266,
+      "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-fisica-general.pdf",
+      "title": "Física General",
+      "bytes": 97293,
+      "sha256": "963d6866fe50801fcbda7a1d02a1fe01921c5383c1ed1857e49ff04f30a5680e"
+    },
+    {
+      "id": 8247,
+      "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-algoritmos-y-programacion-i.pdf",
+      "title": "Algoritmos y Programación I",
+      "bytes": 95427,
+      "sha256": "ae1bbecff1bfd6cb5358c270392ace6ad1f60bef81b90a65dd3c56410b886a4a"
+    },
+    {
+      "id": 10559,
+      "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/08/mar-2022-logica-computacional.pdf",
+      "title": "Lógica Computacional",
+      "bytes": 581260,
+      "sha256": "056bca965f60f98407e18513db390460d3793a27eb7b56739da0cbdbd606767a"
+    },
+    {
+      "id": 8310,
+      "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-calculo-i.pdf",
+      "title": "Cálculo I",
+      "bytes": 407500,
+      "sha256": "4b49e73b3e617854896a802553bbeaf1be7ce61365b67a504175b73cc1a6328a"
+    },
+    {
+      "id": 8309,
+      "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-calculo-ii.pdf",
+      "title": "Cálculo II",
+      "bytes": 369831,
+      "sha256": "9952856e3031fda6f046336253f1f392c34fa05d83039049d782a601ac0caa08"
+    },
+    {
+      "id": 8282,
+      "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-matematicas-discretas.pdf",
+      "title": "Matemáticas Discretas",
+      "bytes": 118099,
+      "sha256": "693dd1768b9e855a994e026d539ec604d76cafacd0987054ecb38c7d88b034d4"
+    },
+    {
+      "id": 8248,
+      "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-algoritmos-y-programacion-ii.pdf",
+      "title": "Algoritmos y Programación II",
+      "bytes": 97128,
+      "sha256": "cafcf05d22e7d4b23fd18888b4258ca84f022cf2938db40d4da64f865a11e7f2"
+    },
+    {
+      "id": 8275,
+      "url": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-innovacion-y-emprendimiento.pdf",
+      "title": "Innovación y Emprendimiento",
+      "bytes": 576657,
+      "sha256": "eb2f3174630217af946a86fd56788d418888d7841b9411ef5a45d35ed3b7cd01"
+    }
+  ]
+}
