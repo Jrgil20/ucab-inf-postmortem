@@ -1,0 +1,71 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { afterEach, describe, expect, it } from "vitest";
+import { PeriodsPage } from "./PeriodsPage";
+
+function renderPeriodsPage() {
+  return render(
+    <MemoryRouter>
+      <PeriodsPage />
+    </MemoryRouter>,
+  );
+}
+
+describe("PeriodsPage", () => {
+  afterEach(cleanup);
+
+  it("muestra los hitos de cada periodo aunque esté colapsado", () => {
+    renderPeriodsPage();
+    expect(screen.getByText("Cierre de la pandemia")).toBeTruthy();
+    expect(screen.getByText("Irrupción de la IA")).toBeTruthy();
+    expect(screen.getByText("Embajador estudiantil de IBM Z")).toBeTruthy();
+    expect(screen.queryAllByRole("table")).toHaveLength(0);
+  });
+
+  it("inicia con los periodos colapsados y permite expandirlos", () => {
+    renderPeriodsPage();
+    expect(screen.queryAllByRole("table")).toHaveLength(0);
+
+    const toggle = screen.getAllByRole("button", { name: /Ver \d+ materias?/i })[0]!;
+    fireEvent.click(toggle);
+
+    expect(screen.getAllByRole("table").length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("button", { name: "Ocultar" }).length).toBeGreaterThan(0);
+  });
+
+  it("busca materias y expande automáticamente el periodo que coincide", () => {
+    renderPeriodsPage();
+    fireEvent.change(screen.getByLabelText("Buscar"), {
+      target: { value: "Cálculo Vectorial" },
+    });
+
+    expect(screen.getByRole("status").textContent).toContain("1 materia en 1 periodo");
+    expect(screen.getAllByRole("link", { name: "Cálculo Vectorial" }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("table").length).toBe(1);
+  });
+
+  it("filtra por plan de estudio y por periodo", () => {
+    renderPeriodsPage();
+    fireEvent.change(screen.getByLabelText("Plan de estudio"), {
+      target: { value: "plan_202415" },
+    });
+    expect(screen.getByRole("status").textContent).toContain("en 8 periodos");
+
+    fireEvent.change(screen.getByLabelText("Plan de estudio"), {
+      target: { value: "all" },
+    });
+    fireEvent.change(screen.getByLabelText("Periodo"), {
+      target: { value: "pandemia" },
+    });
+    expect(screen.getByRole("status").textContent).toContain("en 3 periodos");
+  });
+
+  it("muestra un estado vacío cuando nada coincide", () => {
+    renderPeriodsPage();
+    fireEvent.change(screen.getByLabelText("Buscar"), {
+      target: { value: "materia-que-no-existe-xyz" },
+    });
+    expect(screen.getByText("Ninguna materia coincide con los filtros")).toBeTruthy();
+  });
+});
