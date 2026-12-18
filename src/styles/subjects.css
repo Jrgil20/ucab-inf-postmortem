@@ -656,6 +656,10 @@
   opacity: 0.8;
 }
 
+.row-flag--project {
+  color: var(--blue);
+}
+
 .row-empty {
   color: #b1a691;
 }

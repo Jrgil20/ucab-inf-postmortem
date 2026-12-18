@@ -250,6 +250,22 @@
   color: var(--ink-soft);
 }
 
+.subject-links__group + .subject-links__group {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+
+.github-card__group + .github-card__group {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px dashed var(--line);
+}
+
+.github-card__group .subject-links__label {
+  margin-bottom: 7px;
+}
+
 .link-list--external {
   gap: 9px;
 }

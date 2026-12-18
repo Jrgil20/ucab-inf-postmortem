@@ -13,6 +13,7 @@ import {
   getStudyPlanForPeriod,
   isIntensivePeriod,
   isPandemicPeriod,
+  splitSubjectLinks,
   type SubjectAcademicSummary,
   type SubjectProgress,
 } from "../../domain/selectors";
@@ -56,6 +57,7 @@ function SubjectDetailContent({ subject }: { subject: Subject }) {
   const progress = getSubjectProgress(recapData, subject);
   const notebooks = getSubjectNotebooks(recapData, subject.id);
   const links = subject.links ?? [];
+  const { projects: projectLinks, others: otherLinks } = splitSubjectLinks(links);
   const instructors = getSubjectInstructors(recapData, subject.id);
   const program = getProgramForSubject(programsData, subject.id);
   const programMarkdown = useLoadedContent(program?.contentRef?.ref, loadProgramContentRef);
@@ -320,11 +322,28 @@ function SubjectDetailContent({ subject }: { subject: Subject }) {
                 ) : null}
                 {links.length > 0 ? (
                   <div className={notebooks.length > 0 ? "subject-links" : undefined}>
-                    <p className="subject-links__label">Repositorios y enlaces externos</p>
-                    <ExternalLinkList
-                      links={links}
-                      className="link-list link-list--external"
-                    />
+                    {projectLinks.length > 0 ? (
+                      <div className="subject-links__group">
+                        <p className="subject-links__label">Proyecto de la materia</p>
+                        <ExternalLinkList
+                          links={projectLinks}
+                          className="link-list link-list--external"
+                        />
+                      </div>
+                    ) : null}
+                    {otherLinks.length > 0 ? (
+                      <div className="subject-links__group">
+                        <p className="subject-links__label">
+                          {projectLinks.length > 0
+                            ? "Otros enlaces"
+                            : "Repositorios y enlaces externos"}
+                        </p>
+                        <ExternalLinkList
+                          links={otherLinks}
+                          className="link-list link-list--external"
+                        />
+                      </div>
+                    ) : null}
                   </div>
                 ) : null}
                 {instructors.length > 0 ? (

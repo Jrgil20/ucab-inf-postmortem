@@ -1,8 +1,12 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, BookOpen, ExternalLink, NotebookPen } from "lucide-react";
+import { ArrowUpRight, BookOpen, ExternalLink, FolderGit2, NotebookPen } from "lucide-react";
 import type { Subject } from "../../domain/model";
-import type { SubjectAcademicSummary, SubjectProgress } from "../../domain/selectors";
+import {
+  splitSubjectLinks,
+  type SubjectAcademicSummary,
+  type SubjectProgress,
+} from "../../domain/selectors";
 import { countLabel } from "../format";
 import { ProgressBar } from "./ProgressBar";
 
@@ -28,6 +32,7 @@ export function SubjectCard({
       ? `Nota ${academic.finalGrade} · ${periodHint}`
       : periodHint;
 
+  const { projects, others } = splitSubjectLinks(subject.links ?? []);
   const metaParts: ReactNode[] = [];
   function addMeta(key: string, icon: ReactNode, label: string) {
     if (metaParts.length > 0) {
@@ -59,11 +64,20 @@ export function SubjectCard({
       countLabel(progress.activeNotebooks, "material activo", "materiales activos"),
     );
   }
-  if (progress.linksCount > 0) {
+  if (projects.length > 0) {
+    addMeta(
+      "projects",
+      <FolderGit2 size={15} aria-hidden="true" />,
+      projects.length === 1
+        ? "Proyecto de la materia"
+        : countLabel(projects.length, "proyecto de la materia", "proyectos de la materia"),
+    );
+  }
+  if (others.length > 0) {
     addMeta(
       "links",
       <ExternalLink size={15} aria-hidden="true" />,
-      countLabel(progress.linksCount, "enlace", "enlaces"),
+      countLabel(others.length, "enlace", "enlaces"),
     );
   }
 
@@ -120,10 +134,6 @@ export function SubjectCard({
             {progress.digitizationResolved} con digitalización resuelta
           </p>
         </div>
-      ) : null}
-
-      {progress.topicsTotal === 0 && progress.activeNotebooks === 0 ? (
-        <p className="subject-card__links-note">Material externo vinculado.</p>
       ) : null}
 
       <div className="subject-card__footer">

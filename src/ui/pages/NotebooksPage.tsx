@@ -8,7 +8,11 @@ import {
   filterRegisteredMaterial,
   type MaterialFilter,
 } from "../../domain/material";
-import { getSubject, getSubjectsWithLinks } from "../../domain/selectors";
+import {
+  getSubject,
+  getSubjectsWithLinks,
+  splitSubjectLinks,
+} from "../../domain/selectors";
 import { countLabel } from "../format";
 import {
   DIGITIZATION_STATUS_META,
@@ -295,27 +299,48 @@ export function NotebooksPage() {
             </div>
           ) : (
             <div className="github-grid">
-              {filteredGithub.map(({ subject, links }) => (
-                <article key={subject.id} className="panel github-card">
-                  <div className="github-card__head">
-                    <h3>
-                      <Link
-                        to={`/materias/${subject.id}`}
-                        className="text-link text-link--inline"
-                      >
-                        {subject.name}
-                      </Link>
-                    </h3>
-                    {subject.code ? (
-                      <span className="github-card__code">{subject.code}</span>
+              {filteredGithub.map(({ subject, links }) => {
+                const { projects, others } = splitSubjectLinks(links);
+                return (
+                  <article key={subject.id} className="panel github-card">
+                    <div className="github-card__head">
+                      <h3>
+                        <Link
+                          to={`/materias/${subject.id}`}
+                          className="text-link text-link--inline"
+                        >
+                          {subject.name}
+                        </Link>
+                      </h3>
+                      {subject.code ? (
+                        <span className="github-card__code">{subject.code}</span>
+                      ) : null}
+                    </div>
+                    {projects.length > 0 ? (
+                      <div className="github-card__group">
+                        <p className="subject-links__label">Proyecto de la materia</p>
+                        <ExternalLinkList
+                          links={projects}
+                          className="link-list link-list--external"
+                        />
+                      </div>
                     ) : null}
-                  </div>
-                  <ExternalLinkList
-                    links={links}
-                    className="link-list link-list--external"
-                  />
-                </article>
-              ))}
+                    {others.length > 0 ? (
+                      <div className="github-card__group">
+                        <p className="subject-links__label">
+                          {projects.length > 0
+                            ? "Otros enlaces"
+                            : "Repositorios y enlaces externos"}
+                        </p>
+                        <ExternalLinkList
+                          links={others}
+                          className="link-list link-list--external"
+                        />
+                      </div>
+                    ) : null}
+                  </article>
+                );
+              })}
             </div>
           )}
         </section>

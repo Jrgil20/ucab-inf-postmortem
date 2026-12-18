@@ -37,6 +37,7 @@ export type StudyPlanId = z.infer<typeof StudyPlanIdSchema>;
 // ---------- Referencias embebidas ----------
 
 export const LinkKindSchema = z.enum([
+  "proyecto",
   "repositorio",
   "documento",
   "video",

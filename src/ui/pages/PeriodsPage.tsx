@@ -8,6 +8,7 @@ import {
   FileQuestion,
   FileText,
   Flag,
+  FolderGit2,
   Info,
   NotebookPen,
   ScanText,
@@ -394,6 +395,7 @@ export function PeriodsPage() {
                           const program = getProgramForSubject(programsData, subject.id);
                           const work = workBySubject.get(subject.id);
                           const hasRecap = work !== undefined && hasSubjectWork(work);
+                          const otherLinks = work ? work.links - work.projectLinks : 0;
                           const submeta = [
                             subject.code ?? "Sin código",
                             record.grade !== undefined ? `Nota ${record.grade}` : null,
@@ -444,10 +446,22 @@ export function PeriodsPage() {
                                         {countLabel(work.notebooks, "material", "materiales")}
                                       </span>
                                     ) : null}
-                                    {work.links > 0 ? (
+                                    {work.projectLinks > 0 ? (
+                                      <span className="row-flag row-flag--project">
+                                        <FolderGit2 size={13} aria-hidden="true" />
+                                        {work.projectLinks === 1
+                                          ? "Proyecto de la materia"
+                                          : countLabel(
+                                              work.projectLinks,
+                                              "proyecto de la materia",
+                                              "proyectos de la materia",
+                                            )}
+                                      </span>
+                                    ) : null}
+                                    {otherLinks > 0 ? (
                                       <span className="row-flag">
                                         <ExternalLink size={13} aria-hidden="true" />
-                                        {countLabel(work.links, "enlace", "enlaces")}
+                                        {countLabel(otherLinks, "enlace", "enlaces")}
                                       </span>
                                     ) : null}
                                     {work.topics > 0 ? (

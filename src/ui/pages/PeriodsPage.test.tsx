@@ -61,6 +61,17 @@ describe("PeriodsPage", () => {
     expect(screen.getByRole("status").textContent).toContain("en 3 periodos");
   });
 
+  it("separa en Análisis el proyecto de la materia de los enlaces restantes", () => {
+    renderPeriodsPage();
+    fireEvent.change(screen.getByLabelText("Buscar"), {
+      target: { value: "Algoritmos y Programación II" },
+    });
+
+    expect(screen.getByText("Proyecto de la materia")).toBeTruthy();
+    expect(screen.getByText("1 enlace")).toBeTruthy();
+    expect(screen.queryByText("2 enlaces")).toBeNull();
+  });
+
   it("muestra un estado vacío cuando nada coincide", () => {
     renderPeriodsPage();
     fireEvent.change(screen.getByLabelText("Buscar"), {

@@ -42,6 +42,19 @@ describe("NotebooksPage", () => {
 
     expect(screen.getByRole("status").textContent).toContain("1 materia · 1 enlace");
     expect(container.querySelectorAll(".github-card")).toHaveLength(1);
+    expect(screen.getByText("Proyecto de la materia")).toBeTruthy();
+    expect(screen.queryByText("Otros enlaces")).toBeNull();
+  });
+
+  it("secciona los enlaces de cada materia en proyecto y otros recursos", () => {
+    const { container } = renderNotebooksPage();
+    fireEvent.click(screen.getByRole("tab", { name: /Enlaces de GitHub/i }));
+
+    const tepCard = Array.from(container.querySelectorAll(".github-card")).find((card) =>
+      card.textContent?.includes("Tópicos Especiales de Programación"),
+    );
+    expect(tepCard?.textContent).toContain("Proyecto de la materia");
+    expect(tepCard?.textContent).toContain("Otros enlaces");
   });
 
   it("filtra el material registrado por estado de análisis", () => {

@@ -75,6 +75,8 @@ export interface SubjectWorkCounts {
   /** Material de estudio vigente (activo o archivado, sin descartados). */
   notebooks: number;
   links: number;
+  /** Subconjunto de `links`: repositorios del proyecto de la materia. */
+  projectLinks: number;
 }
 
 export interface PeriodCounts {
@@ -134,12 +136,32 @@ export interface SubjectLinksEntry {
   links: LinkRef[];
 }
 
+export interface SubjectLinkGroups {
+  /** Enlaces marcados como proyecto de la materia. */
+  projects: LinkRef[];
+  /** Resto de repositorios, notas y material externo. */
+  others: LinkRef[];
+}
+
+export function isProjectLink(link: LinkRef): boolean {
+  return link.kind === "proyecto";
+}
+
+/** Separa los enlaces de una materia entre proyecto de la materia y otros recursos. */
+export function splitSubjectLinks(links: ReadonlyArray<LinkRef>): SubjectLinkGroups {
+  return {
+    projects: links.filter(isProjectLink),
+    others: links.filter((link) => !isProjectLink(link)),
+  };
+}
+
 /** Conteo único de trabajo por materia: temas, material vigente y enlaces. */
 export function getSubjectWorkCounts(
   data: RecapData,
   subjectId: string,
 ): SubjectWorkCounts {
   const subject = getSubject(data, subjectId);
+  const links = subject?.links ?? [];
   return {
     topics: subject?.topics.length ?? 0,
     notebooks: data.notebooks.filter(
@@ -147,7 +169,8 @@ export function getSubjectWorkCounts(
         notebook.disposition !== "descartado" &&
         notebook.subjectIds.includes(subjectId),
     ).length,
-    links: subject?.links?.length ?? 0,
+    links: links.length,
+    projectLinks: links.filter(isProjectLink).length,
   };
 }
 

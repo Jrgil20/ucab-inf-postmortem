@@ -293,7 +293,28 @@ describe("dataset real de ucab-inf-postmortem", () => {
 
     const allLinks = entries.flatMap((entry) => entry.links);
     expect(allLinks.every((link) => link.url.startsWith("https://github.com/Jrgil20/"))).toBe(true);
-    expect(allLinks.every((link) => link.kind === "repositorio")).toBe(true);
+    expect(
+      allLinks.every((link) => link.kind === "repositorio" || link.kind === "proyecto"),
+    ).toBe(true);
+    const projectLinks = allLinks.filter((link) => link.kind === "proyecto");
+    expect(projectLinks).toHaveLength(12);
+    expect(projectLinks.map((link) => link.url)).toEqual(
+      expect.arrayContaining([
+        "https://github.com/Jrgil20/AlgProg1",
+        "https://github.com/Jrgil20/Proyecto_AlgProgram2",
+        "https://github.com/Jrgil20/ucab-pow-sveltekit",
+        "https://github.com/Jrgil20/TEP_Proyecto_202515-16012_G1",
+        "https://github.com/Jrgil20/Proyecto-BI-Stands",
+        "https://github.com/Jrgil20/devsecops-local",
+      ]),
+    );
+    const algProg2Links = entries.find(
+      (entry) => entry.subject.id === "sub_algoritmos-programacion-ii",
+    )?.links;
+    expect(algProg2Links?.find((link) => link.url.endsWith("/Proyecto_AlgProgram2"))?.kind).toBe(
+      "proyecto",
+    );
+    expect(algProg2Links?.find((link) => link.url.endsWith("/C_"))?.kind).toBe("repositorio");
     expect(new Set(allLinks.map((link) => link.url)).size).toBe(allLinks.length);
     expect(allLinks.filter((link) => link.url.includes("/UCAB/tree/main/"))).toHaveLength(4);
     expect(getSubjectLinks(recapData, "sub_algebra-lineal")).toEqual([]);

@@ -7,7 +7,7 @@
 
 - **26 materias** con material vinculado.
 - **64 enlaces** en total: **60 repositorios** y **4 carpetas** del vault privado [`Jrgil20/UCAB`](https://github.com/Jrgil20/UCAB).
-- Los enlaces se guardan en `subjects[].links[]` de `src/data/recap.json` (esquema `LinkRef`: `label`, `url`, `kind: "repositorio"`); no se copia contenido de los repositorios a la app.
+- Los enlaces se guardan en `subjects[].links[]` de `src/data/recap.json` (esquema `LinkRef`: `label`, `url`, `kind`). `kind: "proyecto"` marca los **12 enlaces** que son proyecto de la materia; el resto usa `kind: "repositorio"` (52). No se copia contenido de los repositorios a la app.
 - El repositorio `UCAB` es privado: sus enlaces abren correctamente con la sesión de GitHub del dueño.
 
 ## Mapeo por materia
@@ -33,7 +33,7 @@
 
 - `src/data/recap.json`: `links[]` en 26 materias.
 - `src/domain/model.ts`: `SubjectSchema.links` con `LinkRefSchema` e invariante de URL única por materia.
-- `src/domain/selectors.ts`: `getSubjectLinks` y `getSubjectsWithLinks`.
-- **Ficha de materia** (`/#/materias/:subjectId`): panel **Material vinculado** con los enlaces externos y contador combinado de material registrado + enlaces.
-- **Periodos** (`/#/periodos`): la columna **Análisis** indica cuántos enlaces tiene cada materia.
-- **Material** (`/#/material`): sección **Repositorios y material en GitHub** agrupada por materia, filtrable por la búsqueda y la materia seleccionada.
+- `src/domain/selectors.ts`: `getSubjectLinks`, `getSubjectsWithLinks`, `splitSubjectLinks` y `isProjectLink`.
+- **Ficha de materia** (`/#/materias/:subjectId`): panel **Material vinculado** con los enlaces externos separados en **Proyecto de la materia** y **Otros enlaces**, y contador combinado de material registrado + enlaces.
+- **Periodos** (`/#/periodos`): la columna **Análisis** separa **Proyecto de la materia** del conteo de enlaces restantes.
+- **Material** (`/#/material`): sección **Repositorios y material en GitHub** agrupada por materia, con los enlaces de cada materia separados en **Proyecto de la materia** y **Otros enlaces**, filtrable por la búsqueda y la materia seleccionada.

@@ -30,6 +30,20 @@ describe("OverviewPage", () => {
     expect(screen.getByRole("heading", { level: 3, name: "Algoritmos y Programación I" })).toBeTruthy();
   });
 
+  it("separa en las tarjetas el proyecto de la materia de los enlaces externos", () => {
+    const { container } = render(
+      <MemoryRouter>
+        <OverviewPage />
+      </MemoryRouter>,
+    );
+
+    const algProgCard = Array.from(container.querySelectorAll(".subject-card")).find((card) =>
+      card.textContent?.includes("Algoritmos y Programación I"),
+    );
+    expect(algProgCard?.textContent).toContain("Proyecto de la materia");
+    expect(algProgCard?.textContent).toContain("3 enlaces");
+  });
+
   it("sustituye los hitos de egreso por planes y resumen de periodos", () => {
     render(
       <MemoryRouter>

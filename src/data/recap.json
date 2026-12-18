@@ -222,7 +222,7 @@
         {
           "label": "AlgProg1: Juego de la Vida en Pascal (proyecto 2022)",
           "url": "https://github.com/Jrgil20/AlgProg1",
-          "kind": "repositorio"
+          "kind": "proyecto"
         },
         {
           "label": "Algoritmos y Programación 1: 7 retos de repaso semanal en Python",
@@ -286,7 +286,7 @@
         {
           "label": "Centro de Estudiantes: proyecto en C (Mar/Jul 2022-2023)",
           "url": "https://github.com/Jrgil20/Proyecto_AlgProgram2",
-          "kind": "repositorio"
+          "kind": "proyecto"
         },
         {
           "label": "C_: ejercicios de programación en C++",
@@ -568,7 +568,7 @@
         {
           "label": "ucab-pow-sveltekit: proyecto SvelteKit y TypeScript (POW 2024-15)",
           "url": "https://github.com/Jrgil20/ucab-pow-sveltekit",
-          "kind": "repositorio"
+          "kind": "proyecto"
         },
         {
           "label": "Parcial 202425: Piedra, Papel o Tijera en HTML, CSS y JavaScript",
@@ -596,7 +596,7 @@
         {
           "label": "ReserveHoy: sistema de reservas en línea (proyecto de equipo)",
           "url": "https://github.com/Jrgil20/ReserveHoy",
-          "kind": "repositorio"
+          "kind": "proyecto"
         },
         {
           "label": "TriUnityHR: sistema de gestión de RRHH en Java MVC",
@@ -681,7 +681,7 @@
         {
           "label": "Proyecto TEP 202515 (sección 16012, grupo 1): integración de APIs",
           "url": "https://github.com/Jrgil20/TEP_Proyecto_202515-16012_G1",
-          "kind": "repositorio"
+          "kind": "proyecto"
         },
         {
           "label": "Material del curso TEP: sistemas de tipos, genéricos y asincronía",
@@ -696,7 +696,7 @@
         {
           "label": "Borrador del proyecto TEP 202515",
           "url": "https://github.com/Jrgil20/-draft_TEP-project",
-          "kind": "repositorio"
+          "kind": "proyecto"
         },
         {
           "label": "Vault UCAB — Semestre 5: Tópicos Especiales de Programación (5 clases)",
@@ -714,12 +714,12 @@
         {
           "label": "SBD_G9: proyecto de Sistemas de Bases de Datos (Sep24-Ene25, grupo 9)",
           "url": "https://github.com/Jrgil20/SBD_G9",
-          "kind": "repositorio"
+          "kind": "proyecto"
         },
         {
           "label": "ValProyecto: diseño ER y SQL para museo y RRHH (SBD 202525)",
           "url": "https://github.com/Jrgil20/ValProyecto",
-          "kind": "repositorio"
+          "kind": "proyecto"
         },
         {
           "label": "Vault UCAB — Semestre 5: Sistemas de Bases de Datos (documentos de referencia)",
@@ -768,7 +768,7 @@
         {
           "label": "Proyecto de Redes: monitoreo y telemetría con MQTT y Telegram",
           "url": "https://github.com/Jrgil20/MQTT-ProyectoRedes",
-          "kind": "repositorio"
+          "kind": "proyecto"
         }
       ]
     },
@@ -868,7 +868,7 @@
         {
           "label": "Proyecto BI Stands: ETL, data warehouse y análisis para alquiler de stands",
           "url": "https://github.com/Jrgil20/Proyecto-BI-Stands",
-          "kind": "repositorio"
+          "kind": "proyecto"
         }
       ]
     },
@@ -986,7 +986,7 @@
         {
           "label": "Monitor de cadena de frío con ESP32-S3 (proyecto de Arquitectura del Computador Aplicada)",
           "url": "https://github.com/Jrgil20/watchdog-cadena-frio",
-          "kind": "repositorio"
+          "kind": "proyecto"
         }
       ]
     },
@@ -1036,7 +1036,7 @@
         {
           "label": "DevSecOps Local: proyecto final del curso (LLM local, RAG, LoRA, MCP y seguridad)",
           "url": "https://github.com/Jrgil20/devsecops-local",
-          "kind": "repositorio"
+          "kind": "proyecto"
         }
       ]
     },
