@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ucab-inf-postmortem">
+  <rect width="64" height="64" rx="14" fill="#0a182c"/>
+  <rect x="7.5" y="7.5" width="49" height="49" rx="9" fill="none" stroke="#e4bd76" stroke-opacity=".55"/>
+  <text x="32" y="44" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="600" fill="#e4bd76">P</text>
+</svg>
