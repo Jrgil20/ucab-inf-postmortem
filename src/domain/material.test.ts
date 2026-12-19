@@ -25,16 +25,16 @@ describe("filtros de material de estudio", () => {
         query: "",
         subjectId: "sub_algebra-lineal",
         materialFilter: "por-resumir",
-      }).map((notebook) => notebook.id),
-    ).toEqual(["nb_algebra-lineal-202415"]);
+      }),
+    ).toEqual([]);
 
     expect(
       filterRegisteredMaterial(recapData, {
         query: "",
         subjectId: "all",
         materialFilter: "resumido",
-      }),
-    ).toEqual([]);
+      }).map((notebook) => notebook.id),
+    ).toEqual(["nb_algebra-lineal-202415", "nb_calculo-vectorial-202420"]);
   });
 
   it("filtra los enlaces de GitHub por materia, etiqueta y URL", () => {

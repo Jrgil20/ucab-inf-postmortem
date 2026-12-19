@@ -110,6 +110,16 @@ describe("dataset real de ucab-inf-postmortem", () => {
     ]);
   });
 
+  it("describe el aporte breve de las 58 materias del histórico", () => {
+    expect(recapData.subjects).toHaveLength(58);
+    for (const subject of recapData.subjects) {
+      expect(subject.contribution?.trim().length ?? 0, subject.id).toBeGreaterThan(10);
+      expect(subject.contribution?.length ?? 0, subject.id).toBeLessThanOrEqual(160);
+    }
+    const algebra = recapData.subjects.find((subject) => subject.id === "sub_algebra-lineal");
+    expect(algebra?.contribution).toContain("matrices");
+  });
+
   it("resume las métricas académicas reales de pregrado y extensión", () => {
     const stats = getOverviewStats(recapData);
     expect(stats).toMatchObject({
@@ -118,13 +128,15 @@ describe("dataset real de ucab-inf-postmortem", () => {
       pregradoSubjects: 55,
       extensionSubjects: 3,
       gradedSubjects: 14,
+      subjectProjects: 12,
+      subjectsWithProjects: 10,
       topicsTotal: 16,
-      topicsCompleted: 0,
-      topicsInProgress: 16,
+      topicsCompleted: 16,
+      topicsInProgress: 0,
       topicsPending: 0,
       activeNotebooks: 2,
       digitizationResolved: 0,
-      summarizedNotebooks: 0,
+      summarizedNotebooks: 2,
       milestonesTotal: 0,
     });
   });
@@ -247,7 +259,7 @@ describe("dataset real de ucab-inf-postmortem", () => {
     expect(notebook?.period).toBe("202415");
     expect(notebook?.instructors).toEqual(["Elvira Sabal"]);
     expect(notebook?.digitizationStatus).toBe("en_proceso");
-    expect(notebook?.summaryStatus).toBe("pendiente");
+    expect(notebook?.summaryStatus).toBe("resumido");
   });
 
   it("vincula el material de GitHub a las 26 materias correspondientes", () => {

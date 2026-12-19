@@ -12,7 +12,7 @@ Un **producto interno** sobre un espacio vectorial $V$ sobre $\mathbb{R}$ es una
 
 Sobre $V$ complejo se pide **simetría hermítica** $\langle u,v\rangle=\overline{\langle v,u\rangle}$, linealidad en el primer argumento y conjugada-linealidad en el segundo (en algunos textos se invierte la convención; hay que mantenerla en todos los cálculos), y $\langle v,v\rangle\ge 0$ con igualdad solo para $v=0$. En particular $\langle v,v\rangle\in\mathbb{R}$.
 
-**Ejemplos:** en $\mathbb{R}^n$, el producto punto $\langle u,v\rangle=u\cdot v=\sum_{i=1}^n u_iv_i$; en $\mathbb{C}^n$, $\langle u,v\rangle=\sum_{i=1}^n u_i\overline{v_i}$; en polinomios o funciones continuas, $\langle f,g\rangle=\int_a^b f(x)g(x)\,dx$ (con el conjugado en el caso complejo).
+**Ejemplos:** en $\mathbb{R}^n$, el producto punto $\langle u,v\rangle=u\cdot v=\sum_{i=1}^n u_iv_i$; en $\mathbb{C}^n$, $\langle u,v\rangle=\sum_{i=1}^n u_i\overline{v_i}$; en polinomios o funciones continuas sobre $\mathbb{R}$, $\langle f,g\rangle=\int_a^b f(x)g(x)\,dx$; sobre $\mathbb{C}$, $\langle f,g\rangle=\int_a^b f(x)\overline{g(x)}\,dx$.
 
 La **norma** (o longitud) inducida es $\|v\|=\sqrt{\langle v,v\rangle}$, y la **distancia** entre $u$ y $v$ es $d(u,v)=\|u-v\|$. Propiedades: $\|v\|\ge 0$ con igualdad solo para $v=0$; $\|cv\|=|c|\,\|v\|$; **desigualdad de Cauchy–Schwarz**
 

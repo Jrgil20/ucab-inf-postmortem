@@ -4,7 +4,7 @@
 
 ## 1. Vectores en $\mathbb{R}^2$ y $\mathbb{R}^3$
 
-Un vector de $\mathbb{R}^3$ es una terna $u=(u_1,u_2,u_3)$; también se escribe $u=u_1\mathbf{i}+u_2\mathbf{j}+u_3\mathbf{k}$, donde $\mathbf{i}=(1,0,0)$, $\mathbf{j}=(0,1,0)$ y $\mathbf{k}=(0,0,1)$ son los vectores de la base canónica. Geométricamente, un vector puede representarse como una flecha con longitud, dirección y sentido; dos flechas representan el mismo vector si tienen igual longitud, dirección y sentido (vectores libres). Un **punto** $P=(x,y,z)$ indica una posición; el vector que va de $P$ a $Q$ es $\overrightarrow{PQ}=Q-P$.
+Un vector de $\mathbb{R}^3$ es una terna $u=(u_1,u_2,u_3)$; también se escribe $u=u_1\mathbf{i}+u_2\mathbf{j}+u_3\mathbf{k}$, donde $\mathbf{i}=(1,0,0)$, $\mathbf{j}=(0,1,0)$ y $\mathbf{k}=(0,0,1)$ son los vectores de la base canónica. Geométricamente, un vector puede representarse como una flecha con longitud, dirección y sentido; dos flechas representan el mismo vector si tienen igual longitud, dirección y sentido (vectores libres). Un **sistema de coordenadas cartesianas** en el espacio fija un origen $O$ y tres ejes mutuamente perpendiculares; un **punto** $P=(x,y,z)$ indica una posición y su **vector de posición** es $\overrightarrow{OP}=(x,y,z)$. El vector que va de $P$ a $Q$ es $\overrightarrow{PQ}=Q-P$.
 
 La **norma** o módulo de $u=(u_1,u_2,u_3)$ es
 

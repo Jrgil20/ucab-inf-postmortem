@@ -45,6 +45,8 @@ $$
 \Delta z=f(x+\Delta x,y+\Delta y)-f(x,y).
 $$
 
+**Incremento parcial.** Si solo cambia $x$ (con $y$ fija), el incremento parcial es $\Delta_x z=f(x+\Delta x,y)-f(x,y)$; si solo cambia $y$, $\Delta_y z=f(x,y+\Delta y)-f(x,y)$. El incremento total $\Delta z$ recoge ambos cambios a la vez y, en general, no coincide con la suma $\Delta_x z+\Delta_y z$: por ejemplo, para $z=xy$ se tiene $\Delta z=y\,\Delta x+x\,\Delta y+\Delta x\,\Delta y$, mientras que $\Delta_x z+\Delta_y z=y\,\Delta x+x\,\Delta y$.
+
 **Derivadas parciales.** La derivada parcial respecto de $x$ en $(a,b)$ es
 
 $$
@@ -68,7 +70,7 @@ $$
 dz=f_x(a,b)\,dx+f_y(a,b)\,dy,
 $$
 
-y para incrementos pequeños $\Delta z\approx dz$. Una condición **suficiente** (no necesaria) de diferenciabilidad es que las derivadas parciales sean continuas en una vecindad de $(a,b)$. Ser diferenciable implica continuidad y existencia de las parciales, pero el recíproco es falso: $f(x,y)=x^2y/(x^2+y^2)$ para $(x,y)\ne(0,0)$, con $f(0,0)=0$, es continua, tiene $f_x(0,0)=f_y(0,0)=0$, pero no es diferenciable en el origen (por $y=x$, $f(h,h)/\sqrt{2h^2}=1/(2\sqrt2)\not\to0$).
+y para incrementos pequeños $\Delta z\approx dz$. Una condición **suficiente** (no necesaria) de diferenciabilidad es que las derivadas parciales sean continuas en una vecindad de $(a,b)$. Ser diferenciable implica continuidad y existencia de las parciales, pero el recíproco es falso: $f(x,y)=x^2y/(x^2+y^2)$ para $(x,y)\ne(0,0)$, con $f(0,0)=0$, es continua, tiene $f_x(0,0)=f_y(0,0)=0$, pero no es diferenciable en el origen (por $y=x$, $\left\lvert f(h,h)\right\rvert/\sqrt{2h^2}=1/(2\sqrt2)\not\to0$).
 
 **Ejemplo comparativo.** Para $z=x^2y^3$ en $(2,1)$ con $\Delta x=0{,}01$ y $\Delta y=-0{,}02$:
 

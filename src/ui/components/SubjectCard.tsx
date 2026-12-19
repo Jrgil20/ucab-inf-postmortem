@@ -92,6 +92,9 @@ export function SubjectCard({
       <div>
         <Heading className="subject-card__title">{subject.name}</Heading>
         <p className="subject-card__meta">{metaParts}</p>
+        {subject.contribution ? (
+          <p className="subject-card__contribution">{subject.contribution}</p>
+        ) : null}
       </div>
 
       {progress.topicsTotal > 0 ? (

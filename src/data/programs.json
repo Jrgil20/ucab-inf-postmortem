@@ -40,16 +40,20 @@
     },
     {
       "subjectId": "sub_introduccion-informatica",
-      "status": "pendiente_ocr",
+      "status": "disponible",
       "kind": "pdf",
       "plan": "Plan anterior (PN8; PDFs mar-2022)",
       "title": "Introducción a la Informática",
-      "vigencia": "No indicada en el PDF",
+      "vigencia": "Octubre 2015",
       "sourceFormat": "PDF oficial",
       "officialUrl": "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-introduccion-a-la-informatica.pdf",
       "pageCount": 4,
+      "contentRef": {
+        "format": "markdown",
+        "ref": "introduccion-informatica.md"
+      },
       "notes": [
-        "PDF escaneado sin capa de texto (4 páginas). Se verificó visualmente la primera página: «PROGRAMA DE ASIGNATURA», Introducción a la Informática, 5 UC, vigente desde Octubre 2015. Requiere OCR/transcripción para la Fase 2."
+        "PDF sin capa de texto (4 páginas; la cuarta está en blanco). El extracto Markdown proviene de una transcripción OCR fiel versionada en docs/programas/ocr/introduccion-informatica.md."
       ]
     },
     {
@@ -6454,8 +6458,10 @@
       "plan": "Plan 202415 (Septiembre 2023)",
       "title": "Curso de Trabajo de Grado",
       "notes": [
-        "No existe ficha programa ni PDF de Programa de Asignatura para INFO IILCT en el sitio de Ingeniería Informática.",
-        "Solo figura como unidad curricular especial en el Plan de Estudio 202415 y en la página de Trabajo de Grado."
+        "Sin ficha programa ni PDF de Programa de Asignatura público para INFO IILCT en la web oficial UCAB (revisadas las APIs de Ingeniería Informática y la biblioteca de medios, el Plan 202415 y búsquedas web).",
+        "El Plan de Estudio 202415 registra la fila «INFO IILCT Curso de Trabajo de Grado» con prelación 151 UC y sin HT/HP/HL, UC, taxonomía ni modalidad asignadas, al final del bloque de sexto semestre.",
+        "La página oficial de Trabajo de Grado y la de Inscripciones exigen aprobar el Curso de Trabajo de Grado para presentar la propuesta e inscribir Trabajo de Grado; la noticia de la Escuela (2023) indica que sustituye al Seminario de Grado y es autogestionado por el estudiante desde el sexto semestre.",
+        "Advertencia: el PDF histórico mar-2022-seminario-de-trabajo-de-grado.pdf corresponde al derogado «Seminario de Trabajo de Grado» (3 UC, octavo semestre, plan anterior) y no es el programa de INFO IILCT."
       ],
       "relatedSources": [
         {
@@ -6465,6 +6471,16 @@
         {
           "label": "Trabajo de Grado (página oficial)",
           "url": "https://ingenieria.ucab.edu.ve/informatica/la-escuela/caracas/procesos-academicos/ingenieria-informatica/trabajo-de-grado/"
+        },
+        {
+          "label": "Inscripciones — Ingeniería Informática (Caracas)",
+          "url": "https://ingenieria.ucab.edu.ve/informatica/la-escuela/caracas/procesos-academicos/ingenieria-informatica/inscripciones/",
+          "note": "Requisito para inscribir Trabajo de Grado: haber aprobado Desarrollo del Software y realizado el Curso de Trabajo de Grado."
+        },
+        {
+          "label": "Noticia: Ingeniería Informática actualizó su plan de estudios (2023)",
+          "url": "https://ingenieria.ucab.edu.ve/informatica/?noticia=de-la-inteligencia-artificial-al-machine-learning-ingenieria-informatica-actualizo-su-plan-de-estudios",
+          "note": "Describe el Curso de Trabajo de Grado como autogestionado por el estudiante, realizable desde el sexto semestre, en sustitución del Seminario de Grado."
         }
       ]
     },
@@ -7027,23 +7043,52 @@
       "plan": "Plan 202415 (Septiembre 2023)",
       "title": "Ele: Inte. Artif. Aplic.",
       "notes": [
-        "No se localizó ficha programa ni PDF del programa para TELE 82003 («Ele: Inte. Artif. Aplic.») en el sitio de Ingeniería Informática ni mediante búsqueda en Google.",
-        "Puede tratarse de una electiva ofertada por otro departamento o con otro nombre oficial; se necesita el programa o enlace directo."
+        "Sin ficha programa ni PDF oficial del programa para TELE 82003 («Ele: Inte. Artif. Aplic.») en la web UCAB: revisadas las APIs y la biblioteca de medios de Ingeniería Informática y de Ingeniería en Telecomunicaciones, el catálogo de electivas, la malla 202715 de Telecom y búsquedas web; el código TELE 82003 no aparece.",
+        "La página oficial de Programas Electivas de Telecomunicaciones no incluye esta materia; TELE80100 («Productividad en Inteligencia Artificial para No Informáticos») es otra electiva distinta y no debe usarse como su programa.",
+        "Solo hay indicios externos no oficiales (Soutec/Proyecto U y una nota de prensa de agosto de 2026) sobre una nueva materia «Inteligencia Artificial Aplicada» en la UCAB desde septiembre de 2026; no confirman el código TELE 82003 ni aportan créditos, unidades, evaluación o bibliografía oficiales."
+      ],
+      "relatedSources": [
+        {
+          "label": "Programas Electivas — Ingeniería en Telecomunicaciones",
+          "url": "https://ingenieria.ucab.edu.ve/telecomunicaciones/noticias-2/",
+          "note": "Consultada: lista 5 electivas y no incluye TELE 82003; TELE80100 («Productividad en Inteligencia Artificial para No Informáticos») es otra asignatura."
+        },
+        {
+          "label": "Malla curricular 202715 — Ingeniería en Telecomunicaciones (PDF oficial)",
+          "url": "https://ingenieria.ucab.edu.ve/telecomunicaciones/wp-content/uploads/sites/5/2026/06/Malla-aprobada-202715.pdf",
+          "note": "Solo contempla casillas genéricas «Electiva Profesional»; no lista el código TELE 82003."
+        }
       ]
     },
     {
       "subjectId": "sub_electiva-ingles-intercultural",
-      "status": "no_localizado",
+      "status": "disponible",
+      "kind": "pdf",
       "plan": "Plan 202415 (Septiembre 2023)",
-      "title": "Electiva: Inglés Intercultural",
+      "title": "Inglés Intercultural",
+      "vigencia": "No indicada en el PDF",
+      "sourceFormat": "PDF oficial",
+      "officialUrl": "https://drive.google.com/file/d/169C6UTJQkKGkg2b5IVy_KbrYb2URVvVh/view",
+      "pageCount": 4,
+      "contentRef": {
+        "format": "markdown",
+        "ref": "electiva-ingles-intercultural.md"
+      },
       "notes": [
-        "No se localizó ficha programa ni PDF del programa en el sitio de Ingeniería Informática.",
-        "La electiva se oferta desde Lenguas Extranjeras (lenguasextranjeras.ucab.edu.ve), fuera del repositorio de programas de Ingeniería Informática; se necesita el programa/syllabus oficial."
+        "PDF oficial de Programa de Unidad Curricular (Pregrado) del Centro para el Desarrollo de Lenguas Extranjeras, alojado en Google Drive y enlazado desde dos páginas oficiales UCAB: Lenguas Extranjeras (materias-electivas-2) y la ficha de Asignaturas Electivas de Ingeniería Informática (ancla #ucab-80011-ingles-intercultural).",
+        "Vigencia: el PDF no indica fecha de aprobación ni vigencia (campos en blanco); la página oficial del CDLE lo publica para 202715 («Horarios 2027-15»).",
+        "Código UCAB 80011: proviene de la ficha oficial de Ingeniería Informática; el campo «Código de la Unidad Curricular» está en blanco en el PDF.",
+        "El PDF tiene 4 páginas y 3 UC (electiva, inter-facultad, presencial, TA/6, evaluación continua con reparación). El extracto Markdown proviene de una transcripción fiel versionada en docs/programas/transcripciones/ingles-intercultural.md.",
+        "La ficha de Asignaturas Electivas de Ingeniería Informática la clasifica como electiva Complementaria; su popup contiene por error contenido de italiano, por lo que no debe usarse como fuente temática."
       ],
       "relatedSources": [
         {
-          "label": "Lenguas Extranjeras UCAB",
-          "url": "https://lenguasextranjeras.ucab.edu.ve/"
+          "label": "Lenguas Extranjeras UCAB — Materias Electivas",
+          "url": "https://lenguasextranjeras.ucab.edu.ve/materias-electivas-2/"
+        },
+        {
+          "label": "Asignaturas Electivas — Ingeniería Informática (UCAB 80011)",
+          "url": "https://ingenieria.ucab.edu.ve/informatica/la-escuela/caracas/procesos-academicos/ingenieria-informatica/inscripciones/asignaturas-electivas/#ucab-80011-ingles-intercultural"
         }
       ]
     }

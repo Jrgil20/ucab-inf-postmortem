@@ -4,7 +4,7 @@
 
 ## 1. Alcance según la planificación
 
-En la hoja de planificación, la semana 5 distribuye estos contenidos así: **Teorema de Green** (lunes), **Teorema de Stokes** (martes) y **Teorema de Gauss** (miércoles). En el bloque del miércoles aparece una **anotación manuscrita «No va»**, por lo que el Teorema de Gauss podría estar excluido de la evaluación; conviene confirmarlo con el docente o con las correcciones de clase. Se incluye aquí por completitud y porque cierra la relación entre los tres teoremas. El **Parcial 4** (viernes de esa semana) corresponde a Campos Vectoriales y Teoremas.
+En la hoja de planificación, la semana 5 distribuye estos contenidos así: **Teorema de Green** (lunes), **Teorema de Stokes** (martes) y **Teorema de Gauss** (miércoles). Junto a este último aparece una **anotación manuscrita «No va»**, que lo excluye del curso o de la evaluación según la planificación (la hoja no aclara si el ajuste es solo de esa sección o de toda la cátedra); conviene confirmarlo con el docente o con las correcciones de clase. Se incluye aquí por completitud y porque cierra la relación entre los tres teoremas. El **Parcial 4** (viernes de esa semana) corresponde a Campos Vectoriales y Teoremas.
 
 Los tres resultados tienen la misma estructura: relacionan una integral sobre el **borde** de un objeto con una integral de una **derivada** (rotor o divergencia) sobre el objeto completo.
 
@@ -17,7 +17,7 @@ $$
 =\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dA.
 $$
 
-**Hipótesis y orientación.** $C$ debe ser cerrada, simple (sin autointersecciones) y suave a trozos; la orientación positiva deja a $D$ a la izquierda al recorrer $C$ (antihoraria). Si $D$ tiene agujeros, se aplica el teorema a cada componente de la frontera: la exterior en sentido antihorario y las interiores en sentido horario. Con orientación horaria, ambos miembros cambian de signo.
+**Hipótesis y orientación.** $C$ debe ser cerrada, simple (sin autointersecciones) y suave a trozos; la orientación positiva deja a $D$ a la izquierda al recorrer $C$ (antihoraria). Si $D$ tiene agujeros, se aplica el teorema a cada componente de la frontera: la exterior en sentido antihorario y las interiores en sentido horario. Con orientación horaria, la integral de línea cambia de signo respecto de la fórmula anterior.
 
 **Aplicaciones.** Convierte integrales de línea en dobles y viceversa. Para una curva positivamente orientada, el área de $D$ se obtiene como
 
@@ -87,7 +87,7 @@ Ambos miembros valen $\pi$.
 
 ## 4. Teorema de Gauss (divergencia)
 
-> **Nota:** en la hoja de planificación, el bloque del Teorema de Gauss aparece marcado a mano como **«No va»**, por lo que podría no entrar en la evaluación. Se desarrolla a continuación por completitud y para entender la relación con Green y Stokes.
+> **Nota:** en la hoja de planificación, el bloque del Teorema de Gauss aparece marcado a mano como **«No va»**, por lo que queda excluido del curso o de la evaluación según esa anotación. Se desarrolla a continuación por completitud y para entender la relación con Green y Stokes.
 
 **Enunciado.** Sea $E$ un sólido acotado cuya frontera $S=\partial E$ es una superficie cerrada, suave a trozos, orientada con normal exterior. Si $\mathbf{F}=\langle P,Q,R\rangle$ tiene derivadas parciales continuas en una región abierta que contiene a $E$, entonces
 
@@ -132,4 +132,4 @@ Estos teoremas son la base de métodos numéricos en electromagnetismo (ecuacion
 - [ ] Calculo rotores y aplico Stokes eligiendo la orientación compatible entre superficie y frontera.
 - [ ] Calculo divergencias y aplico Gauss en superficies cerradas con normal exterior.
 - [ ] Reconozco cuándo el Teorema de Gauss no es aplicable (superficie abierta o singularidades) y cómo rodearlas.
-- [ ] Recuerdo que, según la planificación, el Teorema de Gauss aparece marcado como «No va» y podría no evaluarse.
+- [ ] Recuerdo que la anotación manuscrita «No va» de la planificación deja fuera al Teorema de Gauss del curso o de la evaluación.

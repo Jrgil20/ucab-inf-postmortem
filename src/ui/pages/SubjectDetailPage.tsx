@@ -87,6 +87,13 @@ function SubjectDetailContent({ subject }: { subject: Subject }) {
         </div>
       </PageHeader>
 
+      {subject.contribution ? (
+        <section className="subject-contribution panel" aria-label="Aporte de la materia">
+          <span className="subject-contribution__label">Aporte</span>
+          <p>{subject.contribution}</p>
+        </section>
+      ) : null}
+
       <section className="meta-grid meta-grid--four panel" aria-label="Ficha de la materia">
         <div className="meta-item">
           <span className="meta-item__label">Código</span>

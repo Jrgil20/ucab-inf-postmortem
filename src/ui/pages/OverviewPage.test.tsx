@@ -16,7 +16,7 @@ describe("OverviewPage", () => {
 
     expect(
       screen.getByText(
-        "38 fichas 202415 · 13 PDFs plan anterior · 4 pendientes (1 OCR · 3 sin localizar)",
+        "38 fichas 202415 · 15 PDFs oficiales · 2 pendientes (2 sin localizar)",
       ),
     ).toBeTruthy();
     expect(
@@ -42,6 +42,7 @@ describe("OverviewPage", () => {
     );
     expect(algProgCard?.textContent).toContain("Proyecto de la materia");
     expect(algProgCard?.textContent).toContain("3 enlaces");
+    expect(algProgCard?.textContent).toContain("Pensamiento algorítmico");
   });
 
   it("sustituye los hitos de egreso por planes y resumen de periodos", () => {

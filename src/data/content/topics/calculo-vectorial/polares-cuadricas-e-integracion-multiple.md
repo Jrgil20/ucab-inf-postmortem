@@ -58,7 +58,7 @@ con al menos uno de $A,\dots,F$ no nulo. Completando cuadrados y, si hace falta,
 | --- | --- | --- |
 | Elipsoide | $\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1$ | Acotada; trazas elipses |
 | Hiperboloide de una hoja | $\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=1$ | Una sola pieza; trazas $z=k$ elipses |
-| Hiperboloide de dos hojas | $\frac{z^2}{c^2}-\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$ | Dos piezas; trazas $z=k$ elipses si $\lvert z\rvert\ge c$ |
+| Hiperboloide de dos hojas | $\frac{z^2}{c^2}-\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$ | Dos piezas; trazas $z=k$ elipses para $\lvert z\rvert>c$ (un punto si $\lvert z\rvert=c$) |
 | Paraboloide elíptico | $z=\frac{x^2}{a^2}+\frac{y^2}{b^2}$ | Abre hacia un eje; trazas $z=k\ge0$ elipses |
 | Paraboloide hiperbólico (silla) | $z=\frac{x^2}{a^2}-\frac{y^2}{b^2}$ | Trazas horizontales hipérbolas; punto de silla |
 | Cono elíptico | $z^2=\frac{x^2}{a^2}+\frac{y^2}{b^2}$ | Dos mantos unidos en el vértice; trazas $z=k$ elipses |
@@ -187,6 +187,22 @@ V=\int_0^1\int_0^{1-x}\int_0^{1-x-y}dz\,dy\,dx
 =\int_0^1\frac{(1-x)^2}{2}\,dx=\frac16.
 $$
 
+**Coordenadas esféricas.** Cuando el sólido tiene simetría esférica se usan las coordenadas esféricas $(\rho,\theta,\varphi)$, con $\rho\ge0$ la distancia al origen ($\rho^2=x^2+y^2+z^2$), $\theta$ el ángulo azimutal (como en polares) y $\varphi\in[0,\pi]$ el ángulo polar medido desde el semieje $z$ positivo:
+
+$$
+x=\rho\sin\varphi\cos\theta,\qquad
+y=\rho\sin\varphi\sin\theta,\qquad
+z=\rho\cos\varphi,\qquad
+dV=\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta.
+$$
+
+**Ejemplo.** Volumen de la esfera de radio $R$:
+
+$$
+V=\int_0^{2\pi}\int_0^{\pi}\int_0^R\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta
+=(2\pi)(2)\left(\frac{R^3}{3}\right)=\frac{4}{3}\pi R^3.
+$$
+
 ## 6. Errores comunes
 
 - Olvidar el factor $r$ en $dA=r\,dr\,d\theta$ o en $dV=r\,dz\,dr\,d\theta$.
@@ -198,7 +214,7 @@ $$
 
 ## 7. Alcance del Parcial 3, conexión y checklist
 
-Según la hoja de planificación, el **Parcial 3** corresponde a Integrales Múltiples; esta guía cubre las coordenadas polares, las superficies cuádricas y las integrales dobles y triples necesarias para ese bloque.
+Según la hoja de planificación, el **Parcial 3** corresponde a Integrales Múltiples; esta guía cubre las coordenadas polares y los sistemas cilíndrico y esférico (este último incluido en la ficha oficial de la asignatura), las superficies cuádricas y las integrales dobles y triples necesarias para ese bloque.
 
 Estas herramientas se usan en gráficos por computadora y CAD (áreas y volúmenes de sólidos), física (masa, centros de masa y momentos), probabilidad (densidades conjuntas) y métodos numéricos de integración.
 
@@ -206,4 +222,5 @@ Estas herramientas se usan en gráficos por computadora y CAD (áreas y volúmen
 - [ ] Identifico cuádricas por su ecuación canónica y por sus trazas.
 - [ ] Elijo el orden de integración adecuado, dibujo el dominio y cambio el orden cuando conviene.
 - [ ] Calculo áreas planas, áreas de superficies curvas y volúmenes con integrales dobles y triples.
+- [ ] Convierto integrales triples a coordenadas cilíndricas o esféricas usando $dV=r\,dz\,dr\,d\theta$ o $dV=\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta$.
 - [ ] Verifico los límites de integración y las unidades del resultado.

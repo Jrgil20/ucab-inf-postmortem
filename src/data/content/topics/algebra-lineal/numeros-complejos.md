@@ -62,7 +62,7 @@ Además, $|z|=\sqrt{2}$, $|w|=\sqrt{13}$ y $|zw|=|5-i|=\sqrt{26}=\sqrt{2}\sqrt{1
 
 ## 3. Formas polar y exponencial. Potencias y raíces
 
-Si $z=a+bi\ne 0$, su representación en el plano complejo permite escribir
+Si $z=a+bi\ne 0$, su representación en el plano complejo permite escribir, usando la **fórmula de Euler** $e^{i\theta}=\cos\theta+i\sin\theta$,
 
 $$
 z=r(\cos\theta+i\sin\theta)=r e^{i\theta},

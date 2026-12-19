@@ -157,9 +157,9 @@ export function PeriodsPage() {
           <Badge tone="neutral">
             {countLabel(stats.pregradoSubjects, "materia de pregrado", "materias de pregrado")}
           </Badge>
-          {stats.gradedSubjects > 0 ? (
+          {stats.subjectProjects > 0 ? (
             <Badge tone="green">
-              {countLabel(stats.gradedSubjects, "nota de 17 o más", "notas de 17 o más")}
+              {countLabel(stats.subjectProjects, "proyecto de materia", "proyectos de materias")}
             </Badge>
           ) : null}
           {stats.extensionSubjects > 0 ? (
@@ -386,6 +386,7 @@ export function PeriodsPage() {
                       <thead>
                         <tr>
                           <th scope="col">Materia</th>
+                          <th scope="col">Aporte</th>
                           <th scope="col">Programa</th>
                           <th scope="col">Análisis</th>
                         </tr>
@@ -408,6 +409,9 @@ export function PeriodsPage() {
                               <td className="record-subject">
                                 <Link to={`/materias/${subject.id}`}>{subject.name}</Link>
                                 <span className="record-submeta">{submeta}</span>
+                              </td>
+                              <td className="record-contribution">
+                                {subject.contribution ?? <span className="row-empty">—</span>}
                               </td>
                               <td className="record-program">
                                 {program ? (

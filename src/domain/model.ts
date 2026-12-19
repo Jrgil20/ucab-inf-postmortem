@@ -170,6 +170,12 @@ export const SubjectSchema = z.object({
   /** Código del histórico, por ejemplo "FING 02001". */
   code: z.string().min(1).optional(),
   area: z.string().optional(),
+  /** Aporte breve de la materia en lenguaje sencillo (editable en recap.json). */
+  contribution: z
+    .string()
+    .min(1, "El aporte de la materia no puede estar vacío")
+    .max(160, "El aporte de la materia debe ser breve (máximo 160 caracteres)")
+    .optional(),
   /** Enlaces externos de la materia (repositorios de GitHub, notas, etc.). */
   links: z.array(LinkRefSchema).optional(),
   topics: z.array(TopicSchema),

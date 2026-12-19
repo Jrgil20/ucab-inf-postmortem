@@ -62,10 +62,10 @@ export function OverviewPage() {
   const periodCounts = getPeriodCounts(data);
   const periodHint = periodCountsHint(periodCounts);
 
-  const academicHint = countLabel(
-    stats.gradedSubjects,
-    "materia con nota de 17 o más",
-    "materias con nota de 17 o más",
+  const projectsHint = countLabel(
+    stats.subjectProjects,
+    "proyecto de materia",
+    "proyectos de materias",
   );
 
   const openItems: OpenItem[] = [];
@@ -133,7 +133,7 @@ export function OverviewPage() {
           icon={BookOpen}
           label="Materias de pregrado"
           value={stats.pregradoSubjects}
-          hint={stats.pregradoSubjects === 0 ? "Sin materias registradas" : academicHint}
+          hint={stats.pregradoSubjects === 0 ? "Sin materias registradas" : projectsHint}
         />
         <StatCard
           icon={History}

@@ -171,13 +171,13 @@ El conjunto solución es una recta en $\mathbb{R}^3$: $(0,1,0)+t(1,-2,1)$.
 
 Si $A$ es cuadrada de orden $n$ y $\det(A)\ne 0$, entonces $\operatorname{rg}(A)=n$ y todo sistema $Ax=b$ tiene solución única $x=A^{-1}b$. Si $\det(A)=0$, el sistema no puede ser determinado: o es incompatible o es compatible indeterminado. Para una matriz rectangular, la compatibilidad se decide comparando $\operatorname{rg}(A)$ con $\operatorname{rg}(A\mid b)$, y el número de parámetros libres es $n-\operatorname{rg}(A)$.
 
-Cuando $Ax=b$ es compatible, el conjunto de soluciones es
+Cuando $Ax=b$ es compatible y $x_p$ es una solución particular, el conjunto de soluciones es
 
 $$
-x=x_p+\ker(A),\qquad \ker(A)=\{v\in K^n:Av=0\},
+\{x\in K^n:Ax=b\}=x_p+\ker(A),\qquad \ker(A)=\{v\in K^n:Av=0\}.
 $$
 
-donde $x_p$ es una solución particular. Así, el sistema homogéneo describe las direcciones en las que se puede variar una solución sin salirse de él, y $\dim\ker(A)=n-\operatorname{rg}(A)$ es el número de variables libres (teorema de la dimensión).
+Así, el sistema homogéneo describe las direcciones en las que se puede variar una solución sin salirse de él, y $\dim\ker(A)=n-\operatorname{rg}(A)$ es el número de variables libres (teorema de la dimensión).
 
 ## 6. Errores comunes
 

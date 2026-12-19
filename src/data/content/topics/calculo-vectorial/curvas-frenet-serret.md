@@ -39,7 +39,7 @@ $$
 \mathbf{N}=\mathbf{B}\times\mathbf{T}.
 $$
 
-Estas fórmulas requieren $\mathbf{r}'\times\mathbf{r}''\ne\mathbf{0}$. Si $\mathbf{r}'\times\mathbf{r}''=\mathbf{0}$, la curvatura es nula y el triedro no queda definido por ellas.
+Estas fórmulas requieren $\mathbf{r}'\times\mathbf{r}''\ne\mathbf{0}$. Si $\mathbf{r}'\times\mathbf{r}''=\mathbf{0}$, la curvatura es nula en ese punto y el triedro no queda definido por ellas.
 
 ## 3. Curvatura y torsión
 
@@ -68,7 +68,7 @@ $$
 \tau(t)=\frac{(\mathbf{r}'(t)\times\mathbf{r}''(t))\cdot\mathbf{r}'''(t)}{\lVert\mathbf{r}'(t)\times\mathbf{r}''(t)\rVert^2}.
 $$
 
-Se usa la convención de signo de la última fórmula. Interpretación: $\kappa=0$ en una recta (localmente); una curva plana (contenida en un plano, no necesariamente una recta) tiene $\tau=0$ en todos sus puntos y, recíprocamente, si $\tau=0$ en un intervalo con $\kappa>0$, la curva yace en un plano; $\tau>0$ indica que la curva gira hacia $\mathbf{B}$ (hélice dextrógira) y $\tau<0$ hacia el lado opuesto. Algunos textos invierten el signo de $\tau$; hay que declarar la convención empleada.
+Se usa la convención de signo de la última fórmula. Interpretación: una recta tiene $\kappa=0$ en todos sus puntos; que $\kappa=0$ en un punto aislado (por ejemplo, en una inflexión) no implica que la curva sea una recta. Una curva plana (contenida en un plano, no necesariamente una recta) tiene $\tau=0$ en todos sus puntos y, recíprocamente, si $\tau=0$ en un intervalo con $\kappa>0$, la curva yace en un plano; $\tau>0$ indica que la curva gira hacia $\mathbf{B}$ (hélice dextrógira) y $\tau<0$ hacia el lado opuesto. Algunos textos invierten el signo de $\tau$; hay que declarar la convención empleada.
 
 ## 4. Fórmulas de Frenet-Serret
 

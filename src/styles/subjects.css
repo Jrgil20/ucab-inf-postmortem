@@ -71,6 +71,37 @@
   color: var(--ink-soft);
 }
 
+.subject-card__contribution {
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.subject-contribution {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 12px 17px;
+}
+
+.subject-contribution__label {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.subject-contribution p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-strong);
+}
+
 .meta-dot {
   opacity: 0.5;
 }
@@ -585,7 +616,7 @@
 }
 
 .record-table {
-  min-width: 560px;
+  min-width: 780px;
   font-size: 13px;
 }
 
@@ -625,6 +656,14 @@
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.record-contribution {
+  min-width: 220px;
+  max-width: 340px;
+  font-size: 12.5px;
   line-height: 1.45;
   color: var(--ink-soft);
 }

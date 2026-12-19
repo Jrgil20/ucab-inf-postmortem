@@ -145,8 +145,8 @@ export function SettingsPage() {
             <dd>{stats.extensionSubjects}</dd>
           </div>
           <div>
-            <dt>Materias con nota (17+)</dt>
-            <dd>{stats.gradedSubjects}</dd>
+            <dt>Proyectos de materias</dt>
+            <dd>{stats.subjectProjects}</dd>
           </div>
           <div>
             <dt>Material de estudio</dt>

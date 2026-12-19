@@ -15,6 +15,12 @@ function renderPeriodsPage() {
 describe("PeriodsPage", () => {
   afterEach(cleanup);
 
+  it("resume los proyectos de materias en lugar del conteo de notas", () => {
+    renderPeriodsPage();
+    expect(screen.getByText("12 proyectos de materias")).toBeTruthy();
+    expect(screen.queryByText(/notas? de 17 o más/i)).toBeNull();
+  });
+
   it("muestra los hitos de cada periodo aunque esté colapsado", () => {
     renderPeriodsPage();
     expect(screen.getByText("Cierre de la pandemia")).toBeTruthy();
@@ -42,6 +48,11 @@ describe("PeriodsPage", () => {
 
     expect(screen.getByRole("status").textContent).toContain("1 materia en 1 periodo");
     expect(screen.getAllByRole("link", { name: "Cálculo Vectorial" }).length).toBeGreaterThan(0);
+    expect(
+      screen.getByText(
+        "Vectores, funciones de varias variables, integrales múltiples y campos vectoriales.",
+      ),
+    ).toBeTruthy();
     expect(screen.getAllByRole("table").length).toBe(1);
   });
 

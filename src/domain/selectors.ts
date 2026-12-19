@@ -101,6 +101,10 @@ export interface OverviewStats {
   extensionSubjects: number;
   /** Materias (pregrado y extensión) con calificación conservada (17-20). */
   gradedSubjects: number;
+  /** Enlaces marcados como proyecto de la materia (total de proyectos). */
+  subjectProjects: number;
+  /** Materias que tienen al menos un proyecto registrado. */
+  subjectsWithProjects: number;
   topicsTotal: number;
   topicsCompleted: number;
   topicsInProgress: number;
@@ -387,6 +391,9 @@ export function getOverviewStats(data: RecapData): OverviewStats {
   );
   const pregrado = summaries.filter((summary) => summary.scope === "pregrado");
   const extension = summaries.filter((summary) => summary.scope === "extension");
+  const projectLinkCounts = data.subjects.map(
+    (subject) => (subject.links ?? []).filter(isProjectLink).length,
+  );
 
   return {
     periods: data.periods.length,
@@ -394,6 +401,8 @@ export function getOverviewStats(data: RecapData): OverviewStats {
     pregradoSubjects: pregrado.length,
     extensionSubjects: extension.length,
     gradedSubjects: summaries.filter((summary) => summary.finalGrade !== undefined).length,
+    subjectProjects: projectLinkCounts.reduce((total, count) => total + count, 0),
+    subjectsWithProjects: projectLinkCounts.filter((count) => count > 0).length,
     topicsTotal: topics.length,
     topicsCompleted: topics.filter((topic) => topic.status === "completado").length,
     topicsInProgress: topics.filter((topic) => topic.status === "en_proceso").length,

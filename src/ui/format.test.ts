@@ -6,9 +6,9 @@ import { periodCountsHint, programCoverageHint, programCoverageLabel } from "./f
 describe("etiquetas de cobertura y periodos", () => {
   it("resume la cobertura de programas con etiquetas consistentes", () => {
     const coverage = getProgramCoverage(programsData);
-    expect(programCoverageLabel(coverage)).toBe("51/55 programas oficiales consultables");
+    expect(programCoverageLabel(coverage)).toBe("53/55 programas oficiales consultables");
     expect(programCoverageHint(coverage)).toBe(
-      "38 fichas 202415 · 13 PDFs plan anterior · 4 pendientes (1 OCR · 3 sin localizar)",
+      "38 fichas 202415 · 15 PDFs oficiales · 2 pendientes (2 sin localizar)",
     );
   });
 

@@ -15,14 +15,14 @@ Aplicación web personal de **postmortem académico de Ingeniería Informática 
   - 55 materias de pregrado y 3 cursos de extensión. Las 7 materias que el récord mostraba en progreso (periodos `202630` y `202715`, incluido **Curso de Trabajo de Grado**) figuran como cursadas sin calificación registrada.
   - 3 cursos de extensión, mostrados con etiqueta propia y excluidos de las métricas de pregrado.
   - Se omitió la línea administrativa `INFO CREDI` (Diferencia de Unidades Crédito por Competencias), que no es una materia.
-- **Programas oficiales de asignatura integrados en la ficha de cada materia (52 de 55):**
-  - El **programa oficial** es la sección principal de la ficha de materia: 38 fichas estructuradas del plan 202415 (resumen, unidades temáticas anidadas, horas, créditos, prerrequisitos, estrategias, referencias) y 13 PDFs del plan anterior con extracto Markdown. 1 PDF escaneado queda como **Pendiente de OCR** y 3 materias como **No localizado**.
+- **Programas oficiales de asignatura integrados en la ficha de cada materia (53 de 55):**
+  - El **programa oficial** es la sección principal de la ficha de materia: 38 fichas estructuradas del plan 202415 (resumen, unidades temáticas anidadas, horas, créditos, prerrequisitos, estrategias, referencias) y 15 PDFs oficiales con extracto Markdown (14 del plan anterior `mar-2022`: 13 desde su capa de texto y 1 transcrito por OCR; y 1 de Lenguas Extranjeras: Inglés Intercultural, alojado en Google Drive y transcrito con acentos normalizados). 2 materias quedan como **No localizado**.
   - Las **guías de estudio del material** (antes «Temas clave») pasan a ser material complementario debajo del programa.
-  - **Periodos** añade la columna **Programa** y **Vistazo** resume la cobertura (51/55 consultables) y los pendientes.
+  - **Periodos** añade la columna **Programa** y **Vistazo** resume la cobertura (53/55 consultables) y los pendientes.
 - **Material de estudio registrado (sin datos ficticios):** el tipo (`kind`) distingue **cuaderno completo** de material derivado: `cuaderno`, `apunte`, `temario`, `extracto`, `ejercicios` u `otro`. Hay materias que tendrán cuadernos completos y otras solo extractos, temarios o ejercicios.
-  - **Álgebra Lineal** (`FING 02001`, cursada en `202415`): **extracto** de cuaderno físico 2024 (`kind: "extracto"`); la transcripción cubre el temario y la planificación semanal (hojas 1–3), no el desarrollo de clases. 9 temas con guía de estudio, con foco en **matrices y determinantes**.
-  - **Cálculo Vectorial** (`FING 02005`, cursada en `202420`): **temario** físico (`kind: "temario"`) con la distribución de contenidos del Intensivo Febrero 2024 (5 semanas). 7 temas con guía de estudio; el Teorema de Gauss figura con la anotación manuscrita «No va».
-  - Ambos materiales figuran con digitalización parcial y resumen pendiente.
+  - **Álgebra Lineal** (`FING 02001`, cursada en `202415`): **extracto** de cuaderno físico 2024 (`kind: "extracto"`); la transcripción cubre el temario y la planificación semanal (hojas 1–3), no el desarrollo de clases. 9 temas con guía de estudio revisada, con foco en **matrices y determinantes**.
+  - **Cálculo Vectorial** (`FING 02005`, cursada en `202420`): **temario** físico (`kind: "temario"`) con la distribución de contenidos del Intensivo Febrero 2024 (5 semanas). 7 temas con guía de estudio revisada; el Teorema de Gauss figura con la anotación manuscrita «No va».
+  - Ambos materiales figuran con resumen completado (`summaryStatus: "resumido"`) y digitalización parcial (`digitizationStatus: "en_proceso"`), pendiente de nuevas páginas de los cuadernos físicos.
 - **Material de GitHub vinculado (26 materias, 64 enlaces):** revisión de los repositorios de `Jrgil20` y enlaces en `subjects[].links[]` (60 repositorios + 4 carpetas del vault privado `UCAB`). Los enlaces se clasifican con `kind`: `proyecto` (12 enlaces de proyecto de la materia) y `repositorio` (52 restantes). La ficha de cada materia, **Periodos** (columna **Análisis**), **Material** (`/#/material`, pestaña **Enlaces de GitHub**) y las tarjetas de **Vistazo** separan **Proyecto de la materia** de los demás enlaces. **Vistazo** incluye las materias con enlaces entre las 28 con trabajo (resumen de 6 y enlace a «Ver todas (28)»). Evidencia y criterios en `docs/material-github.md`.
 - **Rendimiento y organización:** rutas y Markdown (extractos de programas, temarios y guías) se cargan bajo demanda con code-splitting; el CSS se divide por áreas en `src/styles/` (tokens, shell, componentes, páginas y responsive consolidado) y hay tests de página con Vitest + Testing Library (jsdom).
 - **Hitos por periodo (3):** eventos personales ligados a un periodo del histórico, visibles dentro de cada periodo en **Periodos** (reubicados allí; Vistazo ya no muestra una sección de hitos de carrera): **Cierre de la pandemia** (`Abr/Ago 2021-2022`, primer semestre 100 % presencial, inicio 25/04/2022), **Irrupción de la IA** (`202525`, semestre siguiente a Sistemas de Bases de Datos) y **Embajador estudiantil de IBM Z** (`202615`, septiembre 2025).
@@ -86,7 +86,9 @@ src/
       calculo-vectorial.md                    distribución de contenidos (Cálculo Vectorial)
       topics/algebra-lineal/*.md              9 guías de temas
       topics/calculo-vectorial/*.md           7 guías de temas
-    program-content/    extractos Markdown de los 13 PDFs (generados)
+    program-content/    extractos Markdown de los 15 PDFs (generados; 2 copiados
+                        de transcripciones versionadas en docs/programas/ocr/ y
+                        docs/programas/transcripciones/)
   ui/
     labels.ts, format.ts
     hooks/              carga asíncrona de contenido Markdown
@@ -99,8 +101,8 @@ public/
   programas/pdfs/       README con la tabla de redirecciones a las URLs oficiales
                         (sin copias de PDFs)
 docs/
-  programas/            fuentes y trazabilidad de Fase 1 (índice, fichas y README
-                        de redirecciones; los PDFs no se versionan)
+  programas/            fuentes y trazabilidad de Fase 1 (índice, fichas, README
+                        de redirecciones y transcripciones OCR/versionadas; los PDFs no se versionan)
   planes-estudio.md     evidencia de los 4 planes de estudio cursados
   periodos-pandemia.md  contraste de periodos con las fechas de pandemia
   material-github.md    mapeo y evidencia del material de GitHub por materia
@@ -116,7 +118,7 @@ Contenedor raíz `RecapData` en `src/domain/model.ts`:
 - `academicRecord`: procedencia del histórico (`holder`, `source`, `official: false`, programa, escuela, campus, carrera).
 - `periods[]`: periodos en el orden mostrado (`order`), con `code?` (p. ej. `202415`), `label`, `category` (`pregrado` | `extension` | `en_progreso`), `periodType?` (`semestral` | `intensivo`, solo en pregrado), `studyPlanId?` (obligatorio en pregrado; referencia a `studyPlans[]`) y `tags?` (p. ej. `["pandemia"]`). El intensivo (`202420`, `202630`) no se mezcla con el semestral regular.
 - `studyPlans[]`: `id` (`plan_*`), `name`, `shortLabel`, `code`, `approval`, `effectiveFrom`, `effectiveTo?`, `semesters?`, `totalCredits?`, `summary`, `notes?` y `sources[]` (enlaces oficiales). Invariantes: todo periodo de pregrado referencia un plan existente y solo pregrado puede tener plan; cada plan debe tener al menos un periodo.
-- `subjects[]`: materia con `code` del histórico (p. ej. `FING 02001`), `area?` (por confirmar), `links?` (enlaces externos `LinkRef` — `kind`: `proyecto | repositorio | documento | video | nota | otro`; `proyecto` identifica el proyecto de la materia — con URL única por materia), `topics[]` anidados y `notes?`. Cada tema tiene `status` (`pendiente | en_proceso | completado`), `summary` y `contentRef` opcional.
+- `subjects[]`: materia con `code` del histórico (p. ej. `FING 02001`), `area?` (por confirmar), `contribution?` (aporte breve en lenguaje sencillo, editable; se muestra en la ficha, las tarjetas y la columna **Aporte** de **Periodos**), `links?` (enlaces externos `LinkRef` — `kind`: `proyecto | repositorio | documento | video | nota | otro`; `proyecto` identifica el proyecto de la materia — con URL única por materia), `topics[]` anidados y `notes?`. Cada tema tiene `status` (`pendiente | en_proceso | completado`), `summary` y `contentRef` opcional.
 - `academicRecords[]`: cada fila del histórico, con `subjectId`, `periodId`, `order` dentro del periodo, `credits`, `grade?` (número entero de 17 a 20; ausente si la nota no se conserva), `campus?` y `level?` (`PR | EX`).
   - El esquema admite varios registros por materia; no almacena estado de aprobación ni notas menores a 17. El resumen por materia se deriva con `getSubjectAcademicSummary`: ubica la materia en su periodo, conserva la nota más reciente de 17 o más y muestra los créditos como referencia.
 - `notebooks[]`: título, `kind` (`cuaderno | apunte | temario | extracto | ejercicios | otro`), `medium` (`fisico | digital`), `subjectIds[]`, periodo/año/sección/docentes, `topicIds[]`, dos ejes de estado independientes:
@@ -133,9 +135,9 @@ Generado por `scripts/build_programs.py` a partir de `docs/programas/`; no se ed
 
 - `schemaVersion: 1`, `generatedAt`, `sources` y `programs[]` (55 materias de pregrado, una por `subjectId`).
 - `status`: `disponible` | `pendiente_ocr` | `no_localizado`.
-- `kind`: `ficha` (plan 202415) | `pdf` (plan anterior). Una ficha exige `summary`, `units` (con items anidados) y `officialUrl`, y prohíbe `contentRef`; un PDF disponible exige `pageCount`, `contentRef` Markdown y `officialUrl`, y prohíbe `units`; `pendiente_ocr` exige `kind: "pdf"`, `officialUrl` y prohíbe `contentRef`; `no_localizado` prohíbe fuente y contenido (`kind`, `officialUrl`, `contentRef`, `units`, `summary`, `hours`, `pageCount`).
+- `kind`: `ficha` (plan 202415) | `pdf` (PDF oficial: plan anterior `mar-2022` o electiva externa de Lenguas Extranjeras). Una ficha exige `summary`, `units` (con items anidados) y `officialUrl`, y prohíbe `contentRef`; un PDF disponible exige `pageCount`, `contentRef` Markdown y `officialUrl`, y prohíbe `units`; `pendiente_ocr` exige `kind: "pdf"`, `officialUrl` y prohíbe `contentRef`; `no_localizado` prohíbe fuente y contenido (`kind`, `officialUrl`, `contentRef`, `units`, `summary`, `hours`, `pageCount`).
 - Metadatos: `plan`, `title`, `officialCourse?`, `officialCredits?`, `vigencia?`, `sourceFormat?`, `officialUrl?`, `pageCount?`, `hours?` (teoría/práctica/lab/independiente), `prerequisites?`, `learningStrategies?`, `evaluationStrategies?`, `references?`, `notes?` (solo discrepancias o alertas) y `relatedSources?`.
-- Los 14 PDFs oficiales no se versionan en el repositorio ni se copian a `public/`: la app enlaza a su `officialUrl` y las tablas de redirecciones se generan en `docs/programas/pdfs/README.md` y `public/programas/pdfs/README.md`. 13 tienen extracto Markdown en `src/data/program-content/` (secciones `##` detectadas, listas y saltos de línea normalizados; el texto puede conservar artefactos de maquetación del PDF original).
+- Los 15 PDFs oficiales no se versionan en el repositorio ni se copian a `public/`: la app enlaza a su `officialUrl` (sitio de Ingeniería Informática o Google Drive enlazado desde el CDLE) y las tablas de redirecciones se generan en `docs/programas/pdfs/README.md` y `public/programas/pdfs/README.md`. Los 15 tienen extracto Markdown en `src/data/program-content/`: 13 extraídos de la capa de texto (secciones `##` detectadas, listas y saltos de línea normalizados; el texto puede conservar artefactos de maquetación del PDF original), 1 transcrito por OCR fiel en `docs/programas/ocr/introduccion-informatica.md` (declarado en `fuente.ocr.archivo`) y 1 con transcripción fiel de acentos normalizados en `docs/programas/transcripciones/ingles-intercultural.md` (declarado en `fuente.transcripcion.archivo`); ambos validados/copiados por el script.
 
 Invariantes comprobadas automáticamente:
 
@@ -157,19 +159,21 @@ Invariantes comprobadas automáticamente:
 ## Fase 1 — Programas de Asignatura (2026-12-18)
 
 - **Índice legible:** `docs/programas/fase1-indice.md` · **Índice máquina-legible:** `docs/programas/fase1-indice.json`.
-- **CONFIRMADO: 52 de 55 materias de pregrado.**
-  - **14** con PDF oficial del plan anterior (colección `mar-2022`; no versionados, enlazados a su URL oficial en `docs/programas/pdfs/README.md`; un PDF escaneado verificado visualmente).
+- **CONFIRMADO: 53 de 55 materias de pregrado.**
+  - **14** con PDF oficial del plan anterior (colección `mar-2022`; no versionados, enlazados a su URL oficial en `docs/programas/pdfs/README.md`; un PDF escaneado transcrito por OCR en `docs/programas/ocr/introduccion-informatica.md`).
+  - **1** con PDF oficial de Lenguas Extranjeras: Electiva: Inglés Intercultural (`UCAB 80011`, PDF en Google Drive enlazado desde el CDLE y desde la ficha de Asignaturas Electivas de Ingeniería Informática; extracto desde `docs/programas/transcripciones/ingles-intercultural.md`).
   - **38** con ficha oficial estructurada del plan 202415 (post type `programa` del sitio de Ingeniería Informática; el sitio no publica PDF para estos programas). Volcado de las 52 fichas oficiales en `docs/programas/programas-plan-202415.json`.
-- **NO ENCONTRADO / PENDIENTE: 3** — Curso de Trabajo de Grado (`INFO IILCT`), Ele: Inte. Artif. Aplic. (`TELE 82003`) y Electiva: Inglés Intercultural (`UCAB 80011`).
+  - En total: **15 PDFs oficiales** (14 `mar-2022` + 1 de Lenguas Extranjeras) y **38 fichas**.
+- **NO ENCONTRADO / PENDIENTE: 2** — Curso de Trabajo de Grado (`INFO IILCT`) y Ele: Inte. Artif. Aplic. (`TELE 82003`).
 - **Fuera de alcance:** 3 cursos de extensión.
 - La Fase 1 solo localizó y validó fuentes; su integración en la app está abajo.
 
 ## Integración de programas oficiales (2026-12-18)
 
-- **Fuente:** `docs/programas/` (sin contenido inventado). `python scripts/build_programs.py` genera `src/data/programs.json`, los 13 extractos Markdown de `src/data/program-content/` y los README de redirecciones en `docs/programas/pdfs/README.md` y `public/programas/pdfs/README.md`; los 14 PDFs oficiales no se versionan ni se copian a `public/`: la app enlaza a su `officialUrl`. Para regenerar los extractos, coloca los PDFs descargados de las URLs oficiales en `docs/programas/pdfs/` (ignorados por git) o define `UCAB_PROGRAMAS_PDFS_DIR` apuntando a una carpeta local. Requiere Python 3.12 con `pymupdf` y `beautifulsoup4`.
-- **Cobertura en la app:** 51/55 programas consultables (38 fichas estructuradas del plan 202415 + 13 PDFs del plan anterior con extracto Markdown), 1 **Pendiente de OCR** (Introducción a la Informática, `INFO 00020`; PDF escaneado enlazado) y 3 **No localizados** con sus notas de búsqueda y fuentes relacionadas.
+- **Fuente:** `docs/programas/` (sin contenido inventado). `python scripts/build_programs.py` genera `src/data/programs.json`, los 15 extractos Markdown de `src/data/program-content/` (13 desde la capa de texto de los PDFs, 1 desde la transcripción OCR versionada en `docs/programas/ocr/introduccion-informatica.md` y 1 desde la transcripción versionada en `docs/programas/transcripciones/ingles-intercultural.md`) y los README de redirecciones en `docs/programas/pdfs/README.md` y `public/programas/pdfs/README.md`; los 15 PDFs oficiales no se versionan ni se copian a `public/`: la app enlaza a su `officialUrl`. Para regenerar los extractos, coloca los PDFs descargados de las URLs oficiales en `docs/programas/pdfs/` (ignorados por git) o define `UCAB_PROGRAMAS_PDFS_DIR` apuntando a una carpeta local. Requiere Python 3.12 con `pymupdf` y `beautifulsoup4`.
+- **Cobertura en la app:** 53/55 programas consultables (38 fichas estructuradas del plan 202415 + 15 PDFs oficiales con extracto Markdown: 14 del plan anterior, incluido Introducción a la Informática, `INFO 00020`, transcrito por OCR fiel al PDF escaneado, y Electiva: Inglés Intercultural, `UCAB 80011`, PDF de Lenguas Extranjeras en Google Drive con transcripción de acentos normalizados) y 2 **No localizados** con sus notas de búsqueda y fuentes relacionadas.
 - **UI:** en `/#/materias/:subjectId` el programa oficial es la sección principal (vigencia, código y créditos oficiales, horas, resumen, unidades temáticas, estrategias, referencias, fuente oficial enlazada; o el extracto del PDF). Las guías del material quedan debajo como material complementario. **Materias** muestra la columna **Programa** y **Vistazo** la cobertura y pendientes.
-- **Calidad de los extractos PDF:** son texto extraído automáticamente (algunos PDFs a dos columnas conservan artefactos de maquetación); el PDF oficial enlazado desde la ficha es la fuente fiel.
+- **Calidad de los extractos PDF:** 13 son texto extraído automáticamente (algunos PDFs a dos columnas conservan artefactos de maquetación), 1 es transcripción OCR fiel versionada y 1 es transcripción fiel con acentos normalizados; el PDF oficial enlazado desde la ficha es la fuente fiel.
 - **Discrepancias conservadas:** se muestran solo las notas sustantivas de Fase 1 (p. ej. códigos `INFO 2T204`/`2T350`, créditos de Arquitectura del Computador Aplicada, evaluación vacía de Inteligencia de Negocios, 2 UC vs 3 UC en Innovación y Emprendimiento).
 
 ## Cómo agregar contenido
@@ -183,12 +187,11 @@ Invariantes comprobadas automáticamente:
 
 - Confirmar el **eje/área** de las materias; el código de pensum ya proviene del histórico.
 - **Pensums por confirmar con Secretaría:** si hubo inscripción formal en el 202225 (marzo 2022) y el significado exacto de «PN8»/«CC» en el récord no oficial (ver `docs/planes-estudio.md`).
-- Completar la transcripción del desarrollo de clases en los cuadernos completos (hoy solo hay un extracto y un temario).
-- Revisar y validar las 16 guías de temas generadas como material base; el estado `en_proceso` refleja que no son apuntes oficiales ni estudio cerrado.
+- Completar la transcripción del desarrollo de clases en los cuadernos completos (hoy solo hay un extracto y un temario; ambos con digitalización parcial).
+- Las 16 guías de temas (9 de Álgebra Lineal y 7 de Cálculo Vectorial) fueron auditadas y quedaron en estado `completado`; siguen siendo material de estudio complementario, no apuntes oficiales.
 - Registrar los hitos reales de TEG, etapa laboral y proyectos (el Curso de Trabajo de Grado ya figura cursado en `202630`).
-- **OCR/transcripción** de Introducción a la Informática (`INFO 00020`, PDF escaneado de 4 páginas) para completar su extracto.
-- Aportar programa oficial (PDF, enlace o ficha) para las 3 materias **No localizadas**: Curso de Trabajo de Grado (`INFO IILCT`), Ele: Inte. Artif. Aplic. (`TELE 82003`) y Electiva: Inglés Intercultural (`UCAB 80011`).
-- Revisar los 13 extractos Markdown de PDFs si se detectan artefactos de maquetación; el PDF oficial enlazado sigue siendo la fuente fiel.
+- Aportar programa oficial (PDF, enlace o ficha) para las 2 materias **No localizadas**: Curso de Trabajo de Grado (`INFO IILCT`) y Ele: Inte. Artif. Aplic. (`TELE 82003`).
+- Revisar los extractos Markdown de PDFs si se detectan artefactos de maquetación (las transcripciones de Introducción a la Informática e Inglés Intercultural se verificaron contra el PDF oficial); el PDF oficial enlazado sigue siendo la fuente fiel.
 - El programa oficial ya es la fuente principal de la ficha; los cuadernos quedan como material complementario.
 - Fase 3 (cuando se decida): edición desde la UI con persistencia local/export, o mantener archivos como fuente de verdad; no se requiere reescribir el dominio.
-- **Deuda técnica asumida:** `src/data/recap.ts` y `src/data/programs.ts` cargan todo el Markdown con `import.meta.glob` eager (≈1.4 MB de JS / 409 kB gzip con 31 archivos Markdown, programas y KaTeX). Cuando el contenido crezca, cambiar el loader a carga diferida es un cambio localizado que no toca el dominio ni las vistas.
+- **Deuda técnica asumida:** `src/data/recap.ts` y `src/data/programs.ts` cargan todo el Markdown con `import.meta.glob` eager (≈1.4 MB de JS / 409 kB gzip con 33 archivos Markdown, programas y KaTeX). Cuando el contenido crezca, cambiar el loader a carga diferida es un cambio localizado que no toca el dominio ni las vistas.

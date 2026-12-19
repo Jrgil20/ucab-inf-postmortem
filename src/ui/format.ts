@@ -13,7 +13,15 @@ export function programCoverageLabel(coverage: ProgramCoverageStats): string {
 /** Detalle de cobertura que suma el total: consultables + pendientes. */
 export function programCoverageHint(coverage: ProgramCoverageStats): string {
   if (coverage.total === 0) return "Sin programas cargados";
-  return `${coverage.fichas} fichas 202415 · ${coverage.pdfs} PDFs plan anterior · ${coverage.pending} pendientes (${coverage.pendienteOcr} OCR · ${coverage.noLocalizado} sin localizar)`;
+  const base = `${coverage.fichas} fichas 202415 · ${coverage.pdfs} PDFs oficiales`;
+  const pendingDetail = [
+    coverage.pendienteOcr > 0 ? `${coverage.pendienteOcr} OCR` : null,
+    coverage.noLocalizado > 0 ? `${coverage.noLocalizado} sin localizar` : null,
+  ]
+    .filter((part): part is string => part !== null)
+    .join(" · ");
+  if (coverage.pending === 0 || !pendingDetail) return base;
+  return `${base} · ${coverage.pending} pendientes (${pendingDetail})`;
 }
 
 /** Resumen no aditivo de periodos: la pandemia se muestra como subconjunto. */

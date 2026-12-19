@@ -52,29 +52,35 @@ describe("dataset real de programas oficiales", () => {
     ).toBe(true);
   });
 
-  it("resume la cobertura: 38 fichas + 13 PDFs consultables, 1 OCR pendiente y 3 no localizados", () => {
+  it("resume la cobertura: 38 fichas + 15 PDFs oficiales consultables, sin OCR pendiente y 2 no localizados", () => {
     expect(getProgramCoverage(programsData)).toEqual({
       total: 55,
-      available: 51,
+      available: 53,
       fichas: 38,
-      pdfs: 13,
-      pendienteOcr: 1,
-      noLocalizado: 3,
-      located: 52,
-      pending: 4,
+      pdfs: 15,
+      pendienteOcr: 0,
+      noLocalizado: 2,
+      located: 53,
+      pending: 2,
     });
   });
 
-  it("no guarda rutas locales de PDFs y los 14 programas PDF enlazan su fuente oficial https con páginas", () => {
+  it("no guarda rutas locales de PDFs y los 15 programas PDF enlazan su fuente oficial https con páginas", () => {
     expect(programsData.programs.some((item) => "localPdfPath" in item)).toBe(false);
 
     const pdfs = programsData.programs.filter((item) => item.kind === "pdf");
-    expect(pdfs).toHaveLength(14);
-    expect(new Set(pdfs.map((item) => item.officialUrl)).size).toBe(14);
+    expect(pdfs).toHaveLength(15);
+    expect(new Set(pdfs.map((item) => item.officialUrl)).size).toBe(15);
     for (const item of pdfs) {
-      expect(item.officialUrl, item.subjectId).toMatch(
-        /^https:\/\/ingenieria\.ucab\.edu\.ve\/informatica\/wp-content\/uploads\/sites\/4\/2022\/\d{2}\/mar-2022-[a-z-]+\.pdf$/,
-      );
+      if (item.subjectId === "sub_electiva-ingles-intercultural") {
+        expect(item.officialUrl, item.subjectId).toBe(
+          "https://drive.google.com/file/d/169C6UTJQkKGkg2b5IVy_KbrYb2URVvVh/view",
+        );
+      } else {
+        expect(item.officialUrl, item.subjectId).toMatch(
+          /^https:\/\/ingenieria\.ucab\.edu\.ve\/informatica\/wp-content\/uploads\/sites\/4\/2022\/\d{2}\/mar-2022-[a-z-]+\.pdf$/,
+        );
+      }
       expect(item.pageCount, item.subjectId).toBeGreaterThan(0);
       expect(["disponible", "pendiente_ocr"], item.subjectId).toContain(item.status);
     }
@@ -143,21 +149,27 @@ describe("dataset real de programas oficiales", () => {
     expect(program("sub_arquitectura-computador-aplicada").notes?.[0]).toContain("7 UC");
   });
 
-  it("los 13 PDFs con texto tienen extracto Markdown cargado y sustantivo", async () => {
+  it("los 15 PDFs oficiales tienen extracto Markdown cargado y sustantivo", async () => {
     const refs = getAvailableProgramContentRefs();
-    expect(refs).toHaveLength(13);
+    expect(refs).toHaveLength(15);
 
     const pdfs = programsData.programs.filter(
       (item) => item.status === "disponible" && item.kind === "pdf",
     );
-    expect(pdfs).toHaveLength(13);
+    expect(pdfs).toHaveLength(15);
 
     for (const item of pdfs) {
       expect(item.contentRef?.ref, item.subjectId).toBeTruthy();
       expect(item.pageCount, item.subjectId).toBeGreaterThan(0);
-      expect(item.officialUrl, item.subjectId).toMatch(
-        /^https:\/\/ingenieria\.ucab\.edu\.ve\/informatica\/wp-content\/uploads\/sites\/4\/2022\/\d{2}\/mar-2022-[a-z-]+\.pdf$/,
-      );
+      if (item.subjectId === "sub_electiva-ingles-intercultural") {
+        expect(item.officialUrl, item.subjectId).toBe(
+          "https://drive.google.com/file/d/169C6UTJQkKGkg2b5IVy_KbrYb2URVvVh/view",
+        );
+      } else {
+        expect(item.officialUrl, item.subjectId).toMatch(
+          /^https:\/\/ingenieria\.ucab\.edu\.ve\/informatica\/wp-content\/uploads\/sites\/4\/2022\/\d{2}\/mar-2022-[a-z-]+\.pdf$/,
+        );
+      }
       expect(item, item.subjectId).not.toHaveProperty("localPdfPath");
       const markdown = await resolveProgramContent(item);
       expect(markdown, item.subjectId).not.toBeNull();
@@ -168,7 +180,7 @@ describe("dataset real de programas oficiales", () => {
 
     expect(
       new Set(pdfs.map((item) => item.contentRef?.ref)).size,
-    ).toBe(13);
+    ).toBe(15);
     expect(await loadProgramContentRef("no-existe.md")).toBeNull();
   });
 
@@ -180,30 +192,98 @@ describe("dataset real de programas oficiales", () => {
     expect(markdown).toContain("1\\. Diseño y desarrollo de Algoritmos");
   });
 
-  it("Introducción a la Informática queda como PDF escaneado pendiente de OCR", () => {
+  it("Introducción a la Informática quedó disponible con extracto OCR fiel al PDF", async () => {
     const item = program("sub_introduccion-informatica");
     expect(item).toMatchObject({
-      status: "pendiente_ocr",
+      status: "disponible",
       kind: "pdf",
       plan: "Plan anterior (PN8; PDFs mar-2022)",
       officialUrl:
         "https://ingenieria.ucab.edu.ve/informatica/wp-content/uploads/sites/4/2022/01/mar-2022-introduccion-a-la-informatica.pdf",
       pageCount: 4,
+      vigencia: "Octubre 2015",
+      contentRef: { format: "markdown", ref: "introduccion-informatica.md" },
     });
     expect(item).not.toHaveProperty("localPdfPath");
-    expect(item.contentRef).toBeUndefined();
     expect(item.units).toBeUndefined();
-    expect(item.notes?.[0]).toContain("Requiere OCR/transcripción");
-    expect(item.notes?.[0]).not.toContain("`");
+    expect(item.notes?.join(" ")).toContain("OCR");
+    expect(item.notes?.join(" ")).toContain("la cuarta está en blanco");
+    expect(item.notes?.join(" ")).not.toContain("`");
+
+    const markdown = await resolveProgramContent(item);
+    expect(markdown).not.toBeNull();
+    expect(markdown).toContain("# Introducción a la Informática");
+    expect(markdown).toContain("## I.- DATOS GENERALES");
+    expect(markdown).toContain("Vigente desde: Octubre 2015");
+    expect(markdown).toContain("## II.- JUSTIFICACIÓN");
+    expect(markdown).toContain("## III.- CONTRIBUCIÓN DE LA ASIGNATURA AL DESARROLLO DE LAS COMPETENCIAS");
+    expect(markdown).toContain("## IV.- UNIDADES TEMÁTICAS");
+    expect(markdown).toContain("Ingeniera de Software");
+    expect(markdown).toContain("3.6. Estructuras repetitivas");
+    expect(markdown).toContain("## V.- ESTRATEGIAS DE ENSEÑANZA Y DE APRENDIZAJE");
+    expect(markdown).toContain("## VI.- ESTRATEGIAS DE EVALUACIÓN");
+    expect(markdown).toContain("## VII.- REFERENCIAS BIBLIOGRÁFICAS");
+    expect(markdown).toContain(
+      "Guías y material de apoyo publicadas en la plataforma virtual CANVAS Módulo 7",
+    );
   });
 
-  it("las 3 materias no localizadas conservan notas y fuentes relacionadas", () => {
+  it("Inglés Intercultural quedó disponible con el PDF oficial de Lenguas Extranjeras y transcripción versionada", async () => {
+    const item = program("sub_electiva-ingles-intercultural");
+    expect(item).toMatchObject({
+      status: "disponible",
+      kind: "pdf",
+      plan: "Plan 202415 (Septiembre 2023)",
+      title: "Inglés Intercultural",
+      vigencia: "No indicada en el PDF",
+      sourceFormat: "PDF oficial",
+      officialUrl:
+        "https://drive.google.com/file/d/169C6UTJQkKGkg2b5IVy_KbrYb2URVvVh/view",
+      pageCount: 4,
+      contentRef: { format: "markdown", ref: "electiva-ingles-intercultural.md" },
+    });
+    expect(item).not.toHaveProperty("localPdfPath");
+    expect(item.units).toBeUndefined();
+    const notes = item.notes?.join(" ") ?? "";
+    expect(notes).toContain("UCAB 80011");
+    expect(notes).toContain("Google Drive");
+    expect(notes).toContain("202715");
+    expect(notes).toContain("italiano");
+    expect(notes).not.toContain("`");
+    expect(item.relatedSources?.map((source) => source.label)).toEqual([
+      "Lenguas Extranjeras UCAB — Materias Electivas",
+      "Asignaturas Electivas — Ingeniería Informática (UCAB 80011)",
+    ]);
+
+    const markdown = await resolveProgramContent(item);
+    expect(markdown).not.toBeNull();
+    expect(markdown).toContain("# Inglés Intercultural");
+    expect(markdown).toContain("PROGRAMA DE UNIDAD CURRICULAR (Pregrado)");
+    expect(markdown).toContain("## I.- DATOS GENERALES");
+    expect(markdown).toContain("Número de Unidades Crédito: 3UC");
+    expect(markdown).toContain("Taxonomía: TA/6");
+    expect(markdown).toContain("Evaluación Continua con Reparación: X");
+    expect(markdown).toContain("Código de la Unidad Curricular:  ");
+    expect(markdown).toContain("## II.- JUSTIFICACIÓN");
+    expect(markdown).toContain("## III.- CONTRIBUCIÓN DE LA ASIGNATURA AL DESARROLLO DE LAS COMPETENCIAS");
+    expect(markdown).toContain("## IV.- UNIDADES TEMÁTICAS");
+    expect(markdown).toContain("### UNIDAD I: Información personal");
+    expect(markdown).toContain("### UNIDAD V: Planes y metas");
+    expect(markdown).toContain("5.4. Componente cultural: comunicación intercultural vs comunicación internacional vs comunicación transcultural.");
+    expect(markdown).toContain("## V.- ESTRATEGIAS DE ENSEÑANZA Y DE APRENDIZAJE");
+    expect(markdown).toContain("Todas las actividades serán llevadas a cabo en inglés.");
+    expect(markdown).toContain("## VI.- ESTRATEGIA DE EVALUACIÓN");
+    expect(markdown).toContain("Examen global por unidad.");
+    expect(markdown).toContain("## VII.- REFERENCIAS BIBLIOGRÁFICAS");
+    expect(markdown).toContain("https://english4today.com/english-grammar-online-with-quizzes/");
+  });
+
+  it("las 2 materias no localizadas conservan notas, fuentes relacionadas y advertencias", () => {
     const pendientes = programsData.programs.filter(
       (item) => item.status === "no_localizado",
     );
     expect(pendientes.map((item) => item.subjectId).sort()).toEqual([
       "sub_curso-trabajo-grado",
-      "sub_electiva-ingles-intercultural",
       "sub_electiva-inteligencia-artificial-aplicada",
     ]);
     for (const item of pendientes) {
@@ -213,13 +293,29 @@ describe("dataset real de programas oficiales", () => {
     }
 
     const teg = program("sub_curso-trabajo-grado");
-    expect(teg.relatedSources?.map((source) => source.label)).toContain(
+    expect(teg.relatedSources?.map((source) => source.label)).toEqual([
       "Plan de Estudio 202415 (PDF oficial)",
-    );
-    expect(teg.notes?.join(" ")).toContain("INFO IILCT");
-    expect(program("sub_electiva-ingles-intercultural").relatedSources?.[0]?.label).toBe(
-      "Lenguas Extranjeras UCAB",
-    );
+      "Trabajo de Grado (página oficial)",
+      "Inscripciones — Ingeniería Informática (Caracas)",
+      "Noticia: Ingeniería Informática actualizó su plan de estudios (2023)",
+    ]);
+    const tegNotes = teg.notes?.join(" ") ?? "";
+    expect(tegNotes).toContain("INFO IILCT");
+    expect(tegNotes).toContain("151 UC");
+    expect(tegNotes).toContain("autogestionado");
+    expect(tegNotes).toContain("Seminario de Trabajo de Grado");
+    expect(tegNotes).toContain("no es el programa de INFO IILCT");
+
+    const ia = program("sub_electiva-inteligencia-artificial-aplicada");
+    expect(ia.relatedSources?.map((source) => source.label)).toEqual([
+      "Programas Electivas — Ingeniería en Telecomunicaciones",
+      "Malla curricular 202715 — Ingeniería en Telecomunicaciones (PDF oficial)",
+    ]);
+    const iaNotes = ia.notes?.join(" ") ?? "";
+    expect(iaNotes).toContain("TELE 82003");
+    expect(iaNotes).toContain("TELE80100");
+    expect(iaNotes).toContain("otra electiva distinta");
+    expect(iaNotes).toContain("indicios externos no oficiales");
   });
 
   it("las fuentes relacionadas de los PDFs apuntan a las fichas actualizadas del plan 202415", () => {

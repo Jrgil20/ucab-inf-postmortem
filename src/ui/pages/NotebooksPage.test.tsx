@@ -58,9 +58,14 @@ describe("NotebooksPage", () => {
   });
 
   it("filtra el material registrado por estado de análisis", () => {
-    renderNotebooksPage();
+    const { container } = renderNotebooksPage();
     fireEvent.change(screen.getByLabelText("Estado de análisis"), {
       target: { value: "resumido" },
+    });
+    expect(container.querySelectorAll(".notebook-card")).toHaveLength(2);
+
+    fireEvent.change(screen.getByLabelText("Estado de análisis"), {
+      target: { value: "por-resumir" },
     });
     expect(screen.getByText("Ningún material coincide con los filtros")).toBeTruthy();
   });

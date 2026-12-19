@@ -195,7 +195,7 @@ function ProgramAvailable({
         <div className="program-block program-extract">
           <div className="program-extract__note">
             <p>
-              Texto extraído automáticamente del PDF oficial; puede conservar
+              Extracto transcrito o extraído del PDF oficial; puede conservar
               artefactos de maquetación. Usa «Abrir PDF oficial» para consultar la
               fuente fiel.
             </p>

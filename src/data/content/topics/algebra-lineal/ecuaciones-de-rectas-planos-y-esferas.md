@@ -59,6 +59,7 @@ y se escribe $n\cdot(r-P)=0$. También existe una **ecuación paramétrica** $r(
 - Recta $P_0+td$ y plano $n\cdot(r-P)=0$: si $n\cdot d=0$, la recta es paralela al plano (o está contenida en él si $P_0$ satisface la ecuación); si $n\cdot d\ne 0$, se cortan en un único punto, con $t=\dfrac{n\cdot(P-P_0)}{n\cdot d}$.
 - Dos planos $n_1\cdot(r-P_1)=0$ y $n_2\cdot(r-P_2)=0$: si $n_1\times n_2=0$ son paralelos (o coincidentes si comparten un punto); si $n_1\times n_2\ne 0$, se cortan en una recta con vector director $d=n_1\times n_2$.
 - Ángulo entre planos (agudo): $\cos\theta=\dfrac{|n_1\cdot n_2|}{\|n_1\|\,\|n_2\|}$. Ángulo entre recta y plano: $\sin\varphi=\dfrac{|n\cdot d|}{\|n\|\,\|d\|}$, con $0\le\varphi\le\pi/2$.
+- Distancia entre dos puntos $P$ y $Q$: $D=\|Q-P\|$.
 - Distancia de un punto $Q$ al plano $n\cdot(r-P_0)=0$: $D=\dfrac{|n\cdot(Q-P_0)|}{\|n\|}$.
 - Distancia de un punto $Q$ a la recta $P_0+td$: $D=\dfrac{\|(Q-P_0)\times d\|}{\|d\|}$.
 - Distancia entre dos rectas alabeadas $P_1+td_1$ y $P_2+sd_2$: $D=\dfrac{|(P_2-P_1)\cdot(d_1\times d_2)|}{\|d_1\times d_2\|}$.

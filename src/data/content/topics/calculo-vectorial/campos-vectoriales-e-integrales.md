@@ -98,7 +98,7 @@ $$
 \iint_S f\,dS=\iint_D f(\mathbf{r}(u,v))\,\lVert\mathbf{r}_u\times\mathbf{r}_v\rVert\,du\,dv.
 $$
 
-Si $S$ es la gráfica $z=f(x,y)$ sobre $D$, entonces $dS=\sqrt{1+f_x^2+f_y^2}\,dA$. Esta integral no requiere orientación.
+Si $S$ es la gráfica $z=g(x,y)$ sobre $D$, entonces $dS=\sqrt{1+g_x^2+g_y^2}\,dA$. Esta integral no requiere orientación.
 
 **Integral de superficie de un campo vectorial (flujo).** Requiere elegir una orientación de $S$. Con la orientación inducida por $\mathbf{r}_u\times\mathbf{r}_v$:
 

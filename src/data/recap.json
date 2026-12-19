@@ -168,18 +168,21 @@
       "id": "sub_comprension-produccion-textos",
       "name": "Comprensión y Producción de Textos",
       "code": "FING 00006",
+      "contribution": "Leer, comprender y redactar textos académicos con claridad y cohesión.",
       "topics": []
     },
     {
       "id": "sub_matematica-basica",
       "name": "Matemática Básica",
       "code": "FING 00018",
+      "contribution": "Bases de álgebra, funciones y cálculo operativo para las matemáticas de la carrera.",
       "topics": []
     },
     {
       "id": "sub_introduccion-informatica",
       "name": "Introducción a la Informática",
       "code": "INFO 00020",
+      "contribution": "Primer contacto con la informática: lógica, algoritmos y herramientas básicas.",
       "topics": [],
       "links": [
         {
@@ -193,30 +196,35 @@
       "id": "sub_identidad-liderazgo-compromiso-i",
       "name": "Identidad, Liderazgo y Compromiso I",
       "code": "UCAB 00001",
+      "contribution": "Autoconocimiento, identidad universitaria y liderazgo personal con compromiso social.",
       "topics": []
     },
     {
       "id": "sub_geometria-plana-trigonometria",
       "name": "Geometría Plana y Trigonometría",
       "code": "UCAB 00007",
+      "contribution": "Figuras planas, ángulos y trigonometría para modelar y resolver problemas.",
       "topics": []
     },
     {
       "id": "sub_identidad-liderazgo-compromiso-ii",
       "name": "Identidad, Liderazgo y Compromiso II",
       "code": "UCAB 00002",
+      "contribution": "Liderazgo en equipo, servicio y compromiso con la comunidad universitaria.",
       "topics": []
     },
     {
       "id": "sub_fisica-general",
       "name": "Física General",
       "code": "FING 00011",
+      "contribution": "Cinemática y dinámica newtoniana para entender el movimiento y las fuerzas.",
       "topics": []
     },
     {
       "id": "sub_algoritmos-programacion-i",
       "name": "Algoritmos y Programación I",
       "code": "INFO 00037",
+      "contribution": "Pensamiento algorítmico y primeros programas: variables, control y funciones.",
       "topics": [],
       "links": [
         {
@@ -245,42 +253,49 @@
       "id": "sub_logica-computacional",
       "name": "Lógica Computacional",
       "code": "INFO 00038",
+      "contribution": "Razonamiento lógico, proposiciones y demostraciones para resolver problemas.",
       "topics": []
     },
     {
       "id": "sub_bases-para-emprender",
       "name": "Bases para Emprender",
       "code": "EXTE 20360",
+      "contribution": "Claves para detectar oportunidades y dar los primeros pasos de un emprendimiento.",
       "topics": []
     },
     {
       "id": "sub_protocolo-academico-social",
       "name": "Protocolo Académico, Social e Imagen del funcionario de Protocolo",
       "code": "RRHH RR039",
+      "contribution": "Normas de protocolo, imagen y trato social en eventos e instituciones.",
       "topics": []
     },
     {
       "id": "sub_calculo-i",
       "name": "Cálculo I",
       "code": "FING 00001",
+      "contribution": "Límites, derivadas y aplicaciones como razón de cambio y optimización.",
       "topics": []
     },
     {
       "id": "sub_calculo-ii",
       "name": "Cálculo II",
       "code": "FING 00002",
+      "contribution": "Integrales y métodos de integración para acumular cambios, áreas y volúmenes.",
       "topics": []
     },
     {
       "id": "sub_matematicas-discretas",
       "name": "Matemáticas Discretas",
       "code": "INFO 00060",
+      "contribution": "Conjuntos, relaciones, grafos y conteo para modelar problemas discretos.",
       "topics": []
     },
     {
       "id": "sub_algoritmos-programacion-ii",
       "name": "Algoritmos y Programación II",
       "code": "INFO 00061",
+      "contribution": "Estructuras de datos, recursión y programación en C para resolver problemas.",
       "topics": [],
       "links": [
         {
@@ -299,23 +314,26 @@
       "id": "sub_innovacion-emprendimiento",
       "name": "Innovación y Emprendimiento",
       "code": "UCAB 00008",
+      "contribution": "Métodos para idear, validar y prototipar soluciones con enfoque emprendedor.",
       "topics": []
     },
     {
       "id": "sub_contabilidad-financiera",
       "name": "Contabilidad Financiera",
       "code": "FACE 00024",
+      "contribution": "Leer y registrar operaciones contables para entender estados financieros.",
       "topics": []
     },
     {
       "id": "sub_algebra-lineal",
       "name": "Álgebra Lineal",
       "code": "FING 02001",
+      "contribution": "Manejo de matrices, vectores y sistemas de ecuaciones; base para gráficos e IA.",
       "topics": [
         {
           "id": "top_algebra-lineal_numeros-complejos",
           "title": "Números complejos",
-          "status": "en_proceso",
+          "status": "completado",
           "summary": "Definición axiomática, operaciones y propiedades; interpretación geométrica; módulo y conjugado; plano complejo; formas binomial, polar y exponencial; potencias y raíces con fórmula de De Moivre; lugares geométricos, conjuntos y regiones.",
           "contentRef": {
             "format": "markdown",
@@ -325,7 +343,7 @@
         {
           "id": "top_algebra-lineal_matrices-determinantes",
           "title": "Matrices y determinantes",
-          "status": "en_proceso",
+          "status": "completado",
           "summary": "Álgebra de matrices (suma, multiplicación por escalares, producto y trasposición); operaciones elementales por filas, forma escalonada y rango; determinantes, propiedades y cálculo por cofactores; inversa de matrices y método de Gauss-Jordan. Tema priorizado para el cierre de la materia.",
           "contentRef": {
             "format": "markdown",
@@ -335,7 +353,7 @@
         {
           "id": "top_algebra-lineal_sistemas-ecuaciones",
           "title": "Sistemas de ecuaciones lineales",
-          "status": "en_proceso",
+          "status": "completado",
           "summary": "Sistemas de ecuaciones lineales y teorema de Rouché–[Frobenius/Capelli]; en la planificación aparece junto con la inversión de matrices por Gauss-Jordan. El nombre del teorema quedó cortado en la transcripción.",
           "contentRef": {
             "format": "markdown",
@@ -345,7 +363,7 @@
         {
           "id": "top_algebra-lineal_espacios-vectoriales",
           "title": "Espacios vectoriales",
-          "status": "en_proceso",
+          "status": "completado",
           "summary": "Definición de espacios vectoriales; vectores linealmente dependientes e independientes; subespacios generados; base y dimensión de un espacio vectorial.",
           "contentRef": {
             "format": "markdown",
@@ -355,7 +373,7 @@
         {
           "id": "top_algebra-lineal_transformaciones-lineales",
           "title": "Transformaciones lineales",
-          "status": "en_proceso",
+          "status": "completado",
           "summary": "Definición y propiedades; núcleo e imagen de una transformación lineal; nulidad, rango y teorema de la dimensión.",
           "contentRef": {
             "format": "markdown",
@@ -365,7 +383,7 @@
         {
           "id": "top_algebra-lineal_valores-vectores-propios",
           "title": "Valores y vectores propios",
-          "status": "en_proceso",
+          "status": "completado",
           "summary": "Valores y vectores propios de una matriz; polinomio característico; diagonalización de matrices; potencia de matrices. Aparece en la planificación semanal (semana 10), aunque no en la lista literal de contenido general de la hoja 1.",
           "contentRef": {
             "format": "markdown",
@@ -375,7 +393,7 @@
         {
           "id": "top_algebra-lineal_producto-interno",
           "title": "Espacios con producto interno",
-          "status": "en_proceso",
+          "status": "completado",
           "summary": "Definición de producto interno; ortogonalidad y norma; bases ortogonales; matriz ortogonal; ortogonalización de Gram–Schmidt. Aparece en la planificación semanal (semana 11), aunque no en la lista literal de contenido general de la hoja 1.",
           "contentRef": {
             "format": "markdown",
@@ -385,7 +403,7 @@
         {
           "id": "top_algebra-lineal_geometria-espacio",
           "title": "Vectores y geometría del espacio",
-          "status": "en_proceso",
+          "status": "completado",
           "summary": "Tema de la semana 12 de la planificación, sin desglose de subtemas en la transcripción visible. En la lista general de la hoja 1 aparece como «Vector y geometria del espacio».",
           "contentRef": {
             "format": "markdown",
@@ -395,7 +413,7 @@
         {
           "id": "top_algebra-lineal_rectas-planos-esferas",
           "title": "Ecuaciones de rectas y planos. Esferas",
-          "status": "en_proceso",
+          "status": "completado",
           "summary": "Ecuaciones de rectas y planos (semanas 13–14, con contenido parcialmente cortado en la transcripción). Las esferas figuran en el contenido general, pero no aparecen en las semanas visibles 1–13; probablemente estaban en la parte recortada.",
           "contentRef": {
             "format": "markdown",
@@ -408,12 +426,14 @@
       "id": "sub_ecuaciones-diferenciales-ordinarias",
       "name": "Ecuaciones Diferenciales Ordinarias",
       "code": "FING 02006",
+      "contribution": "Modelar cambio y crecimiento con ecuaciones diferenciales y métodos de solución.",
       "topics": []
     },
     {
       "id": "sub_programacion-orientada-objetos",
       "name": "Programación Orientada a Objetos",
       "code": "INFO 02003",
+      "contribution": "Diseñar clases y objetos para modelar sistemas con Java y buenas prácticas.",
       "topics": [],
       "links": [
         {
@@ -427,6 +447,7 @@
       "id": "sub_organizacion-computador",
       "name": "Organización del Computador",
       "code": "INFO 02005",
+      "contribution": "Cómo funciona un computador por dentro y cómo se ejecuta código en ensamblador.",
       "topics": [],
       "links": [
         {
@@ -450,29 +471,33 @@
       "id": "sub_sistemas-informacion",
       "name": "Sistemas de Información",
       "code": "INFO 2T204",
+      "contribution": "Análisis y gestión de sistemas de información en organizaciones.",
       "topics": []
     },
     {
       "id": "sub_principios-marketing",
       "name": "Principios de Marketing",
       "code": "INFO 2T350",
+      "contribution": "Mercadeo, segmentación y mezcla comercial para entender usuarios y mercados.",
       "topics": []
     },
     {
       "id": "sub_ecologia-ambiente-sustentabilidad",
       "name": "Ecología, Ambiente y Sustentabilidad",
       "code": "UCAB 00003",
+      "contribution": "Cuidado del ambiente, sostenibilidad y responsabilidad ecológica profesional.",
       "topics": []
     },
     {
       "id": "sub_calculo-vectorial",
       "name": "Cálculo Vectorial",
       "code": "FING 02005",
+      "contribution": "Vectores, funciones de varias variables, integrales múltiples y campos vectoriales.",
       "topics": [
         {
           "id": "top_calculo-vectorial_coordenadas-r3-funciones-vectoriales",
           "title": "Coordenadas en R³ y funciones vectoriales",
-          "status": "en_proceso",
+          "status": "completado",
           "summary": "Sistema de coordenadas rectangulares en R³; punto frente a vector geométrico; funciones vectoriales de una variable: definición, dominio, derivada, límite y continuidad; noción de curva en R³ y recta tangente.",
           "contentRef": {
             "format": "markdown",
@@ -482,7 +507,7 @@
         {
           "id": "top_calculo-vectorial_curvas-frenet-serret",
           "title": "Curvas en R³: Frenet-Serret, curvatura y torsión",
-          "status": "en_proceso",
+          "status": "completado",
           "summary": "Triedro de Frenet-Serret; planos osculador, normal y rectificante; curvatura y torsión.",
           "contentRef": {
             "format": "markdown",
@@ -492,7 +517,7 @@
         {
           "id": "top_calculo-vectorial_funciones-varias-variables",
           "title": "Funciones de varias variables y derivadas parciales",
-          "status": "en_proceso",
+          "status": "completado",
           "summary": "Definición, dominio, límite y continuidad; diferencia entre incremento, derivadas parciales y diferencial total; derivadas parciales de primer orden y diagrama de árbol.",
           "contentRef": {
             "format": "markdown",
@@ -502,7 +527,7 @@
         {
           "id": "top_calculo-vectorial_derivada-direccional-optimizacion",
           "title": "Derivada direccional, gradiente y optimización",
-          "status": "en_proceso",
+          "status": "completado",
           "summary": "Derivada direccional y gradiente; aplicaciones (recta normal, plano tangente y recta tangente); puntos críticos con Hessiano; optimización con multiplicadores de Lagrange. El temario ubica aquí el alcance del Parcial 1 y del Parcial 2.",
           "contentRef": {
             "format": "markdown",
@@ -512,7 +537,7 @@
         {
           "id": "top_calculo-vectorial_polares-cuadricas-integracion-multiple",
           "title": "Coordenadas polares, superficies cuádricas e integración múltiple",
-          "status": "en_proceso",
+          "status": "completado",
           "summary": "Coordenadas polares y superficies cuádricas; integración múltiple (noción, dominio y orden de integración); integrales dobles para áreas de superficies planas y alabeadas; integrales triples para volúmenes. Alcance del Parcial 3.",
           "contentRef": {
             "format": "markdown",
@@ -522,7 +547,7 @@
         {
           "id": "top_calculo-vectorial_campos-vectoriales-integrales",
           "title": "Campos vectoriales, integrales de línea y de superficie",
-          "status": "en_proceso",
+          "status": "completado",
           "summary": "Campo vectorial; integrales de línea; campo conservativo; integral de superficie. Base del alcance del Parcial 4.",
           "contentRef": {
             "format": "markdown",
@@ -532,7 +557,7 @@
         {
           "id": "top_calculo-vectorial_teoremas-green-stokes-gauss",
           "title": "Teoremas de Green, Stokes y Gauss",
-          "status": "en_proceso",
+          "status": "completado",
           "summary": "Teorema de Green, teorema de Stokes y teorema de Gauss. En la hoja, el Teorema de Gauss tiene la anotación manuscrita «No va» junto al miércoles de la semana 5.",
           "contentRef": {
             "format": "markdown",
@@ -545,24 +570,28 @@
       "id": "sub_probabilidad-estadistica",
       "name": "Probabilidad y Estadística",
       "code": "FING 02011",
+      "contribution": "Modelar incertidumbre y analizar datos con probabilidad y estadística.",
       "topics": []
     },
     {
       "id": "sub_laboratorio-fisica",
       "name": "Laboratorio de Física",
       "code": "FING 02013",
+      "contribution": "Medir, experimentar y validar leyes físicas con instrumentos y reportes.",
       "topics": []
     },
     {
       "id": "sub_ingenieria-economica",
       "name": "Ingeniería Económica",
       "code": "FING 02016",
+      "contribution": "Evaluar económica y éticamente proyectos de inversión y alternativas de decisión.",
       "topics": []
     },
     {
       "id": "sub_programacion-orientada-web",
       "name": "Programación Orientada a la Web",
       "code": "INFO 02006",
+      "contribution": "Construir aplicaciones web modernas con HTML, CSS, JavaScript y frameworks.",
       "topics": [],
       "links": [
         {
@@ -591,6 +620,7 @@
       "id": "sub_ingenieria-software",
       "name": "Ingeniería de Software",
       "code": "INFO 02007",
+      "contribution": "Planificar, diseñar y mantener software de calidad con procesos y métodos de ingeniería.",
       "topics": [],
       "links": [
         {
@@ -609,12 +639,14 @@
       "id": "sub_interaccion-humano-computador",
       "name": "Interacción Humano-Computador",
       "code": "INFO 02008",
+      "contribution": "Diseñar interfaces centradas en las personas, usables y accesibles.",
       "topics": []
     },
     {
       "id": "sub_desarrollo-blockchain-web3",
       "name": "Desarrollo Blockchain y Web3",
       "code": "DIPL H7001",
+      "contribution": "Contratos inteligentes, cadenas de bloques y aplicaciones Web3.",
       "topics": [],
       "links": [
         {
@@ -653,6 +685,7 @@
       "id": "sub_sistemas-operativos",
       "name": "Sistemas Operativos",
       "code": "INFO 02010",
+      "contribution": "Procesos, memoria, hilos y concurrencia: cómo gestiona el sistema operativo los recursos.",
       "topics": [],
       "links": [
         {
@@ -676,6 +709,7 @@
       "id": "sub_topicos-especiales-programacion",
       "name": "Tópicos Especiales de Programación",
       "code": "INFO 02011",
+      "contribution": "Programación funcional, genérica y asincronía para escribir software más expresivo.",
       "topics": [],
       "links": [
         {
@@ -709,6 +743,7 @@
       "id": "sub_sistemas-bases-datos",
       "name": "Sistemas de Bases de Datos",
       "code": "INFO 02012",
+      "contribution": "Diseñar, consultar y administrar bases de datos relacionales y SQL.",
       "topics": [],
       "links": [
         {
@@ -732,6 +767,7 @@
       "id": "sub_gestion-proyectos-software",
       "name": "Gestión de Proyectos de Software",
       "code": "INFO 02013",
+      "contribution": "Planificar proyectos de software con alcance, cronograma, riesgos y metodologías ágiles.",
       "topics": [],
       "links": [
         {
@@ -745,6 +781,7 @@
       "id": "sub_electricidad-magnetismo",
       "name": "Electricidad y Magnetismo",
       "code": "FING 02007",
+      "contribution": "Circuitos, campos eléctricos y magnéticos: base física de la electrónica.",
       "topics": [],
       "links": [
         {
@@ -758,6 +795,7 @@
       "id": "sub_redes-comunicacion-datos",
       "name": "Redes de Comunicación de Datos",
       "code": "INFO 02016",
+      "contribution": "Protocolos, direccionamiento y comunicación de redes de computadores.",
       "topics": [],
       "links": [
         {
@@ -776,6 +814,7 @@
       "id": "sub_topicos-especiales-gestion-datos",
       "name": "Tópicos Especiales para la Gestión de Datos",
       "code": "INFO 02017",
+      "contribution": "ETL, procesamiento y análisis de datos a gran escala con herramientas modernas.",
       "topics": [],
       "links": [
         {
@@ -809,12 +848,14 @@
       "id": "sub_ingenieria-requisitos",
       "name": "Ingeniería de Requisitos",
       "code": "INFO 02018",
+      "contribution": "Elicitar, analizar y documentar requisitos para alinear software y necesidades.",
       "topics": []
     },
     {
       "id": "sub_aseguramiento-calidad-software",
       "name": "Aseguramiento de la Calidad del Software",
       "code": "INFO 02019",
+      "contribution": "Planificar pruebas y controles de calidad para entregar software confiable.",
       "topics": [],
       "links": [
         {
@@ -828,18 +869,21 @@
       "id": "sub_etica-profesional",
       "name": "Ética Profesional",
       "code": "FING 02014",
+      "contribution": "Reflexión ética y responsabilidad social en el ejercicio de la ingeniería.",
       "topics": []
     },
     {
       "id": "sub_ingles-i",
       "name": "Inglés I",
       "code": "INFO 02014",
+      "contribution": "Comunicación oral y escrita en inglés para la vida académica y profesional.",
       "topics": []
     },
     {
       "id": "sub_ciberseguridad",
       "name": "Ciberseguridad",
       "code": "INFO 02023",
+      "contribution": "Proteger sistemas y datos: amenazas, criptografía, análisis y buenas prácticas.",
       "topics": [],
       "links": [
         {
@@ -863,6 +907,7 @@
       "id": "sub_inteligencia-negocios",
       "name": "Inteligencia de Negocios",
       "code": "INFO 02024",
+      "contribution": "Convertir datos en información útil para decisiones de negocio con BI y análisis.",
       "topics": [],
       "links": [
         {
@@ -876,6 +921,7 @@
       "id": "sub_metodos-numericos",
       "name": "Métodos Numéricos",
       "code": "FING 02010",
+      "contribution": "Resolver matemáticas complejas con aproximaciones y algoritmos en MATLAB/Octave.",
       "topics": [],
       "links": [
         {
@@ -889,6 +935,7 @@
       "id": "sub_inteligencia-artificial-aprendizaje-automatico",
       "name": "Inteligencia Artificial: Aprendizaje Automático",
       "code": "INFO 02020",
+      "contribution": "Entrenar y evaluar modelos de aprendizaje automático y deep learning.",
       "topics": [],
       "links": [
         {
@@ -907,12 +954,14 @@
       "id": "sub_ingles-ii",
       "name": "Inglés II",
       "code": "INFO 02021",
+      "contribution": "Afianzar inglés oral y escrito para contextos globales y profesionales.",
       "topics": []
     },
     {
       "id": "sub_desarrollo-software",
       "name": "Desarrollo de Software",
       "code": "INFO 02025",
+      "contribution": "Construir sistemas completos en capas, con bases de datos y patrones de diseño.",
       "topics": [],
       "links": [
         {
@@ -941,6 +990,7 @@
       "id": "sub_computacion-nube",
       "name": "Computación en la Nube",
       "code": "INFO 02028",
+      "contribution": "Desplegar servicios en la nube con Docker, balanceo y alta disponibilidad.",
       "topics": [],
       "links": [
         {
@@ -969,18 +1019,21 @@
       "id": "sub_arquitecturas-empresariales",
       "name": "Arquitecturas Empresariales",
       "code": "INFO 02029",
+      "contribution": "Alinear procesos, sistemas y tecnología con la estrategia de una organización.",
       "topics": []
     },
     {
       "id": "sub_curso-trabajo-grado",
       "name": "Curso de Trabajo de Grado",
       "code": "INFO IILCT",
+      "contribution": "Preparar y validar la propuesta de Trabajo de Grado con acompañamiento.",
       "topics": []
     },
     {
       "id": "sub_arquitectura-computador-aplicada",
       "name": "Arquitectura del Computador Aplicada",
       "code": "INFO 02015",
+      "contribution": "Circuitos digitales y programación de hardware con microcontroladores.",
       "topics": [],
       "links": [
         {
@@ -994,6 +1047,7 @@
       "id": "sub_investigacion-operaciones",
       "name": "Investigación de Operaciones",
       "code": "INFO 02022",
+      "contribution": "Optimizar decisiones con modelos matemáticos y simulación.",
       "topics": [],
       "links": [
         {
@@ -1007,12 +1061,14 @@
       "id": "sub_ingles-tecnico",
       "name": "Inglés Técnico",
       "code": "INFO 02026",
+      "contribution": "Leer y comunicar documentación técnica en inglés para TI e ingeniería.",
       "topics": []
     },
     {
       "id": "sub_evaluacion-sistemas-informaticos",
       "name": "Evaluación de Sistemas Informáticos",
       "code": "INFO 02027",
+      "contribution": "Evaluar el desempeño y control de sistemas informáticos con métricas y auditoría.",
       "topics": [],
       "links": [
         {
@@ -1026,6 +1082,7 @@
       "id": "sub_electiva-inteligencia-artificial-aplicada",
       "name": "Ele: Inte. Artif. Aplic.",
       "code": "TELE 82003",
+      "contribution": "Aplicar inteligencia artificial a problemas reales con proyectos y herramientas.",
       "topics": [],
       "links": [
         {
@@ -1044,6 +1101,7 @@
       "id": "sub_electiva-ingles-intercultural",
       "name": "Electiva: Inglés Intercultural",
       "code": "UCAB 80011",
+      "contribution": "Inglés básico para comunicarte en contextos académicos y culturales diversos.",
       "topics": []
     }
   ],
@@ -1612,9 +1670,9 @@
         "top_algebra-lineal_rectas-planos-esferas"
       ],
       "digitizationStatus": "en_proceso",
-      "summaryStatus": "pendiente",
+      "summaryStatus": "resumido",
       "disposition": "activo",
-      "summary": "Extracto de un cuaderno físico cuadriculado: por ahora solo está registrado el temario (hoja 1) y la planificación semanal (hojas 2–3); el desarrollo de las clases no está transcrito. El código de período 202415 corresponde al año 2024.",
+      "summary": "Resumen del extracto (hojas 1–3): la hoja 1 lista los 7 bloques de contenido (números complejos, matrices y determinantes, sistemas de ecuaciones lineales, espacios vectoriales, transformaciones lineales, vectores y geometría del espacio, rectas, planos y esferas), el plan de evaluación con 7 actividades ponderadas al 100 % (parciales y sumativas), referencias bibliográficas y los datos de la sección 16365 con la docente Elvira Sabal; las hojas 2–3 desarrollan la planificación semanal de 14 semanas con los subtemas de cada semana. No incluye el desarrollo de las clases ni las notas finales.",
       "contentRef": {
         "format": "markdown",
         "ref": "algebra-lineal.md"
@@ -1645,9 +1703,9 @@
         "top_calculo-vectorial_teoremas-green-stokes-gauss"
       ],
       "digitizationStatus": "en_proceso",
-      "summaryStatus": "pendiente",
+      "summaryStatus": "resumido",
       "disposition": "activo",
-      "summary": "Hoja impresa con la distribución de contenidos del Intensivo Febrero 2024 (5 semanas). Solo está registrado el temario/planificación: no hay apuntes de clase, ponderaciones ni notas de parciales en la hoja. El Teorema de Gauss aparece con la anotación manuscrita «No va».",
+      "summary": "Resumen del temario (hoja impresa, Intensivo Febrero 2024): cronograma de 5 semanas con los contenidos de funciones vectoriales, triedro de Frenet-Serret, funciones de varias variables, derivada direccional y optimización, coordenadas polares, superficies cuádricas, integración múltiple, campos vectoriales, integrales de línea y superficie, y los teoremas de Green, Stokes y Gauss. Distribuye cuatro parciales entre las semanas 2 y 5; la anotación manuscrita «No va» excluye el Teorema de Gauss. No incluye apuntes de clase, ponderaciones ni calificaciones.",
       "contentRef": {
         "format": "markdown",
         "ref": "calculo-vectorial.md"

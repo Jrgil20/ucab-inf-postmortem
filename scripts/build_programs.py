@@ -4,17 +4,23 @@
 Fuentes (versionadas en docs/programas/):
   - fase1-indice.json            índice de Fase 1 (55 materias de pregrado)
   - programas-plan-202415.json   52 fichas oficiales del plan 202415 (post type `programa`)
-  - pdfs/README.md               redirecciones a las URLs oficiales de los 14 PDFs
+  - ocr/                         transcripción OCR versionada de PDFs escaneados
+  - transcripciones/             transcripciones fieles versionadas (acentos normalizados)
+  - pdfs/README.md               redirecciones a las URLs oficiales de los 15 PDFs
 
-Los 14 PDFs oficiales del plan anterior (colección `mar-2022`) no se versionan en
-el repositorio. Para regenerar sus extractos hay que descargarlos de las URLs
-oficiales listadas en docs/programas/pdfs/README.md y colocarlos en
-docs/programas/pdfs/ (ignorados por git) o en la carpeta indicada por la variable
-de entorno UCAB_PROGRAMAS_PDFS_DIR.
+Los 15 PDFs oficiales (14 del plan anterior, colección `mar-2022`, y 1 de Lenguas
+Extranjeras alojado en Google Drive) no se versionan en el repositorio. Para
+regenerar sus extractos hay que descargarlos de las URLs oficiales listadas en
+docs/programas/pdfs/README.md y colocarlos en docs/programas/pdfs/ (ignorados por
+git) o en la carpeta indicada por la variable de entorno UCAB_PROGRAMAS_PDFS_DIR.
+Los PDFs sin capa de texto o con capa de texto corrupta se alimentan de la
+transcripción versionada que indica `fuente.ocr.archivo` o
+`fuente.transcripcion.archivo`, que el script valida y copia a
+src/data/program-content/.
 
 Salidas:
   - src/data/programs.json
-  - src/data/program-content/*.md   (13 PDFs con capa de texto)
+  - src/data/program-content/*.md   (15 PDFs: 13 con capa de texto, 1 por OCR y 1 por transcripción)
   - docs/programas/pdfs/README.md   (tabla de redirecciones, sin PDFs)
   - public/programas/pdfs/README.md (tabla de redirecciones, sin PDFs)
 
@@ -42,6 +48,8 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 
 ROOT = Path(__file__).resolve().parents[1]
 PROGRAMAS_DIR = ROOT / "docs" / "programas"
+OCR_DIR = PROGRAMAS_DIR / "ocr"
+TRANSCRIPCIONES_DIR = PROGRAMAS_DIR / "transcripciones"
 DOCS_PDFS_DIR = PROGRAMAS_DIR / "pdfs"
 _ENV_PDFS_DIR = os.environ.get("UCAB_PROGRAMAS_PDFS_DIR", "").strip()
 if _ENV_PDFS_DIR:
@@ -342,6 +350,76 @@ def pdf_to_markdown(pdf_path: Path, title: str) -> tuple[str, int]:
     return markdown, page_count
 
 
+def _load_versioned_transcript(
+    fuente: dict[str, Any],
+    key: str,
+    base_dir: Path,
+    base_label: str,
+    title: str,
+    subject_id: str,
+    kind_label: str,
+) -> str:
+    """Valida y devuelve una transcripción versionada de un PDF oficial."""
+    config = fuente.get(key)
+    if not isinstance(config, dict):
+        raise ValueError(f"Configuración {key} inválida para {subject_id}: se esperaba un objeto")
+    archivo = str(config.get("archivo") or "").strip()
+    if not archivo:
+        raise ValueError(f"Falta fuente.{key}.archivo para {subject_id}")
+    relative = Path(archivo)
+    if relative.is_absolute() or ".." in relative.parts:
+        raise ValueError(f"Ruta {key} fuera de {base_label}: {archivo!r}")
+    transcript_path = (base_dir / relative).resolve()
+    if base_dir.resolve() not in transcript_path.parents:
+        raise ValueError(f"Ruta {key} fuera de {base_label}: {archivo!r}")
+    if not transcript_path.is_file():
+        raise FileNotFoundError(
+            f"No se encontró la {kind_label} {transcript_path} para {subject_id}; "
+            f"está versionada en {base_label} y es la fuente del extracto."
+        )
+    markdown = transcript_path.read_text(encoding="utf-8").replace("\r\n", "\n").replace("\r", "\n")
+    markdown = markdown.rstrip("\n") + "\n"
+    lines = markdown.splitlines()
+    expected_heading = f"# {title}"
+    first_line = lines[0] if lines else ""
+    if first_line != expected_heading:
+        raise ValueError(
+            f"La {kind_label} de {subject_id} debe iniciar con {expected_heading!r}; "
+            f"inicia con {first_line!r}"
+        )
+    if len(markdown) < 500:
+        raise ValueError(f"El extracto de {kind_label} de {subject_id} es sospechosamente corto")
+    if sum(1 for line in lines if line.startswith("## ")) < 1:
+        raise ValueError(f"La {kind_label} de {subject_id} no contiene secciones '## '")
+    return markdown
+
+
+def load_ocr_markdown(fuente: dict[str, Any], title: str, subject_id: str) -> str:
+    """Valida y devuelve la transcripción OCR versionada de un PDF escaneado."""
+    return _load_versioned_transcript(
+        fuente,
+        "ocr",
+        OCR_DIR,
+        "docs/programas/ocr/",
+        title,
+        subject_id,
+        "transcripción OCR",
+    )
+
+
+def load_transcripcion_markdown(fuente: dict[str, Any], title: str, subject_id: str) -> str:
+    """Valida y devuelve una transcripción fiel versionada (acentos normalizados)."""
+    return _load_versioned_transcript(
+        fuente,
+        "transcripcion",
+        TRANSCRIPCIONES_DIR,
+        "docs/programas/transcripciones/",
+        title,
+        subject_id,
+        "transcripción",
+    )
+
+
 # ---------- Construcción del dataset ----------
 
 
@@ -375,48 +453,67 @@ def render_pdfs_readme(
     *,
     public: bool,
 ) -> str:
-    """Genera la tabla de redirecciones de los 14 PDFs a su URL oficial."""
+    """Genera la tabla de redirecciones de los 15 PDFs oficiales a su URL."""
     pdfs = sorted(
         (program for program in programs if program.get("kind") == "pdf"),
         key=lambda program: pdf_names[program["subjectId"]],
     )
-    if len(pdfs) != 14:
-        raise ValueError(f"Se esperaban 14 programas PDF para el README, hay {len(pdfs)}")
+    if len(pdfs) != 15:
+        raise ValueError(f"Se esperaban 15 programas PDF para el README, hay {len(pdfs)}")
 
     if public:
         intro = [
             "# Programas oficiales en PDF — redirecciones",
             "",
-            "Los 14 PDFs oficiales del plan anterior (colección `mar-2022`) **no se "
-            "almacenan en este repositorio ni se sirven como copias locales**. Esta "
-            "carpeta solo conserva esta tabla de redirecciones: cada programa enlaza "
-            "a su fuente oficial en `ingenieria.ucab.edu.ve`.",
+            "Los 15 PDFs oficiales (14 del plan anterior, colección `mar-2022`, y 1 de "
+            "Lenguas Extranjeras: Inglés Intercultural) **no se almacenan en este "
+            "repositorio ni se sirven como copias locales**. Esta carpeta solo conserva "
+            "esta tabla de redirecciones: cada programa enlaza a su fuente oficial "
+            "(sitio de Ingeniería Informática o Google Drive enlazado desde el CDLE de "
+            "la UCAB).",
             "",
             "La app usa el campo `officialUrl` de `src/data/programs.json` para abrir "
-            "directamente el PDF en el sitio oficial. Los 13 PDFs con capa de texto "
-            "tienen además un extracto Markdown generado en `src/data/program-content/`; "
-            "el PDF escaneado restante queda pendiente de OCR.",
+            "directamente el PDF en su URL oficial. Los 15 PDFs tienen además un extracto "
+            "Markdown en `src/data/program-content/`: 13 generados desde su capa de "
+            "texto, 1 transcrito por OCR fiel al PDF escaneado (Introducción a la "
+            "Informática) y 1 con transcripción fiel de acentos normalizados (Inglés "
+            "Intercultural).",
         ]
     else:
         intro = [
             "# PDFs oficiales de programas — redirecciones",
             "",
-            "Los 14 PDFs oficiales del plan anterior (colección `mar-2022`) **no se "
-            "versionan en este repositorio**. Esta carpeta solo contiene esta tabla de "
-            "redirecciones: cada programa enlaza a su URL oficial en "
-            "`ingenieria.ucab.edu.ve`.",
+            "Los 15 PDFs oficiales (14 del plan anterior, colección `mar-2022`, y 1 de "
+            "Lenguas Extranjeras: Inglés Intercultural) **no se versionan en este "
+            "repositorio**. Esta carpeta solo contiene esta tabla de redirecciones: "
+            "cada programa enlaza a su URL oficial (sitio de Ingeniería Informática o "
+            "Google Drive enlazado desde el CDLE de la UCAB).",
             "",
             "`src/data/programs.json` guarda `officialUrl` (sin rutas locales de PDF); "
             "la app abre el PDF desde esa URL oficial. Los archivos `*.pdf` de esta "
-            "carpeta y de `public/programas/pdfs/` están ignorados por git.",
+            "carpeta y de `public/programas/pdfs/` están ignorados por git. Los 15 PDFs "
+            "tienen extracto Markdown en `src/data/program-content/`: 13 se extraen de "
+            "su capa de texto; 1 (Introducción a la Informática) se copia de la "
+            "transcripción OCR versionada en "
+            "`docs/programas/ocr/introduccion-informatica.md`, declarada como "
+            "`fuente.ocr.archivo` (relativa a `docs/programas/ocr/`) en "
+            "`docs/programas/fase1-indice.json`; y 1 (Inglés Intercultural) se copia de "
+            "la transcripción versionada en "
+            "`docs/programas/transcripciones/ingles-intercultural.md`, declarada como "
+            "`fuente.transcripcion.archivo` (relativa a "
+            "`docs/programas/transcripciones/`).",
             "",
             "## Regenerar los extractos Markdown",
             "",
             "`python scripts/build_programs.py` necesita los PDFs en disco para "
-            "regenerar `src/data/program-content/*.md`. Descárgalos de las URLs "
-            "oficiales de la tabla y colócalos en `docs/programas/pdfs/` (ignorados "
-            "por git), o indica otra carpeta con la variable de entorno "
-            "`UCAB_PROGRAMAS_PDFS_DIR`:",
+            "regenerar `src/data/program-content/*.md` (los 13 extractos de texto y la "
+            "validación de las 2 transcripciones versionadas). Descárgalos de las URLs "
+            "oficiales de la tabla y colócalos en `docs/programas/pdfs/` (ignorados por "
+            "git), o indica otra carpeta con la variable de entorno "
+            "`UCAB_PROGRAMAS_PDFS_DIR`. Para el PDF de Google Drive usa el nombre lógico "
+            "`ucab-80011-ingles-intercultural.pdf`. Las transcripciones se editan en "
+            "`docs/programas/ocr/` y `docs/programas/transcripciones/`; el script las "
+            "valida y copia, sin ejecutar OCR:",
             "",
             "```powershell",
             'mkdir docs/programas/pdfs -Force',
@@ -427,8 +524,8 @@ def render_pdfs_readme(
             "python scripts/build_programs.py",
             "```",
             "",
-            "Si faltan PDFs, el script falla con un mensaje que apunta a este README. "
-            "El script no copia PDFs a `public/`.",
+            "Si faltan PDFs o alguna transcripción no cumple la validación, el script "
+            "falla de forma explícita. El script no copia PDFs a `public/`.",
         ]
 
     lines = [
@@ -436,7 +533,7 @@ def render_pdfs_readme(
         "",
         f"## Tabla de redirecciones ({len(pdfs)} PDFs)",
         "",
-        "| Archivo PDF original | Materia (`subjectId`) | Código histórico | Estado | Págs. | URL oficial |",
+        "| Archivo PDF (nombre lógico) | Materia (`subjectId`) | Código histórico | Estado | Págs. | URL oficial |",
         "| --- | --- | --- | --- | --- | --- |",
     ]
     for program in pdfs:
@@ -605,10 +702,28 @@ def build() -> None:
                     "UCAB_PROGRAMAS_PDFS_DIR con una carpeta local que los contenga."
                 )
             has_text = bool(fuente.get("textoExtraido"))
+            has_ocr = fuente.get("ocr") is not None
+            has_transcripcion = fuente.get("transcripcion") is not None
+            extract_modes = [
+                name
+                for name, flag in (
+                    ("textoExtraido", has_text),
+                    ("ocr", has_ocr),
+                    ("transcripcion", has_transcripcion),
+                )
+                if flag
+            ]
+            if len(extract_modes) > 1:
+                raise ValueError(
+                    f"{subject_id} declara más de una fuente de extracto: "
+                    f"{', '.join(extract_modes)}"
+                )
             title = clean_spaces(fuente.get("titulo") or entry["asignatura"])
             program = {
                 "subjectId": subject_id,
-                "status": "disponible" if has_text else "pendiente_ocr",
+                "status": "disponible"
+                if (has_text or has_ocr or has_transcripcion)
+                else "pendiente_ocr",
                 "kind": "pdf",
                 "plan": plan,
                 "title": title,
@@ -618,13 +733,24 @@ def build() -> None:
                 "pageCount": int(fuente["paginas"]),
             }
             pdf_names[subject_id] = pdf_name
+            slug = subject_id.removeprefix("sub_")
+            markdown: str | None = None
             if has_text:
-                slug = subject_id.removeprefix("sub_")
                 markdown, page_count = pdf_to_markdown(local_pdf, title)
                 if len(markdown) < 500:
                     raise ValueError(f"Extracto Markdown sospechosamente corto para {subject_id}")
                 if page_count != int(fuente["paginas"]):
                     raise ValueError(f"Páginas inconsistentes para {subject_id}")
+            elif has_ocr or has_transcripcion:
+                if has_ocr:
+                    markdown = load_ocr_markdown(fuente, title, subject_id)
+                else:
+                    markdown = load_transcripcion_markdown(fuente, title, subject_id)
+                with pymupdf.open(local_pdf) as doc:
+                    page_count = doc.page_count
+                if page_count != int(fuente["paginas"]):
+                    raise ValueError(f"Páginas inconsistentes para {subject_id}")
+            if markdown is not None:
                 (OUT_CONTENT_DIR / f"{slug}.md").write_text(markdown, encoding="utf-8", newline="\n")
                 markdown_refs.add(f"{slug}.md")
                 program["contentRef"] = {"format": "markdown", "ref": f"{slug}.md"}

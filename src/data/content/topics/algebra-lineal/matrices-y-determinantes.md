@@ -120,6 +120,8 @@ Las **operaciones elementales por filas** sobre una matriz son:
 
 Dos matrices son **equivalentes por filas** si una se obtiene de la otra mediante una sucesión finita de estas operaciones. La equivalencia por filas conserva las soluciones de los sistemas asociados; en matrices cuadradas conserva la invertibilidad, aunque no necesariamente el determinante (sección 4.3).
 
+Análogamente se definen las **operaciones elementales por columnas** (intercambiar columnas, multiplicar una columna por un escalar no nulo y sumar a una columna un múltiplo de otra). Conservan el rango y el espacio de columnas, pero en general alteran el espacio de filas y el conjunto solución de $Ax=b$; por eso la reducción para resolver sistemas se realiza por filas. Su efecto sobre el determinante es el mismo que el de las operaciones por filas (sección 4.3).
+
 Una matriz está en **forma escalonada** si: (a) las filas nulas están al final; (b) el primer elemento no nulo de cada fila no nula —el **pivote**— está en una columna situada a la derecha del pivote de la fila anterior; (c) todos los elementos debajo de cada pivote son cero. Está en **forma escalonada reducida** (FER) si además cada pivote es $1$ y es el único elemento no nulo de su columna. La forma escalonada no es única, pero la forma escalonada reducida sí lo es.
 
 El **rango** de $A$, denotado $\operatorname{rg}(A)$, es el número de pivotes (o de filas no nulas) de cualquier forma escalonada equivalente. Geométricamente, es la dimensión del espacio generado por las filas de $A$, que coincide con la dimensión del espacio generado por sus columnas. Se cumple $0\le \operatorname{rg}(A)\le \min(m,n)$. El rango es $0$ solo para la matriz nula, y $\operatorname{rg}(I_n)=n$.
@@ -382,7 +384,7 @@ Los ejemplos de esta guía usan aritmética exacta, pero en una computadora se t
 
 - [ ] Identifico el orden de una matriz y compruebo si una suma o un producto están definidos.
 - [ ] Multiplico matrices $2\times 3$ por $3\times 2$ y doy un contraejemplo de $AB\ne BA$.
-- [ ] Traslado una matriz y aplico $(AB)^T=B^TA^T$.
+- [ ] Traspongo una matriz y aplico $(AB)^T=B^TA^T$.
 - [ ] Reduzco una matriz a forma escalonada y a FER, e identifico pivotes y rango.
 - [ ] Calculo determinantes $2\times 2$ y $3\times 3$ por cofactores y sé cómo cambia el determinante con cada operación elemental.
 - [ ] Decido si una matriz es invertible por determinante o rango, y la invierto por fórmula $2\times 2$ o Gauss–Jordan.
