@@ -30,7 +30,24 @@ describe("skip link con HashRouter", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: /Periodos y histórico académico/i }),
     ).toBeTruthy();
-    expect(screen.queryByRole("link", { name: /Después de la carga/i })).toBeNull();
+    expect(screen.getByRole("link", { name: /Después de la carga/i })).toBeTruthy();
+  });
+
+  it("muestra el hito de cierre de CodeMentor en /cierre", async () => {
+    window.location.hash = "#/cierre";
+    render(<App />);
+    await screen.findByRole("heading", {
+      level: 1,
+      name: /Hitos de egreso y trayectoria/i,
+    });
+    expect(
+      await screen.findByRole("heading", {
+        level: 3,
+        name: /CodeMentor — plataforma de tutorías UCAB/i,
+      }),
+    ).toBeTruthy();
+    expect(screen.getByRole("link", { name: /CodeMentor — sitio web/i })).toBeTruthy();
+    expect(screen.getByRole("link", { name: /Repositorio CodeMentor/i })).toBeTruthy();
   });
 
   it("redirige el índice antiguo /materias a /periodos", async () => {

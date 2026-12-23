@@ -137,8 +137,23 @@ describe("dataset real de ucab-inf-postmortem", () => {
       activeNotebooks: 2,
       digitizationResolved: 0,
       summarizedNotebooks: 2,
-      milestonesTotal: 0,
+      milestonesTotal: 1,
     });
+  });
+
+  it("registra CodeMentor como hito de cierre del tramo de proyectos", () => {
+    const milestone = recapData.milestones.find((item) => item.id === "ms_codementor");
+    expect(milestone).toMatchObject({
+      track: "proyectos",
+      title: "CodeMentor — plataforma de tutorías UCAB",
+      status: "cumplido",
+      completedAt: "2026-12-23",
+    });
+    expect(milestone?.links?.map((link) => link.url)).toEqual([
+      "https://jrgmentor.netlify.app",
+      "https://github.com/Jrgil20/CodeMentor",
+    ]);
+    expect(milestone?.links?.map((link) => link.kind)).toEqual(["proyecto", "repositorio"]);
   });
 
   it("registra los 3 hitos por periodo ligados a sus periodos", () => {
