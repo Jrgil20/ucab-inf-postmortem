@@ -289,9 +289,12 @@ describe("dataset real de ucab-inf-postmortem", () => {
     expect(linksBySubject["sub_computacion-nube"]).toContain(
       "https://github.com/Jrgil20/techcorp-sso-demo",
     );
-    expect(linksBySubject["sub_ingenieria-software"]).toEqual(
+    expect(linksBySubject["sub_ingenieria-software"]).toEqual([
+      "https://github.com/Jrgil20/ReserveHoy",
+    ]);
+    expect(linksBySubject["sub_programacion-orientada-objetos"]).toEqual(
       expect.arrayContaining([
-        "https://github.com/Jrgil20/ReserveHoy",
+        "https://github.com/Jrgil20/POO_LaboratorioEvaluado",
         "https://github.com/Jrgil20/TriUnityHR",
       ]),
     );

@@ -440,6 +440,11 @@
           "label": "POO Laboratorio Evaluado: gestión de medicamentos en Java MVC",
           "url": "https://github.com/Jrgil20/POO_LaboratorioEvaluado",
           "kind": "repositorio"
+        },
+        {
+          "label": "TriUnityHR: sistema de gestión de RRHH en Java MVC (proyecto incompleto)",
+          "url": "https://github.com/Jrgil20/TriUnityHR",
+          "kind": "repositorio"
         }
       ]
     },
@@ -627,11 +632,6 @@
           "label": "ReserveHoy: sistema de reservas en línea (proyecto de equipo)",
           "url": "https://github.com/Jrgil20/ReserveHoy",
           "kind": "proyecto"
-        },
-        {
-          "label": "TriUnityHR: sistema de gestión de RRHH en Java MVC",
-          "url": "https://github.com/Jrgil20/TriUnityHR",
-          "kind": "repositorio"
         }
       ]
     },
