@@ -7,7 +7,7 @@ import { OverviewPage } from "./OverviewPage";
 describe("OverviewPage", () => {
   afterEach(cleanup);
 
-  it("muestra métricas consistentes y un resumen de las 28 materias con trabajo, incluidos enlaces", () => {
+  it("muestra métricas consistentes y un resumen de las 30 materias con trabajo, incluidos enlaces", () => {
     const { container } = render(
       <MemoryRouter>
         <OverviewPage />
@@ -24,7 +24,7 @@ describe("OverviewPage", () => {
     ).toBeTruthy();
 
     expect(container.querySelectorAll(".subject-card")).toHaveLength(6);
-    expect(screen.getByRole("link", { name: /Ver todas \(28\)/ })).toBeTruthy();
+    expect(screen.getByRole("link", { name: /Ver todas \(30\)/ })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 3, name: "Álgebra Lineal" })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 3, name: "Cálculo Vectorial" })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 3, name: "Algoritmos y Programación I" })).toBeTruthy();

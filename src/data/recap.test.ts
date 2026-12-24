@@ -277,10 +277,10 @@ describe("dataset real de ucab-inf-postmortem", () => {
     expect(notebook?.summaryStatus).toBe("resumido");
   });
 
-  it("vincula el material de GitHub a las 26 materias correspondientes", () => {
+  it("vincula el material de GitHub a las 28 materias correspondientes", () => {
     const entries = getSubjectsWithLinks(recapData);
-    expect(entries).toHaveLength(26);
-    expect(entries.reduce((sum, entry) => sum + entry.links.length, 0)).toBe(64);
+    expect(entries).toHaveLength(28);
+    expect(entries.reduce((sum, entry) => sum + entry.links.length, 0)).toBe(68);
 
     const linksBySubject = Object.fromEntries(
       entries.map((entry) => [entry.subject.id, entry.links.map((link) => link.url)]),
@@ -479,7 +479,7 @@ describe("dataset real de ucab-inf-postmortem", () => {
     expect(getAvailableContentRefs()).toHaveLength(18);
   });
 
-  it("cuenta los periodos sin duplicar pandemia y lista las 28 materias con trabajo", () => {
+  it("cuenta los periodos sin duplicar pandemia y lista las 30 materias con trabajo", () => {
     expect(getPeriodCounts(recapData)).toEqual({
       semestrales: 13,
       intensivos: 2,
@@ -489,7 +489,7 @@ describe("dataset real de ucab-inf-postmortem", () => {
     });
 
     const recapSubjects = getRecapSubjects(recapData);
-    expect(recapSubjects).toHaveLength(28);
+    expect(recapSubjects).toHaveLength(30);
     expect(recapSubjects.some((entry) => entry.subject.id === "sub_computacion-nube")).toBe(
       true,
     );

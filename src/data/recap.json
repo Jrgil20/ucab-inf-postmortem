@@ -640,7 +640,14 @@
       "name": "Interacción Humano-Computador",
       "code": "INFO 02008",
       "contribution": "Diseñar interfaces centradas en las personas, usables y accesibles.",
-      "topics": []
+      "topics": [],
+      "links": [
+        {
+          "label": "ReserveYA: landing page de producto (HTML, CSS, Bootstrap y jQuery)",
+          "url": "https://github.com/Jrgil20/WEB_ReserveYA",
+          "kind": "repositorio"
+        }
+      ]
     },
     {
       "id": "sub_desarrollo-blockchain-web3",
@@ -677,6 +684,11 @@
         {
           "label": "Bitcoin Core: notas y Dockerfile",
           "url": "https://github.com/Jrgil20/Bitcoin_Core",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Workshop PushChain: añadir visibilidad a tu blockchain (Next.js, RainbowKit, Hardhat, Wagmi y Viem)",
+          "url": "https://github.com/Jrgil20/PushChain_Workshop",
           "kind": "repositorio"
         }
       ]
@@ -849,7 +861,14 @@
       "name": "Ingeniería de Requisitos",
       "code": "INFO 02018",
       "contribution": "Elicitar, analizar y documentar requisitos para alinear software y necesidades.",
-      "topics": []
+      "topics": [],
+      "links": [
+        {
+          "label": "Moodle_test: evaluación de plataformas de aprendizaje e integración con Moodle",
+          "url": "https://github.com/Jrgil20/Moodle_test",
+          "kind": "repositorio"
+        }
+      ]
     },
     {
       "id": "sub_aseguramiento-calidad-software",
@@ -861,6 +880,11 @@
         {
           "label": "Vault UCAB — Semestre 6: Aseguramiento de la Calidad del Software (Actividad 1)",
           "url": "https://github.com/Jrgil20/UCAB/tree/main/Semestres/Semestre6/Aseguramiento%20de%20la%20Calidad%20del%20Software",
+          "kind": "repositorio"
+        },
+        {
+          "label": "Plan de mejora de apuntes digitales en Obsidian (método Kaizen, 14 días)",
+          "url": "https://github.com/Jrgil20/PlanDeMejoraApuntesDigitales",
           "kind": "repositorio"
         }
       ]

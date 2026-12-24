@@ -27,7 +27,7 @@ describe("NotebooksPage", () => {
 
     fireEvent.click(screen.getByRole("tab", { name: /Enlaces de GitHub/i }));
 
-    expect(container.querySelectorAll(".github-card")).toHaveLength(26);
+    expect(container.querySelectorAll(".github-card")).toHaveLength(28);
     expect(container.querySelectorAll(".notebook-card")).toHaveLength(0);
     expect(screen.queryByLabelText("Estado de análisis")).toBeNull();
   });

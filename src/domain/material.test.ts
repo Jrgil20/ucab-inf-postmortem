@@ -39,8 +39,8 @@ describe("filtros de material de estudio", () => {
 
   it("filtra los enlaces de GitHub por materia, etiqueta y URL", () => {
     const all = filterGithubLinks(recapData, { query: "", subjectId: "all" });
-    expect(all).toHaveLength(26);
-    expect(all.reduce((total, entry) => total + entry.links.length, 0)).toBe(64);
+    expect(all).toHaveLength(28);
+    expect(all.reduce((total, entry) => total + entry.links.length, 0)).toBe(68);
 
     expect(
       filterGithubLinks(recapData, {
