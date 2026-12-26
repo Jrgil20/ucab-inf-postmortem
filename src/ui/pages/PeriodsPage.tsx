@@ -154,7 +154,7 @@ export function PeriodsPage() {
       <PageHeader
         eyebrow="Periodos · Histórico académico UCAB"
         title="Periodos y histórico académico"
-        description="Periodos de Ingeniería Informática en el orden en que aparecen en tu histórico académico no oficial, con las materias cursadas en cada uno. Sus hitos quedan visibles en cada periodo; busca o filtra por plan y periodo, y expande cada periodo para ver sus materias."
+        description="Recorrido por Ingeniería Informática en el orden en que se cursó (histórico no oficial), con el aporte, programa oficial y proyectos o enlaces de cada materia. Filtra por plan o tipo de periodo y expande cada bloque para guiarte."
       >
         <div className="badge-row">
           <Badge tone="neutral">

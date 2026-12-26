@@ -66,4 +66,23 @@ describe("OverviewPage", () => {
     expect(screen.getByText("Intensivos")).toBeTruthy();
     expect(screen.getByText("Extensión")).toBeTruthy();
   });
+
+  it("muestra accesos directos a repositorios en GitHub, Google Drive para ucabistas y periodos", () => {
+    render(
+      <MemoryRouter>
+        <OverviewPage />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole("heading", { name: "Cómo usar esta guía" })).toBeTruthy();
+    expect(
+      screen.getByRole("link", { name: /Repositorios y proyectos/i }).getAttribute("href"),
+    ).toBe("/material?tab=github");
+    expect(
+      screen.getByRole("link", { name: /Google Drive para ucabistas/i }).getAttribute("href"),
+    ).toBe("/material?tab=drive");
+    expect(
+      screen.getByRole("link", { name: /Recorrido por periodo/i }).getAttribute("href"),
+    ).toBe("/periodos");
+  });
 });
