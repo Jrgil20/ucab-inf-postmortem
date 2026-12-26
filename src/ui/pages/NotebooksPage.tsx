@@ -1,6 +1,28 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, BookOpen, NotebookPen, Search, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  BookOpen,
+  ExternalLink,
+  FolderOpen,
+  HardDrive,
+  Lock,
+  NotebookPen,
+  Search,
+  X,
+} from "lucide-react";
+import {
+  DRIVE_ACCESS_NOTE,
+  DRIVE_KIND_LABEL,
+  allDriveItems,
+  driveLooseFiles,
+  driveOtherLooseFiles,
+  driveRootItems,
+  driveSemesterFolders,
+  driveSubjectFolders,
+  getDriveSubjectIds,
+  type DriveItem,
+} from "../../data/drive";
 import { recapData } from "../../data/recap";
 import type { Notebook, Subject } from "../../domain/model";
 import {
@@ -26,7 +48,7 @@ import { EmptyState } from "../components/EmptyState";
 import { ExternalLinkList } from "../components/ExternalLinkList";
 import { PageHeader } from "../components/PageHeader";
 
-type MaterialTab = "github" | "registrado";
+type MaterialTab = "github" | "drive" | "registrado";
 
 const MATERIAL_FILTER_OPTIONS: { value: MaterialFilter; label: string }[] = [
   { value: "todos", label: "Todos" },
@@ -36,6 +58,29 @@ const MATERIAL_FILTER_OPTIONS: { value: MaterialFilter; label: string }[] = [
   { value: "archivado", label: "Archivados" },
   { value: "descartado", label: "Descartados" },
 ];
+
+function matchesDriveQuery(
+  item: DriveItem,
+  query: string,
+  subjectId: string,
+): boolean {
+  if (subjectId !== "all" && item.subjectId !== subjectId) {
+    return false;
+  }
+  if (!query) return true;
+  const subjectName = item.subjectId ? (getSubject(recapData, item.subjectId)?.name ?? "") : "";
+  const haystack = [
+    item.label,
+    DRIVE_KIND_LABEL[item.kind],
+    item.parent ?? "",
+    item.updated ?? "",
+    item.note ?? "",
+    subjectName,
+  ]
+    .join(" ")
+    .toLocaleLowerCase("es");
+  return haystack.includes(query);
+}
 
 export function NotebooksPage() {
   const [tab, setTab] = useState<MaterialTab>("github");
@@ -62,6 +107,13 @@ export function NotebooksPage() {
     [subjectsWithLinks],
   );
 
+  const driveSubjectOptions = useMemo(() => {
+    const ids = new Set(getDriveSubjectIds());
+    return recapData.subjects
+      .filter((subject) => ids.has(subject.id))
+      .sort((a, b) => a.name.localeCompare(b.name, "es"));
+  }, []);
+
   const filteredMaterial = useMemo(
     () =>
       filterRegisteredMaterial(recapData, {
@@ -82,6 +134,49 @@ export function NotebooksPage() {
     [filteredGithub],
   );
 
+  const normalizedDriveQuery = query.trim().toLocaleLowerCase("es");
+  const filteredDriveRoot = useMemo(
+    () =>
+      driveRootItems.filter((item) =>
+        matchesDriveQuery(item, normalizedDriveQuery, subjectFilter),
+      ),
+    [normalizedDriveQuery, subjectFilter],
+  );
+  const filteredDriveSemesters = useMemo(
+    () =>
+      driveSemesterFolders.filter((item) =>
+        matchesDriveQuery(item, normalizedDriveQuery, subjectFilter),
+      ),
+    [normalizedDriveQuery, subjectFilter],
+  );
+  const filteredDriveSubjects = useMemo(
+    () =>
+      driveSubjectFolders.filter((item) =>
+        matchesDriveQuery(item, normalizedDriveQuery, subjectFilter),
+      ),
+    [normalizedDriveQuery, subjectFilter],
+  );
+  const filteredDriveLoose = useMemo(
+    () =>
+      driveLooseFiles.filter((item) =>
+        matchesDriveQuery(item, normalizedDriveQuery, subjectFilter),
+      ),
+    [normalizedDriveQuery, subjectFilter],
+  );
+  const filteredDriveOtherLoose = useMemo(
+    () =>
+      driveOtherLooseFiles.filter((item) =>
+        matchesDriveQuery(item, normalizedDriveQuery, subjectFilter),
+      ),
+    [normalizedDriveQuery, subjectFilter],
+  );
+  const filteredDriveCount =
+    filteredDriveRoot.length +
+    filteredDriveSemesters.length +
+    filteredDriveSubjects.length +
+    filteredDriveLoose.length +
+    filteredDriveOtherLoose.length;
+
   const hasActiveFilters =
     query.trim() !== "" ||
     subjectFilter !== "all" ||
@@ -98,14 +193,19 @@ export function NotebooksPage() {
     setMaterialFilter("todos");
   }
 
-  const subjectOptions = tab === "registrado" ? materialSubjects : githubSubjectOptions;
+  const subjectOptions =
+    tab === "registrado"
+      ? materialSubjects
+      : tab === "drive"
+        ? driveSubjectOptions
+        : githubSubjectOptions;
 
   return (
     <div className="page">
       <PageHeader
         eyebrow="Análisis · Material y enlaces"
         title="Material de estudio"
-        description="Repositorios de GitHub vinculados a cada materia y material de estudio registrado (cuadernos, temarios, extractos, ejercicios o apuntes). El contenido de los enlaces externos no se copia a la app; cada ficha reúne materia, temas clave, estado de digitalización/transcripción y resumen."
+        description="Repositorios de GitHub, carpetas y archivos de Google Drive (acceso con correo académico UCAB) y material de estudio registrado (cuadernos, temarios, extractos, ejercicios o apuntes). El contenido de los enlaces externos no se copia a la app."
       />
 
       <div className="tabs" role="tablist" aria-label="Secciones de material">
@@ -127,6 +227,21 @@ export function NotebooksPage() {
         <button
           type="button"
           role="tab"
+          id="tab-drive"
+          aria-selected={tab === "drive"}
+          aria-controls="panel-drive"
+          className={`tab${tab === "drive" ? " is-active" : ""}`}
+          onClick={() => switchTab("drive")}
+        >
+          <HardDrive size={16} aria-hidden="true" />
+          Google Drive
+          <span className="tab__count">
+            {countLabel(allDriveItems.length, "elemento", "elementos")}
+          </span>
+        </button>
+        <button
+          type="button"
+          role="tab"
           id="tab-registrado"
           aria-selected={tab === "registrado"}
           aria-controls="panel-registrado"
@@ -140,7 +255,7 @@ export function NotebooksPage() {
       </div>
 
       <div
-        className={`filters panel${tab === "github" ? " filters--two" : ""}`}
+        className={`filters panel${tab !== "registrado" ? " filters--two" : ""}`}
         role="search"
         aria-label="Filtrar material"
       >
@@ -156,7 +271,9 @@ export function NotebooksPage() {
               placeholder={
                 tab === "registrado"
                   ? "Título, tema, docente…"
-                  : "Materia, repositorio, etiqueta…"
+                  : tab === "drive"
+                    ? "Carpeta, archivo, materia o tipo…"
+                    : "Materia, repositorio, etiqueta…"
               }
             />
           </div>
@@ -205,14 +322,111 @@ export function NotebooksPage() {
       <p className="results-count" role="status">
         {tab === "registrado"
           ? countLabel(filteredMaterial.length, "material encontrado", "materiales encontrados")
-          : `${countLabel(filteredGithub.length, "materia", "materias")} · ${countLabel(
-              filteredGithubLinks,
-              "enlace",
-              "enlaces",
-            )}`}
+          : tab === "drive"
+            ? countLabel(filteredDriveCount, "elemento en Google Drive", "elementos en Google Drive")
+            : `${countLabel(filteredGithub.length, "materia", "materias")} · ${countLabel(
+                filteredGithubLinks,
+                "enlace",
+                "enlaces",
+              )}`}
       </p>
 
-      {tab === "registrado" ? (
+      {tab === "drive" ? (
+        <section
+          id="panel-drive"
+          role="tabpanel"
+          aria-labelledby="tab-drive"
+          className="material-links"
+        >
+          <div className="panel drive-notice" role="note">
+            <Lock size={17} aria-hidden="true" />
+            <div>
+              <strong>Acceso restringido con correo académico</strong>
+              <p>{DRIVE_ACCESS_NOTE}</p>
+            </div>
+          </div>
+
+          {filteredDriveCount === 0 ? (
+            <div className="panel">
+              <EmptyState icon={Search} title="Ningún elemento de Drive coincide con los filtros">
+                <p>Prueba con otro término o limpia los filtros para ver toda la estructura.</p>
+                {hasActiveFilters ? (
+                  <button type="button" className="btn btn--ghost" onClick={resetFilters}>
+                    <X size={15} aria-hidden="true" /> Limpiar filtros
+                  </button>
+                ) : null}
+              </EmptyState>
+            </div>
+          ) : (
+            <div className="drive-sections">
+              {filteredDriveRoot.length > 0 ? (
+                <section className="panel drive-section">
+                  <div className="section-head section-head--compact">
+                    <div>
+                      <p className="eyebrow">Google Drive · Estructura principal</p>
+                      <h2>Raíz de Ucab</h2>
+                    </div>
+                    <span className="section-count">{filteredDriveRoot.length}</span>
+                  </div>
+                  <DriveItemList items={filteredDriveRoot} />
+                </section>
+              ) : null}
+
+              {filteredDriveSubjects.length > 0 ? (
+                <section className="panel drive-section">
+                  <div className="section-head section-head--compact">
+                    <div>
+                      <p className="eyebrow">Ing.informáticaPN8/</p>
+                      <h2>Carpetas por materia</h2>
+                    </div>
+                    <span className="section-count">{filteredDriveSubjects.length}</span>
+                  </div>
+                  <DriveItemList items={filteredDriveSubjects} showSubject />
+                </section>
+              ) : null}
+
+              {filteredDriveSemesters.length > 0 ? (
+                <section className="panel drive-section">
+                  <div className="section-head section-head--compact">
+                    <div>
+                      <p className="eyebrow">Ing.informáticaPN8/</p>
+                      <h2>Carpetas por semestre</h2>
+                    </div>
+                    <span className="section-count">{filteredDriveSemesters.length}</span>
+                  </div>
+                  <DriveItemList items={filteredDriveSemesters} />
+                </section>
+              ) : null}
+
+              {filteredDriveLoose.length > 0 ? (
+                <section className="panel drive-section">
+                  <div className="section-head section-head--compact">
+                    <div>
+                      <p className="eyebrow">Ing.informáticaPN8/</p>
+                      <h2>Archivos sueltos listados</h2>
+                    </div>
+                    <span className="section-count">{filteredDriveLoose.length}</span>
+                  </div>
+                  <DriveFileTable items={filteredDriveLoose} />
+                </section>
+              ) : null}
+
+              {filteredDriveOtherLoose.length > 0 ? (
+                <section className="panel drive-section">
+                  <div className="section-head section-head--compact">
+                    <div>
+                      <p className="eyebrow">Ing.informáticaPN8/</p>
+                      <h2>Otros archivos sueltos y mallas curriculares</h2>
+                    </div>
+                    <span className="section-count">{filteredDriveOtherLoose.length}</span>
+                  </div>
+                  <DriveFileTable items={filteredDriveOtherLoose} />
+                </section>
+              ) : null}
+            </div>
+          )}
+        </section>
+      ) : tab === "registrado" ? (
         <div
           id="panel-registrado"
           role="tabpanel"
@@ -413,3 +627,94 @@ function NotebookRow({
     </article>
   );
 }
+
+function DriveItemList({
+  items,
+  showSubject = false,
+}: {
+  items: ReadonlyArray<DriveItem>;
+  showSubject?: boolean;
+}) {
+  return (
+    <ul className="drive-grid">
+      {items.map((item) => {
+        const subject = item.subjectId ? getSubject(recapData, item.subjectId) : undefined;
+        return (
+          <li key={item.id} className="drive-card">
+            <div className="drive-card__top">
+              <span className="drive-card__kind">
+                <FolderOpen size={14} aria-hidden="true" />
+                {DRIVE_KIND_LABEL[item.kind]}
+              </span>
+              {item.parent ? <span className="drive-card__parent">{item.parent}</span> : null}
+            </div>
+            <a
+              href={item.url}
+              target="_blank"
+              rel="noreferrer"
+              className="drive-card__title text-link"
+            >
+              <span>{item.label}</span>
+              <ExternalLink size={14} aria-hidden="true" />
+            </a>
+            {showSubject && subject ? (
+              <Link to={`/materias/${subject.id}`} className="chip-link drive-card__subject">
+                <BookOpen size={13} aria-hidden="true" /> {subject.name}
+              </Link>
+            ) : item.note ? (
+              <p className="drive-card__note">{item.note}</p>
+            ) : null}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function DriveFileTable({ items }: { items: ReadonlyArray<DriveItem> }) {
+  return (
+    <div className="drive-table-wrap">
+      <table className="drive-table">
+        <thead>
+          <tr>
+            <th scope="col">Archivo</th>
+            <th scope="col">Tipo</th>
+            <th scope="col">Última modificación</th>
+            <th scope="col">Materia</th>
+          </tr>
+        </thead>
+        <tbody>
+          {items.map((item) => {
+            const subject = item.subjectId ? getSubject(recapData, item.subjectId) : undefined;
+            return (
+              <tr key={item.id}>
+                <td>
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-link text-link--inline"
+                  >
+                    {item.label} <ExternalLink size={13} aria-hidden="true" />
+                  </a>
+                </td>
+                <td>{DRIVE_KIND_LABEL[item.kind]}</td>
+                <td className="drive-table__date">{item.updated ?? "—"}</td>
+                <td>
+                  {subject ? (
+                    <Link to={`/materias/${subject.id}`} className="text-link text-link--inline">
+                      {subject.name}
+                    </Link>
+                  ) : (
+                    <span className="drive-table__muted">Sin asignar</span>
+                  )}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+

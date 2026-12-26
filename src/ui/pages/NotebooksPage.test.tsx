@@ -20,7 +20,8 @@ describe("NotebooksPage", () => {
 
     const tabs = screen.getAllByRole("tab");
     expect(tabs[0].textContent).toMatch(/Enlaces de GitHub/i);
-    expect(tabs[1].textContent).toMatch(/Material registrado/i);
+    expect(tabs[1].textContent).toMatch(/Google Drive/i);
+    expect(tabs[2].textContent).toMatch(/Material registrado/i);
     expect(tabs[0].getAttribute("aria-selected")).toBe("true");
     expect(container.querySelectorAll(".github-card")).toHaveLength(28);
     expect(container.querySelectorAll(".notebook-card")).toHaveLength(0);
@@ -31,6 +32,27 @@ describe("NotebooksPage", () => {
     expect(container.querySelectorAll(".notebook-card")).toHaveLength(2);
     expect(container.querySelectorAll(".github-card")).toHaveLength(0);
     expect(screen.getByLabelText("Estado de análisis")).toBeTruthy();
+  });
+
+  it("muestra la pestaña de Google Drive con el aviso de correo académico y filtros", () => {
+    renderNotebooksPage();
+
+    fireEvent.click(screen.getByRole("tab", { name: /Google Drive/i }));
+
+    expect(
+      screen.getByText(/debes iniciar sesión con tu correo académico de la UCAB/i),
+    ).toBeTruthy();
+    expect(screen.getByText("Raíz de Ucab")).toBeTruthy();
+    expect(screen.getByText("Carpetas por materia")).toBeTruthy();
+    expect(screen.getByText("Carpetas por semestre")).toBeTruthy();
+    expect(screen.getByText("Archivos sueltos listados")).toBeTruthy();
+    expect(screen.getByText("Otros archivos sueltos y mallas curriculares")).toBeTruthy();
+
+    fireEvent.change(screen.getByLabelText("Buscar"), {
+      target: { value: "TOGAF" },
+    });
+    expect(screen.getByRole("status").textContent).toContain("1 elemento en Google Drive");
+    expect(screen.getByText("Arquitectura Empresarial con TOGAF")).toBeTruthy();
   });
 
   it("filtra los enlaces de GitHub sin ocultar la sección por el filtro de estado", () => {
