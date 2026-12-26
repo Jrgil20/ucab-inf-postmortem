@@ -56,6 +56,8 @@ describe("OverviewPage", () => {
     expect(screen.queryByText(/Hitos de egreso/i)).toBeNull();
     expect(screen.queryByText(/Próximos hitos/i)).toBeNull();
     expect(screen.queryByText(/Sin hitos/i)).toBeNull();
+    expect(screen.queryByText(/Qué falta/i)).toBeNull();
+    expect(screen.queryByText(/Frentes abiertos/i)).toBeNull();
 
     expect(screen.getByText("Planes de estudio")).toBeTruthy();
     expect(screen.getByText("Periodos por tipo")).toBeTruthy();

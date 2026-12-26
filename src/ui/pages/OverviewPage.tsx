@@ -1,9 +1,7 @@
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
-  ArrowUpRight,
   BookOpen,
-  CheckCircle2,
   FileCheck2,
   GraduationCap,
   History,
@@ -29,14 +27,6 @@ import { PageHeader } from "../components/PageHeader";
 import { StatCard } from "../components/StatCard";
 import { SubjectCard } from "../components/SubjectCard";
 
-interface OpenItem {
-  key: string;
-  title: string;
-  detail: string;
-  to: string;
-  linkLabel: string;
-}
-
 export function OverviewPage() {
   const data = recapData;
   const stats = getOverviewStats(data);
@@ -56,9 +46,6 @@ export function OverviewPage() {
     });
   const featuredRecapSubjects = recapSubjects.slice(0, 6);
 
-  const unsummarized = stats.activeNotebooks - stats.summarizedNotebooks;
-  const pendingDigitization = stats.activeNotebooks - stats.digitizationResolved;
-  const pendingTopics = stats.topicsTotal - stats.topicsCompleted;
   const periodCounts = getPeriodCounts(data);
   const periodHint = periodCountsHint(periodCounts);
 
@@ -67,58 +54,6 @@ export function OverviewPage() {
     "proyecto de materia",
     "proyectos de materias",
   );
-
-  const openItems: OpenItem[] = [];
-
-  if (programCoverage.pending > 0) {
-    const pendingDetail = [
-      programCoverage.pendienteOcr > 0
-        ? `${programCoverage.pendienteOcr} PDF escaneado pendiente de OCR`
-        : null,
-      programCoverage.noLocalizado > 0
-        ? `${programCoverage.noLocalizado} sin programa localizado`
-        : null,
-    ]
-      .filter((part): part is string => part !== null)
-      .join(" · ");
-    openItems.push({
-      key: "programs",
-      title: `${countLabel(programCoverage.pending, "programa oficial", "programas oficiales")} por completar`,
-      detail: pendingDetail,
-      to: "/periodos",
-      linkLabel: "Periodos",
-    });
-  }
-
-  if (pendingTopics > 0) {
-    openItems.push({
-      key: "topics",
-      title: `${countLabel(pendingTopics, "tema clave", "temas clave")} por completar`,
-      detail: `${stats.topicsInProgress} en proceso · ${stats.topicsPending} pendientes`,
-      to: "/periodos",
-      linkLabel: "Periodos",
-    });
-  }
-
-  if (unsummarized > 0) {
-    openItems.push({
-      key: "summaries",
-      title: `${countLabel(unsummarized, "material activo", "materiales activos")} sin resumen`,
-      detail: `${stats.summarizedNotebooks} de ${stats.activeNotebooks} activos ya están resumidos`,
-      to: "/material",
-      linkLabel: "Material",
-    });
-  }
-
-  if (pendingDigitization > 0) {
-    openItems.push({
-      key: "digitization",
-      title: `${countLabel(pendingDigitization, "material activo", "materiales activos")} con digitalización pendiente`,
-      detail: `${stats.digitizationResolved} de ${stats.activeNotebooks} activos tienen la digitalización resuelta`,
-      to: "/material",
-      linkLabel: "Material",
-    });
-  }
 
   return (
     <div className="page">
@@ -218,44 +153,7 @@ export function OverviewPage() {
 
         </div>
 
-        <aside className="overview-aside" aria-label="Pendientes y resumen de periodos">
-          <section className="panel">
-            <div className="section-head section-head--compact">
-              <div>
-                <p className="eyebrow">Qué falta</p>
-                <h2>Frentes abiertos</h2>
-              </div>
-            </div>
-
-            {openItems.length === 0 ? (
-              <EmptyState icon={CheckCircle2} title="Sin frentes abiertos con los datos actuales">
-                <p>
-                  Cuando registres materias o material de estudio, aquí aparecerá lo que
-                  falte por cerrar.
-                </p>
-              </EmptyState>
-            ) : (
-              <ul className="action-list">
-                {openItems.map((item) => (
-                  <li key={item.key} className="action-item">
-                    <span className="action-item__dot" aria-hidden="true" />
-                    <div className="action-item__body">
-                      <p className="action-item__title">{item.title}</p>
-                      <p className="action-item__detail">{item.detail}</p>
-                    </div>
-                    <Link
-                      to={item.to}
-                      className="action-item__link"
-                      aria-label={`Ir a ${item.linkLabel}`}
-                    >
-                      <ArrowUpRight size={16} aria-hidden="true" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-
+        <aside className="overview-aside" aria-label="Resumen de periodos">
           <section className="panel" aria-labelledby="resumen-periodos">
             <div className="section-head section-head--compact">
               <div>
