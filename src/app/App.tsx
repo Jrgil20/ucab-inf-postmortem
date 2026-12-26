@@ -27,9 +27,6 @@ const NotebookDetailPage = lazy(() =>
     default: module.NotebookDetailPage,
   })),
 );
-const ClosingPage = lazy(() =>
-  import("../ui/pages/ClosingPage").then((module) => ({ default: module.ClosingPage })),
-);
 const SettingsPage = lazy(() =>
   import("../ui/pages/SettingsPage").then((module) => ({ default: module.SettingsPage })),
 );
@@ -66,7 +63,6 @@ export function App() {
           <Route path="material/:notebookId" element={<NotebookDetailPage />} />
           <Route path="cuadernos" element={<LegacyNotebookRedirect />} />
           <Route path="cuadernos/:notebookId" element={<LegacyNotebookRedirect />} />
-          <Route path="cierre" element={<ClosingPage />} />
           <Route path="ajustes" element={<SettingsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>

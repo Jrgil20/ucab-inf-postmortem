@@ -2,14 +2,12 @@ import { Suspense, useEffect, type MouseEvent } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import {
   BookOpen,
-  Flag,
   GraduationCap,
   LayoutDashboard,
   NotebookPen,
   Settings,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { recapData } from "../data/recap";
 
 interface NavItem {
   to: string;
@@ -23,7 +21,6 @@ const PRIMARY_NAV: NavItem[] = [
   { to: "/periodos", label: "Periodos", icon: BookOpen },
   { to: "/planes", label: "Planes", icon: GraduationCap },
   { to: "/material", label: "Material", icon: NotebookPen },
-  { to: "/cierre", label: "Después de la carga", icon: Flag },
 ];
 
 function navLinkClass({ isActive }: { isActive: boolean }): string {
@@ -41,10 +38,7 @@ function handleSkipToContent(event: MouseEvent<HTMLAnchorElement>) {
 
 export function Layout() {
   const location = useLocation();
-  const hasGraduationMilestones = recapData.milestones.length > 0;
-  const primaryNav = PRIMARY_NAV.filter(
-    (item) => item.to !== "/cierre" || hasGraduationMilestones,
-  );
+  const primaryNav = PRIMARY_NAV;
 
   useEffect(() => {
     window.scrollTo(0, 0);
