@@ -24,6 +24,7 @@ describe("OverviewPage", () => {
     ).toBeTruthy();
 
     expect(container.querySelectorAll(".subject-card")).toHaveLength(6);
+    expect(container.querySelectorAll(".subject-card [role='progressbar']")).toHaveLength(0);
     expect(screen.getByRole("link", { name: /Ver todas \(30\)/ })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 3, name: "Álgebra Lineal" })).toBeTruthy();
     expect(screen.getByRole("heading", { level: 3, name: "Cálculo Vectorial" })).toBeTruthy();
