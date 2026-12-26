@@ -45,14 +45,14 @@ describe("NotebooksPage", () => {
     expect(screen.getByText("Raíz de Ucab")).toBeTruthy();
     expect(screen.getByText("Carpetas por materia")).toBeTruthy();
     expect(screen.getByText("Carpetas por semestre")).toBeTruthy();
-    expect(screen.getByText("Archivos sueltos listados")).toBeTruthy();
+    expect(screen.queryByText("Archivos sueltos listados")).toBeNull();
     expect(screen.getByText("Otros archivos sueltos y mallas curriculares")).toBeTruthy();
 
     fireEvent.change(screen.getByLabelText("Buscar"), {
-      target: { value: "TOGAF" },
+      target: { value: "Formato_IEEE" },
     });
     expect(screen.getByRole("status").textContent).toContain("1 elemento en Google Drive");
-    expect(screen.getByText("Arquitectura Empresarial con TOGAF")).toBeTruthy();
+    expect(screen.getByText("Formato_IEEE.pdf")).toBeTruthy();
   });
 
   it("filtra los enlaces de GitHub sin ocultar la sección por el filtro de estado", () => {

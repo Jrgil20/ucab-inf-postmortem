@@ -15,7 +15,6 @@ import {
   DRIVE_ACCESS_NOTE,
   DRIVE_KIND_LABEL,
   allDriveItems,
-  driveLooseFiles,
   driveOtherLooseFiles,
   driveRootItems,
   driveSemesterFolders,
@@ -156,13 +155,6 @@ export function NotebooksPage() {
       ),
     [normalizedDriveQuery, subjectFilter],
   );
-  const filteredDriveLoose = useMemo(
-    () =>
-      driveLooseFiles.filter((item) =>
-        matchesDriveQuery(item, normalizedDriveQuery, subjectFilter),
-      ),
-    [normalizedDriveQuery, subjectFilter],
-  );
   const filteredDriveOtherLoose = useMemo(
     () =>
       driveOtherLooseFiles.filter((item) =>
@@ -174,7 +166,6 @@ export function NotebooksPage() {
     filteredDriveRoot.length +
     filteredDriveSemesters.length +
     filteredDriveSubjects.length +
-    filteredDriveLoose.length +
     filteredDriveOtherLoose.length;
 
   const hasActiveFilters =
@@ -395,19 +386,6 @@ export function NotebooksPage() {
                     <span className="section-count">{filteredDriveSemesters.length}</span>
                   </div>
                   <DriveItemList items={filteredDriveSemesters} />
-                </section>
-              ) : null}
-
-              {filteredDriveLoose.length > 0 ? (
-                <section className="panel drive-section">
-                  <div className="section-head section-head--compact">
-                    <div>
-                      <p className="eyebrow">Ing.informáticaPN8/</p>
-                      <h2>Archivos sueltos listados</h2>
-                    </div>
-                    <span className="section-count">{filteredDriveLoose.length}</span>
-                  </div>
-                  <DriveFileTable items={filteredDriveLoose} />
                 </section>
               ) : null}
 

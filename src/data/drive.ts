@@ -165,54 +165,6 @@ export const driveSubjectFolders: DriveItem[] = [
   },
 ];
 
-export const driveLooseFiles: DriveItem[] = [
-  {
-    id: "drv_file-togaf",
-    label: "Arquitectura Empresarial con TOGAF",
-    url: "https://docs.google.com/presentation/d/1g8x8XXeNsB9TrWIKuRc0ppIbPzRAzFA-q8e_upzIF1M/edit?usp=drivesdk&ouid=115516433136428247475",
-    kind: "presentacion",
-    parent: "Ing.informáticaPN8/",
-    updated: "May 2026",
-    subjectId: "sub_arquitecturas-empresariales",
-  },
-  {
-    id: "drv_file-srs-ieee830",
-    label: "SRS_IEEE830_Enhanced.docx",
-    url: "https://drive.google.com/file/d/1zaX5WtODyHC4ZwcNdfLmG-ZDnTyt30n3/view?usp=drivesdk",
-    kind: "word",
-    parent: "Ing.informáticaPN8/",
-    updated: "Nov 2025",
-    subjectId: "sub_ingenieria-requisitos",
-  },
-  {
-    id: "drv_file-actividad-ddd",
-    label: "ActividadDDD_JGil-GCastellano",
-    url: "https://docs.google.com/document/d/1zL3_na_SeadKX_OtbWwKHzEfy1zGiB2M7r_SJQS7Ui4/edit?usp=drivesdk&ouid=115516433136428247475",
-    kind: "documento",
-    parent: "Ing.informáticaPN8/",
-    updated: "Nov 2025",
-    subjectId: "sub_desarrollo-software",
-  },
-  {
-    id: "drv_file-ingles-1",
-    label: "Ingles 1",
-    url: "https://docs.google.com/document/d/1FX1Cvrjdedi3tz7PUwl0-PVZC9GT3jUeJMMZJSRW7D8/edit?usp=drivesdk&ouid=115516433136428247475",
-    kind: "documento",
-    parent: "Ing.informáticaPN8/",
-    updated: "Sep 2025",
-    subjectId: "sub_ingles-i",
-  },
-  {
-    id: "drv_file-ingles-2",
-    label: "ingles II",
-    url: "https://docs.google.com/document/d/18RV8v0qDYF6OBS-F0A99yzBB6ZTHSyyAMo2amoID2PM/edit?usp=drivesdk&ouid=115516433136428247475",
-    kind: "documento",
-    parent: "Ing.informáticaPN8/",
-    updated: "Abr 2026",
-    subjectId: "sub_ingles-ii",
-  },
-];
-
 export const driveOtherLooseFiles: DriveItem[] = [
   {
     id: "drv_other-estructura-ers",
@@ -253,7 +205,6 @@ export const allDriveItems: DriveItem[] = [
   ...driveRootItems,
   ...driveSemesterFolders,
   ...driveSubjectFolders,
-  ...driveLooseFiles,
   ...driveOtherLooseFiles,
 ];
 

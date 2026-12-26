@@ -30,16 +30,6 @@
 | `Redes` | Redes de Comunicación de Datos (`sub_redes-comunicacion-datos`) | [Abrir carpeta](https://drive.google.com/drive/folders/1s4ATMAZuAGYJKlFBfC1qlf5oiqXMCWUF) |
 | `SQA` | Aseguramiento de la Calidad del Software (`sub_aseguramiento-calidad-software`) | [Abrir carpeta](https://drive.google.com/drive/folders/1Gub3iVnnAg2BhbGkcBCSErQoEqmUtkak) |
 
-## Archivos sueltos listados en `Ing.informáticaPN8/`
-
-| Archivo | Tipo | Última modificación | Materia vinculada |
-| --- | --- | --- | --- |
-| [Arquitectura Empresarial con TOGAF](https://docs.google.com/presentation/d/1g8x8XXeNsB9TrWIKuRc0ppIbPzRAzFA-q8e_upzIF1M/edit?usp=drivesdk&ouid=115516433136428247475) | Presentación | May 2026 | Arquitecturas Empresariales |
-| [SRS_IEEE830_Enhanced.docx](https://drive.google.com/file/d/1zaX5WtODyHC4ZwcNdfLmG-ZDnTyt30n3/view?usp=drivesdk) | Word | Nov 2025 | Ingeniería de Requisitos |
-| [ActividadDDD_JGil-GCastellano](https://docs.google.com/document/d/1zL3_na_SeadKX_OtbWwKHzEfy1zGiB2M7r_SJQS7Ui4/edit?usp=drivesdk&ouid=115516433136428247475) | Google Doc | Nov 2025 | Desarrollo de Software |
-| [Ingles 1](https://docs.google.com/document/d/1FX1Cvrjdedi3tz7PUwl0-PVZC9GT3jUeJMMZJSRW7D8/edit?usp=drivesdk&ouid=115516433136428247475) | Google Doc | Sep 2025 | Inglés I |
-| [ingles II](https://docs.google.com/document/d/18RV8v0qDYF6OBS-F0A99yzBB6ZTHSyyAMo2amoID2PM/edit?usp=drivesdk&ouid=115516433136428247475) | Google Doc | Abr 2026 | Inglés II |
-
 ## Otros archivos sueltos en `Ing.informáticaPN8/`
 
 | Archivo | Tipo | Última modificación | Materia vinculada |
