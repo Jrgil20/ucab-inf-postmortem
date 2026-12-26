@@ -9,13 +9,11 @@ import {
   getSubjectAcademicSummary,
   getSubjectInstructors,
   getSubjectNotebooks,
-  getSubjectProgress,
   getStudyPlanForPeriod,
   isIntensivePeriod,
   isPandemicPeriod,
   splitSubjectLinks,
   type SubjectAcademicSummary,
-  type SubjectProgress,
 } from "../../domain/selectors";
 import { countLabel } from "../format";
 import {
@@ -32,7 +30,6 @@ import { EmptyState } from "../components/EmptyState";
 import { ExternalLinkList } from "../components/ExternalLinkList";
 import { OfficialProgramSection } from "../components/OfficialProgramSection";
 import { PageHeader } from "../components/PageHeader";
-import { ProgressBar } from "../components/ProgressBar";
 import { useLoadedContent } from "../hooks/useLoadedContent";
 import { NotFoundPage } from "./NotFoundPage";
 
@@ -54,7 +51,6 @@ export function SubjectDetailPage() {
 
 function SubjectDetailContent({ subject }: { subject: Subject }) {
   const academic = getSubjectAcademicSummary(recapData, subject.id);
-  const progress = getSubjectProgress(recapData, subject);
   const notebooks = getSubjectNotebooks(recapData, subject.id);
   const links = subject.links ?? [];
   const { projects: projectLinks, others: otherLinks } = splitSubjectLinks(links);
@@ -62,7 +58,6 @@ function SubjectDetailContent({ subject }: { subject: Subject }) {
   const program = getProgramForSubject(programsData, subject.id);
   const programMarkdown = useLoadedContent(program?.contentRef?.ref, loadProgramContentRef);
   const scopeLabel = SUBJECT_SCOPE_LABEL[academic.scope];
-  const hasRescueWork = progress.topicsTotal > 0 || progress.activeNotebooks > 0;
 
   return (
     <div className="page">
@@ -231,56 +226,6 @@ function SubjectDetailContent({ subject }: { subject: Subject }) {
             )}
           </section>
 
-          {hasRescueWork ? (
-            <section className="panel" aria-labelledby="avance-analisis">
-              <div className="section-head section-head--compact">
-                <div>
-                  <p className="eyebrow">Avance</p>
-                  <h2 id="avance-analisis">Avance de análisis</h2>
-                </div>
-              </div>
-
-              <div className="progress-block">
-                <div className="progress-row">
-                  <span>Temas completados</span>
-                  <strong>
-                    {progress.topicPercent === null ? "—" : `${progress.topicPercent}%`}
-                  </strong>
-                </div>
-                {progress.topicPercent !== null ? (
-                  <ProgressBar
-                    value={progress.topicPercent}
-                    label={`Temas completados de ${subject.name}`}
-                    tone="blue"
-                  />
-                ) : null}
-                <p className="progress-detail">
-                  {progress.topicsCompleted} completados · {progress.topicsInProgress} en
-                  proceso · {progress.topicsPending} pendientes
-                </p>
-              </div>
-
-              <div className="progress-block">
-                <div className="progress-row">
-                  <span>Material resumido</span>
-                  <strong>
-                    {progress.notebookPercent === null
-                      ? "—"
-                      : `${progress.notebookPercent}%`}
-                  </strong>
-                </div>
-                {progress.notebookPercent !== null ? (
-                  <ProgressBar
-                    value={progress.notebookPercent}
-                    label={`Material resumido de ${subject.name}`}
-                    tone="gold"
-                  />
-                ) : null}
-                <p className="progress-detail">{summarizedDetail(progress)}</p>
-              </div>
-            </section>
-          ) : null}
-
           <section className="panel" aria-labelledby="material-vinculado">
             <div className="section-head section-head--compact">
               <div>
@@ -299,36 +244,8 @@ function SubjectDetailContent({ subject }: { subject: Subject }) {
               </EmptyState>
             ) : (
               <>
-                {notebooks.length > 0 ? (
-                  <ul className="notebook-mini-list">
-                    {notebooks.map((notebook) => {
-                      const digitization =
-                        DIGITIZATION_STATUS_META[notebook.digitizationStatus];
-                      const summary = SUMMARY_STATUS_META[notebook.summaryStatus];
-                      return (
-                        <li key={notebook.id} className="notebook-mini">
-                          <Link
-                            to={`/material/${notebook.id}`}
-                            className="notebook-mini__title"
-                          >
-                            {notebook.title}
-                          </Link>
-                          <p className="notebook-mini__meta">
-                            {NOTEBOOK_KIND_LABEL[notebook.kind]} ·{" "}
-                            {NOTEBOOK_MEDIUM_LABEL[notebook.medium]}
-                            {notebook.year ? ` · ${notebook.year}` : ""}
-                          </p>
-                          <div className="badge-row">
-                            <Badge tone={digitization.tone}>{digitization.label}</Badge>
-                            <Badge tone={summary.tone}>{summary.label}</Badge>
-                          </div>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                ) : null}
                 {links.length > 0 ? (
-                  <div className={notebooks.length > 0 ? "subject-links" : undefined}>
+                  <div>
                     {projectLinks.length > 0 ? (
                       <div className="subject-links__group">
                         <p className="subject-links__label">Proyecto de la materia</p>
@@ -351,6 +268,36 @@ function SubjectDetailContent({ subject }: { subject: Subject }) {
                         />
                       </div>
                     ) : null}
+                  </div>
+                ) : null}
+                {notebooks.length > 0 ? (
+                  <div className={links.length > 0 ? "subject-links" : undefined}>
+                    <ul className="notebook-mini-list">
+                      {notebooks.map((notebook) => {
+                        const digitization =
+                          DIGITIZATION_STATUS_META[notebook.digitizationStatus];
+                        const summary = SUMMARY_STATUS_META[notebook.summaryStatus];
+                        return (
+                          <li key={notebook.id} className="notebook-mini">
+                            <Link
+                              to={`/material/${notebook.id}`}
+                              className="notebook-mini__title"
+                            >
+                              {notebook.title}
+                            </Link>
+                            <p className="notebook-mini__meta">
+                              {NOTEBOOK_KIND_LABEL[notebook.kind]} ·{" "}
+                              {NOTEBOOK_MEDIUM_LABEL[notebook.medium]}
+                              {notebook.year ? ` · ${notebook.year}` : ""}
+                            </p>
+                            <div className="badge-row">
+                              <Badge tone={digitization.tone}>{digitization.label}</Badge>
+                              <Badge tone={summary.tone}>{summary.label}</Badge>
+                            </div>
+                          </li>
+                        );
+                      })}
+                    </ul>
                   </div>
                 ) : null}
                 {instructors.length > 0 ? (
@@ -384,8 +331,4 @@ function describeAcademic(academic: SubjectAcademicSummary): string {
   const gradePart =
     academic.finalGrade !== undefined ? ` con nota ${academic.finalGrade}` : "";
   return `Cursada en ${periodDisplay(academic.finalPeriod)}${gradePart}. ${recordsLabel[0].toUpperCase()}${recordsLabel.slice(1)} en el histórico no oficial.`;
-}
-
-function summarizedDetail(progress: SubjectProgress): string {
-  return `${progress.summarizedNotebooks} de ${progress.activeNotebooks} con resumen · ${progress.digitizationResolved} con digitalización resuelta`;
 }

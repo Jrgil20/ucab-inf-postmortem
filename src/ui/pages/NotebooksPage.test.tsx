@@ -15,26 +15,26 @@ function renderNotebooksPage() {
 describe("NotebooksPage", () => {
   afterEach(cleanup);
 
-  it("separa el material registrado de los enlaces de GitHub en pestañas", () => {
+  it("muestra primero los enlaces de GitHub y luego el material registrado en pestañas", () => {
     const { container } = renderNotebooksPage();
 
-    expect(
-      screen.getByRole("tab", { name: /Material registrado/i }).getAttribute("aria-selected"),
-    ).toBe("true");
-    expect(container.querySelectorAll(".notebook-card")).toHaveLength(2);
-    expect(container.querySelectorAll(".github-card")).toHaveLength(0);
-    expect(screen.getByLabelText("Estado de análisis")).toBeTruthy();
-
-    fireEvent.click(screen.getByRole("tab", { name: /Enlaces de GitHub/i }));
-
+    const tabs = screen.getAllByRole("tab");
+    expect(tabs[0].textContent).toMatch(/Enlaces de GitHub/i);
+    expect(tabs[1].textContent).toMatch(/Material registrado/i);
+    expect(tabs[0].getAttribute("aria-selected")).toBe("true");
     expect(container.querySelectorAll(".github-card")).toHaveLength(28);
     expect(container.querySelectorAll(".notebook-card")).toHaveLength(0);
     expect(screen.queryByLabelText("Estado de análisis")).toBeNull();
+
+    fireEvent.click(screen.getByRole("tab", { name: /Material registrado/i }));
+
+    expect(container.querySelectorAll(".notebook-card")).toHaveLength(2);
+    expect(container.querySelectorAll(".github-card")).toHaveLength(0);
+    expect(screen.getByLabelText("Estado de análisis")).toBeTruthy();
   });
 
   it("filtra los enlaces de GitHub sin ocultar la sección por el filtro de estado", () => {
     const { container } = renderNotebooksPage();
-    fireEvent.click(screen.getByRole("tab", { name: /Enlaces de GitHub/i }));
 
     fireEvent.change(screen.getByLabelText("Buscar"), {
       target: { value: "TEP_Proyecto" },
@@ -48,7 +48,6 @@ describe("NotebooksPage", () => {
 
   it("secciona los enlaces de cada materia en proyecto y otros recursos", () => {
     const { container } = renderNotebooksPage();
-    fireEvent.click(screen.getByRole("tab", { name: /Enlaces de GitHub/i }));
 
     const tepCard = Array.from(container.querySelectorAll(".github-card")).find((card) =>
       card.textContent?.includes("Tópicos Especiales de Programación"),
@@ -59,6 +58,8 @@ describe("NotebooksPage", () => {
 
   it("filtra el material registrado por estado de análisis", () => {
     const { container } = renderNotebooksPage();
+    fireEvent.click(screen.getByRole("tab", { name: /Material registrado/i }));
+
     fireEvent.change(screen.getByLabelText("Estado de análisis"), {
       target: { value: "resumido" },
     });

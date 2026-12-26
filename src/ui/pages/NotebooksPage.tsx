@@ -26,7 +26,7 @@ import { EmptyState } from "../components/EmptyState";
 import { ExternalLinkList } from "../components/ExternalLinkList";
 import { PageHeader } from "../components/PageHeader";
 
-type MaterialTab = "registrado" | "github";
+type MaterialTab = "github" | "registrado";
 
 const MATERIAL_FILTER_OPTIONS: { value: MaterialFilter; label: string }[] = [
   { value: "todos", label: "Todos" },
@@ -38,7 +38,7 @@ const MATERIAL_FILTER_OPTIONS: { value: MaterialFilter; label: string }[] = [
 ];
 
 export function NotebooksPage() {
-  const [tab, setTab] = useState<MaterialTab>("registrado");
+  const [tab, setTab] = useState<MaterialTab>("github");
   const [query, setQuery] = useState("");
   const [subjectFilter, setSubjectFilter] = useState("all");
   const [materialFilter, setMaterialFilter] = useState<MaterialFilter>("todos");
@@ -105,23 +105,10 @@ export function NotebooksPage() {
       <PageHeader
         eyebrow="Análisis · Material y enlaces"
         title="Material de estudio"
-        description="Material de estudio registrado (cuadernos, temarios, extractos, ejercicios o apuntes) y repositorios de GitHub vinculados a cada materia. Cada ficha reúne materia, temas clave, estado de digitalización/transcripción y resumen; el contenido de los enlaces externos no se copia a la app."
+        description="Repositorios de GitHub vinculados a cada materia y material de estudio registrado (cuadernos, temarios, extractos, ejercicios o apuntes). El contenido de los enlaces externos no se copia a la app; cada ficha reúne materia, temas clave, estado de digitalización/transcripción y resumen."
       />
 
       <div className="tabs" role="tablist" aria-label="Secciones de material">
-        <button
-          type="button"
-          role="tab"
-          id="tab-registrado"
-          aria-selected={tab === "registrado"}
-          aria-controls="panel-registrado"
-          className={`tab${tab === "registrado" ? " is-active" : ""}`}
-          onClick={() => switchTab("registrado")}
-        >
-          <NotebookPen size={16} aria-hidden="true" />
-          Material registrado
-          <span className="tab__count">{recapData.notebooks.length}</span>
-        </button>
         <button
           type="button"
           role="tab"
@@ -136,6 +123,19 @@ export function NotebooksPage() {
             {countLabel(subjectsWithLinks.length, "materia", "materias")} ·{" "}
             {countLabel(githubLinksCount, "enlace", "enlaces")}
           </span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-registrado"
+          aria-selected={tab === "registrado"}
+          aria-controls="panel-registrado"
+          className={`tab${tab === "registrado" ? " is-active" : ""}`}
+          onClick={() => switchTab("registrado")}
+        >
+          <NotebookPen size={16} aria-hidden="true" />
+          Material registrado
+          <span className="tab__count">{recapData.notebooks.length}</span>
         </button>
       </div>
 

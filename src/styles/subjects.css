@@ -106,12 +106,6 @@
   opacity: 0.5;
 }
 
-.subject-card__progress {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
 .subject-card__footer {
   margin-top: auto;
   padding-top: 12px;

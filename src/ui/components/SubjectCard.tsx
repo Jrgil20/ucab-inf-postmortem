@@ -8,7 +8,6 @@ import {
   type SubjectProgress,
 } from "../../domain/selectors";
 import { countLabel } from "../format";
-import { ProgressBar } from "./ProgressBar";
 
 interface SubjectCardProps {
   subject: Subject;
@@ -96,48 +95,6 @@ export function SubjectCard({
           <p className="subject-card__contribution">{subject.contribution}</p>
         ) : null}
       </div>
-
-      {progress.topicsTotal > 0 ? (
-        <div className="subject-card__progress">
-          <div className="progress-row">
-            <span>Temas completados</span>
-            <strong>{progress.topicPercent === null ? "—" : `${progress.topicPercent}%`}</strong>
-          </div>
-          {progress.topicPercent !== null ? (
-            <ProgressBar
-              value={progress.topicPercent}
-              label={`Temas completados de ${subject.name}`}
-              tone="blue"
-            />
-          ) : null}
-          <p className="progress-detail">
-            {progress.topicsCompleted} completados · {progress.topicsInProgress} en proceso ·{" "}
-            {progress.topicsPending} pendientes
-          </p>
-        </div>
-      ) : null}
-
-      {progress.activeNotebooks > 0 ? (
-        <div className="subject-card__progress">
-          <div className="progress-row">
-            <span>Material resumido</span>
-            <strong>
-              {progress.notebookPercent === null ? "—" : `${progress.notebookPercent}%`}
-            </strong>
-          </div>
-          {progress.notebookPercent !== null ? (
-            <ProgressBar
-              value={progress.notebookPercent}
-              label={`Material resumido de ${subject.name}`}
-              tone="gold"
-            />
-          ) : null}
-          <p className="progress-detail">
-            {progress.summarizedNotebooks} de {progress.activeNotebooks} con resumen ·{" "}
-            {progress.digitizationResolved} con digitalización resuelta
-          </p>
-        </div>
-      ) : null}
 
       <div className="subject-card__footer">
         <span className="card-link">
