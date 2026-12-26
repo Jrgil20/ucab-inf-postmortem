@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { ArrowRight, FileText, NotebookPen } from "lucide-react";
 import { loadProgramContentRef, programsData } from "../../data/programs";
+import { DRIVE_ACCESS_NOTE, getDriveItemsForSubject } from "../../data/drive";
 import { recapData } from "../../data/recap";
 import type { AcademicPeriod, Subject } from "../../domain/model";
 import { getProgramForSubject } from "../../domain/programSelectors";
@@ -54,6 +55,7 @@ function SubjectDetailContent({ subject }: { subject: Subject }) {
   const notebooks = getSubjectNotebooks(recapData, subject.id);
   const links = subject.links ?? [];
   const { projects: projectLinks, others: otherLinks } = splitSubjectLinks(links);
+  const driveItems = getDriveItemsForSubject(subject.id);
   const instructors = getSubjectInstructors(recapData, subject.id);
   const program = getProgramForSubject(programsData, subject.id);
   const programMarkdown = useLoadedContent(program?.contentRef?.ref, loadProgramContentRef);
@@ -232,14 +234,16 @@ function SubjectDetailContent({ subject }: { subject: Subject }) {
                 <p className="eyebrow">Evidencia</p>
                 <h2 id="material-vinculado">Material vinculado</h2>
               </div>
-              <span className="section-count">{notebooks.length + links.length}</span>
+              <span className="section-count">
+                {notebooks.length + links.length + driveItems.length}
+              </span>
             </div>
 
-            {notebooks.length === 0 && links.length === 0 ? (
+            {notebooks.length === 0 && links.length === 0 && driveItems.length === 0 ? (
               <EmptyState icon={NotebookPen} title="Sin material vinculado">
                 <p>
-                  Cuando registres un cuaderno, temario, extracto o enlace de GitHub con
-                  esta materia aparecerá aquí.
+                  Cuando registres un cuaderno, temario, extracto, enlace de GitHub o de
+                  Google Drive con esta materia aparecerá aquí.
                 </p>
               </EmptyState>
             ) : (
@@ -270,8 +274,25 @@ function SubjectDetailContent({ subject }: { subject: Subject }) {
                     ) : null}
                   </div>
                 ) : null}
+                {driveItems.length > 0 ? (
+                  <div className={links.length > 0 ? "subject-links__group" : undefined}>
+                    <p className="subject-links__label">Google Drive</p>
+                    <ExternalLinkList
+                      links={driveItems.map((item) => ({
+                        label: item.updated ? `${item.label} (${item.updated})` : item.label,
+                        url: item.url,
+                      }))}
+                      className="link-list link-list--external"
+                    />
+                    <p className="panel-note drive-inline-note">{DRIVE_ACCESS_NOTE}</p>
+                  </div>
+                ) : null}
                 {notebooks.length > 0 ? (
-                  <div className={links.length > 0 ? "subject-links" : undefined}>
+                  <div
+                    className={
+                      links.length > 0 || driveItems.length > 0 ? "subject-links" : undefined
+                    }
+                  >
                     <ul className="notebook-mini-list">
                       {notebooks.map((notebook) => {
                         const digitization =
