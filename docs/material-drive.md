@@ -4,12 +4,8 @@
 
 ## Raíz de `Ucab`
 
-- [Ucab](https://drive.google.com/drive/folders/1vKMcInto8RaZFLJc-4HGQLm6lW0ZorgD)
 - [Ing.informáticaPN8/](https://drive.google.com/drive/folders/114SJF9G2KM_4-nz35sQV7C5HfgrtLfWe)
 - [Ing.InformaticaCCS/](https://drive.google.com/drive/folders/1g-7o3kPCKBFnvqy8mEtMN0ZPvOXCWk-g)
-  - [Semestre 3/](https://drive.google.com/drive/folders/1NugRzskt_eHADfeFAor009wufE7P7c7g)
-  - [202025-malla_curricular.pdf](https://drive.google.com/file/d/1bZ-l4MYRsnjbGm1p_EnkkLS7yc7yDauS/view?usp=drivesdk)
-- [Presentación del alumno (Google Site)](https://sites.google.com/d/1Zjv9ZNUL8Evo36oNyOMMkOCVTUxAYGF5/edit?ouid=115516433136428247475)
 
 ## Dentro de `Ing.informáticaPN8/` — Carpetas por semestre
 

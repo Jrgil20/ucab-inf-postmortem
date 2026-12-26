@@ -33,13 +33,6 @@ export const DRIVE_KIND_LABEL: Record<DriveItemKind, string> = {
 
 export const driveRootItems: DriveItem[] = [
   {
-    id: "drv_root-ucab",
-    label: "Ucab",
-    url: "https://drive.google.com/drive/folders/1vKMcInto8RaZFLJc-4HGQLm6lW0ZorgD",
-    kind: "carpeta",
-    note: "Carpeta raíz del archivo académico en Google Drive.",
-  },
-  {
     id: "drv_root-pn8",
     label: "Ing.informáticaPN8/",
     url: "https://drive.google.com/drive/folders/114SJF9G2KM_4-nz35sQV7C5HfgrtLfWe",
@@ -51,27 +44,6 @@ export const driveRootItems: DriveItem[] = [
     label: "Ing.InformaticaCCS/",
     url: "https://drive.google.com/drive/folders/1g-7o3kPCKBFnvqy8mEtMN0ZPvOXCWk-g",
     kind: "carpeta",
-    parent: "Ucab",
-  },
-  {
-    id: "drv_root-ccs-sem3",
-    label: "Semestre 3/",
-    url: "https://drive.google.com/drive/folders/1NugRzskt_eHADfeFAor009wufE7P7c7g",
-    kind: "carpeta",
-    parent: "Ing.InformaticaCCS/",
-  },
-  {
-    id: "drv_root-ccs-malla-202025",
-    label: "202025-malla_curricular.pdf",
-    url: "https://drive.google.com/file/d/1bZ-l4MYRsnjbGm1p_EnkkLS7yc7yDauS/view?usp=drivesdk",
-    kind: "pdf",
-    parent: "Ing.InformaticaCCS/",
-  },
-  {
-    id: "drv_root-site-presentacion",
-    label: "Presentación del alumno (Google Site)",
-    url: "https://sites.google.com/d/1Zjv9ZNUL8Evo36oNyOMMkOCVTUxAYGF5/edit?ouid=115516433136428247475",
-    kind: "sitio",
     parent: "Ucab",
   },
 ];
