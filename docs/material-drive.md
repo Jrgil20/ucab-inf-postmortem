@@ -25,6 +25,17 @@
 | `Evaluacion` | Evaluación de Sistemas Informáticos (`sub_evaluacion-sistemas-informaticos`) | [Abrir carpeta](https://drive.google.com/drive/folders/1bT3JvsauVDuNaGkfgd0wmuOmmUcWLJYT) |
 | `Redes` | Redes de Comunicación de Datos (`sub_redes-comunicacion-datos`) | [Abrir carpeta](https://drive.google.com/drive/folders/1s4ATMAZuAGYJKlFBfC1qlf5oiqXMCWUF) |
 | `SQA` | Aseguramiento de la Calidad del Software (`sub_aseguramiento-calidad-software`) | [Abrir carpeta](https://drive.google.com/drive/folders/1Gub3iVnnAg2BhbGkcBCSErQoEqmUtkak) |
+| `Contabilidad financiera` | Contabilidad Financiera (`sub_contabilidad-financiera`) | [Abrir carpeta](https://drive.google.com/drive/folders/1IjaXx9lQtITNIdBHycgdBsEmeZdyzFFA) |
+| `Ecología` | Ecología, Ambiente y Sustentabilidad (`sub_ecologia-ambiente-sustentabilidad`) | [Abrir carpeta](https://drive.google.com/drive/folders/1h-Mnc2GH829Q_qvr3krvzrwXZVoVab5y) |
+| `Programación orientada a objetos` | Programación Orientada a Objetos (`sub_programacion-orientada-objetos`) | [Abrir carpeta](https://drive.google.com/drive/folders/1vf3Wmmegvyw9w5SnkMhPHJt3R7f6kwCi) |
+| `Álgebra lineal` | Álgebra Lineal (`sub_algebra-lineal`) | [Abrir carpeta](https://drive.google.com/drive/folders/13ifncpwBSQxp0z_1jH7LpIwGCQI8Kus-) |
+| `Ecuaciones diferenciales ordinarias` | Ecuaciones Diferenciales Ordinarias (`sub_ecuaciones-diferenciales-ordinarias`) | [Abrir carpeta](https://drive.google.com/drive/folders/1Z4MSv-SFiWON0V6NqikS0HjhiyrrAZZf) |
+| `Ingeniería del software` | Ingeniería de Software (`sub_ingenieria-software`) | [Abrir carpeta](https://drive.google.com/drive/folders/1uO9mWpD3coRBdd1LsZQi4sYcpiLxSBkO) |
+| `Ingeniería económica` | Ingeniería Económica (`sub_ingenieria-economica`) | [Abrir carpeta](https://drive.google.com/drive/folders/18GZqERt2PGeoa1PX0oodev1nMos50IME) |
+| `Organización del computador` | Organización del Computador (`sub_organizacion-computador`) | [Abrir carpeta](https://drive.google.com/drive/folders/1JGxfrqY3FYYhbWNz3k9oKtxAz6uGViOJ) |
+| `Sistemas base de datos` | Sistemas de Bases de Datos (`sub_sistemas-bases-datos`) | [Abrir carpeta](https://drive.google.com/drive/folders/1dXA1-BzcM3cY6Xp-21k6ZdZokSNT3keE) |
+| `Laboratorio de física` | Laboratorio de Física (`sub_laboratorio-fisica`) | [Abrir carpeta](https://drive.google.com/drive/folders/1veJCyoDeqSRN318jUdC0QJQtW-JOZIkp) |
+| `Desarrollo de software` | Desarrollo de Software (`sub_desarrollo-software`) | [Abrir carpeta](https://drive.google.com/drive/folders/1MBfAqEIxK34pCpc-bjlLn-SaOHy2LQyN) |
 
 ## Otros archivos sueltos en `Ing.informáticaPN8/`
 
