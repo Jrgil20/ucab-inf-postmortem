@@ -92,4 +92,17 @@ describe("NotebooksPage", () => {
     });
     expect(screen.getByText("Ningún material coincide con los filtros")).toBeTruthy();
   });
+
+  it("permite abrir la pestaña de Google Drive directamente con ?tab=drive", () => {
+    render(
+      <MemoryRouter initialEntries={["/material?tab=drive"]}>
+        <NotebooksPage />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole("tab", { name: /Google Drive/i }).getAttribute("aria-selected")).toBe(
+      "true",
+    );
+    expect(screen.getByText("¿Eres ucabista? Acceso con correo académico")).toBeTruthy();
+  });
 });

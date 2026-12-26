@@ -2,7 +2,7 @@
   "name": "ucab-inf-postmortem",
   "private": true,
   "version": "0.1.0",
-  "description": "ucab-inf-postmortem — cierre de carga académica de Ingeniería Informática en la UCAB Caracas",
+  "description": "ucab-inf-postmortem — recorrido y guía académica de Ingeniería Informática en la UCAB Caracas",
   "type": "module",
   "scripts": {
     "dev": "vite",

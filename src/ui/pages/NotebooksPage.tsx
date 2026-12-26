@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   ArrowUpRight,
   BookOpen,
@@ -49,6 +49,13 @@ import { PageHeader } from "../components/PageHeader";
 
 type MaterialTab = "github" | "drive" | "registrado";
 
+function parseMaterialTab(value: string | null): MaterialTab {
+  if (value === "drive" || value === "registrado" || value === "github") {
+    return value;
+  }
+  return "github";
+}
+
 const MATERIAL_FILTER_OPTIONS: { value: MaterialFilter; label: string }[] = [
   { value: "todos", label: "Todos" },
   { value: "digitalizacion-pendiente", label: "Digitalización pendiente" },
@@ -82,7 +89,8 @@ function matchesDriveQuery(
 }
 
 export function NotebooksPage() {
-  const [tab, setTab] = useState<MaterialTab>("github");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const tab = parseMaterialTab(searchParams.get("tab"));
   const [query, setQuery] = useState("");
   const [subjectFilter, setSubjectFilter] = useState("all");
   const [materialFilter, setMaterialFilter] = useState<MaterialFilter>("todos");
@@ -174,7 +182,7 @@ export function NotebooksPage() {
     (tab === "registrado" && materialFilter !== "todos");
 
   function switchTab(next: MaterialTab) {
-    setTab(next);
+    setSearchParams({ tab: next }, { replace: true });
     setSubjectFilter("all");
   }
 
@@ -196,7 +204,7 @@ export function NotebooksPage() {
       <PageHeader
         eyebrow="Análisis · Material y enlaces"
         title="Material de estudio"
-        description="Repositorios de GitHub, carpetas y archivos de Google Drive (acceso con correo académico UCAB) y material de estudio registrado (cuadernos, temarios, extractos, ejercicios o apuntes). El contenido de los enlaces externos no se copia a la app."
+        description="Repositorios y proyectos de GitHub de las materias esenciales, carpetas y archivos de Google Drive para ucabistas (con correo académico UCAB) y material de estudio registrado (cuadernos, temarios, extractos o apuntes)."
       />
 
       <div className="tabs" role="tablist" aria-label="Secciones de material">
@@ -332,7 +340,7 @@ export function NotebooksPage() {
           <div className="panel drive-notice" role="note">
             <Lock size={17} aria-hidden="true" />
             <div>
-              <strong>Acceso restringido con correo académico</strong>
+              <strong>¿Eres ucabista? Acceso con correo académico</strong>
               <p>{DRIVE_ACCESS_NOTE}</p>
             </div>
           </div>

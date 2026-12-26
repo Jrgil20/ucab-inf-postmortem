@@ -3,11 +3,14 @@ import {
   ArrowRight,
   BookOpen,
   FileCheck2,
+  FolderGit2,
   GraduationCap,
+  HardDrive,
   History,
   Layers,
   NotebookPen,
 } from "lucide-react";
+import { allDriveItems } from "../../data/drive";
 import { programsData } from "../../data/programs";
 import { recapData } from "../../data/recap";
 import { getProgramCoverage } from "../../domain/programSelectors";
@@ -16,6 +19,7 @@ import {
   getPeriodCounts,
   getRecapSubjects,
   getStudyPlans,
+  getSubjectsWithLinks,
 } from "../../domain/selectors";
 import {
   countLabel,
@@ -32,6 +36,11 @@ export function OverviewPage() {
   const stats = getOverviewStats(data);
   const plans = getStudyPlans(data);
   const programCoverage = getProgramCoverage(programsData);
+  const subjectsWithLinks = getSubjectsWithLinks(data);
+  const githubLinksCount = subjectsWithLinks.reduce(
+    (total, entry) => total + entry.links.length,
+    0,
+  );
   const recapSubjects = getRecapSubjects(data)
     .slice()
     .sort((a, b) => {
@@ -60,7 +69,7 @@ export function OverviewPage() {
       <PageHeader
         eyebrow="Vistazo · Postmortem"
         title="Vistazo al postmortem"
-        description="Retrospectiva de la carga de Ingeniería Informática UCAB: histórico académico no oficial, planes de estudio, análisis por materia, material de estudio y periodos. Todo se calcula con datos reales."
+        description="Recorrido real por Ingeniería Informática (UCAB, Caracas) pensado como guía para cualquiera que quiera estudiar informática: programas oficiales, repositorios y proyectos de las materias esenciales, y Google Drive para ucabistas."
       />
 
       <section className="stat-grid stat-grid--six" aria-label="Resumen del postmortem">
@@ -153,7 +162,7 @@ export function OverviewPage() {
 
         </div>
 
-        <aside className="overview-aside" aria-label="Resumen de periodos">
+        <aside className="overview-aside" aria-label="Resumen de periodos y recursos">
           <section className="panel" aria-labelledby="resumen-periodos">
             <div className="section-head section-head--compact">
               <div>
@@ -179,6 +188,66 @@ export function OverviewPage() {
                 <dd>{periodCounts.extension}</dd>
               </div>
             </dl>
+          </section>
+
+          <section className="panel" aria-labelledby="guia-recursos">
+            <div className="section-head section-head--compact">
+              <div>
+                <p className="eyebrow">Explorar</p>
+                <h2 id="guia-recursos">Cómo usar esta guía</h2>
+              </div>
+            </div>
+            <ul className="resource-list">
+              <li>
+                <Link to="/material?tab=github" className="resource-item">
+                  <span className="resource-item__icon" aria-hidden="true">
+                    <FolderGit2 size={17} />
+                  </span>
+                  <span className="resource-item__body">
+                    <span className="resource-item__title">
+                      Repositorios y proyectos
+                    </span>
+                    <span className="resource-item__desc">
+                      {countLabel(subjectsWithLinks.length, "materia esencial", "materias esenciales")} ·{" "}
+                      {countLabel(githubLinksCount, "enlace", "enlaces")} en GitHub
+                    </span>
+                  </span>
+                  <ArrowRight className="resource-item__arrow" size={15} aria-hidden="true" />
+                </Link>
+              </li>
+              <li>
+                <Link to="/material?tab=drive" className="resource-item">
+                  <span className="resource-item__icon" aria-hidden="true">
+                    <HardDrive size={17} />
+                  </span>
+                  <span className="resource-item__body">
+                    <span className="resource-item__title">
+                      Google Drive para ucabistas
+                    </span>
+                    <span className="resource-item__desc">
+                      {countLabel(allDriveItems.length, "elemento", "elementos")} (requiere correo UCAB)
+                    </span>
+                  </span>
+                  <ArrowRight className="resource-item__arrow" size={15} aria-hidden="true" />
+                </Link>
+              </li>
+              <li>
+                <Link to="/periodos" className="resource-item">
+                  <span className="resource-item__icon" aria-hidden="true">
+                    <BookOpen size={17} />
+                  </span>
+                  <span className="resource-item__body">
+                    <span className="resource-item__title">
+                      Recorrido por periodo
+                    </span>
+                    <span className="resource-item__desc">
+                      Orden de cursada, programas oficiales e hitos
+                    </span>
+                  </span>
+                  <ArrowRight className="resource-item__arrow" size={15} aria-hidden="true" />
+                </Link>
+              </li>
+            </ul>
           </section>
         </aside>
       </div>
