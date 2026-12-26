@@ -82,7 +82,7 @@ export interface SubjectWorkCounts {
 export interface PeriodCounts {
   semestrales: number;
   intensivos: number;
-  /** Periodos con tag pandemia (subconjunto de los anteriores). */
+  /** Periodos con tag pandemia (contados aparte de `semestrales` para que la suma cuadre). */
   pandemia: number;
   extension: number;
   enProgreso: number;
@@ -182,11 +182,13 @@ export function hasSubjectWork(counts: SubjectWorkCounts): boolean {
   return counts.topics > 0 || counts.notebooks > 0 || counts.links > 0;
 }
 
-/** Periodos por tipo y categoría; «pandemia» es un subconjunto, no se suma aparte. */
+/** Periodos por categoría mutuamente excluyente: pandemia se cuenta aparte de semestrales. */
 export function getPeriodCounts(data: RecapData): PeriodCounts {
   const pregrado = data.periods.filter((period) => period.category === "pregrado");
   return {
-    semestrales: pregrado.filter((period) => !isIntensivePeriod(period)).length,
+    semestrales: pregrado.filter(
+      (period) => !isIntensivePeriod(period) && !isPandemicPeriod(period),
+    ).length,
     intensivos: data.periods.filter(isIntensivePeriod).length,
     pandemia: data.periods.filter(isPandemicPeriod).length,
     extension: data.periods.filter((period) => period.category === "extension").length,

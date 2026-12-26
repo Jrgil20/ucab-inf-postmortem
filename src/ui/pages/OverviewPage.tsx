@@ -167,23 +167,18 @@ export function OverviewPage() {
                 <dd>{periodCounts.semestrales}</dd>
               </div>
               <div>
-                <dt>Intensivos</dt>
-                <dd>{periodCounts.intensivos}</dd>
-              </div>
-              <div>
                 <dt>Pandemia</dt>
                 <dd>{periodCounts.pandemia}</dd>
+              </div>
+              <div>
+                <dt>Intensivos</dt>
+                <dd>{periodCounts.intensivos}</dd>
               </div>
               <div>
                 <dt>Extensión</dt>
                 <dd>{periodCounts.extension}</dd>
               </div>
             </dl>
-            {periodCounts.pandemia > 0 ? (
-              <p className="panel-note">
-                Pandemia es un subconjunto de los periodos semestrales.
-              </p>
-            ) : null}
           </section>
         </aside>
       </div>

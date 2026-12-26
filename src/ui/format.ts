@@ -24,10 +24,11 @@ export function programCoverageHint(coverage: ProgramCoverageStats): string {
   return `${base} · ${coverage.pending} pendientes (${pendingDetail})`;
 }
 
-/** Resumen no aditivo de periodos: la pandemia se muestra como subconjunto. */
+/** Resumen aditivo de periodos: los semestres de pandemia se cuentan aparte. */
 export function periodCountsHint(counts: PeriodCounts): string {
   return [
-    `${counts.semestrales} semestrales${counts.pandemia > 0 ? ` (${counts.pandemia} de pandemia)` : ""}`,
+    `${counts.semestrales} semestrales`,
+    counts.pandemia > 0 ? `${counts.pandemia} de pandemia` : null,
     counts.intensivos > 0 ? `${counts.intensivos} intensivos` : null,
     counts.extension > 0 ? `${counts.extension} de extensión` : null,
     counts.enProgreso > 0 ? `${counts.enProgreso} en progreso` : null,

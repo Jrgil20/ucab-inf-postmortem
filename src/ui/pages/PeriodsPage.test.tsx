@@ -70,6 +70,11 @@ describe("PeriodsPage", () => {
       target: { value: "pandemia" },
     });
     expect(screen.getByRole("status").textContent).toContain("en 3 periodos");
+
+    fireEvent.change(screen.getByLabelText("Periodo"), {
+      target: { value: "semestral" },
+    });
+    expect(screen.getByRole("status").textContent).toContain("en 10 periodos");
   });
 
   it("separa en Análisis el proyecto de la materia de los enlaces restantes", () => {

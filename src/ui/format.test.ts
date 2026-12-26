@@ -12,15 +12,15 @@ describe("etiquetas de cobertura y periodos", () => {
     );
   });
 
-  it("no suma pandemia como si fuera un grupo aparte de periodos", () => {
+  it("separa los periodos de pandemia de los semestrales para que la suma cuadre", () => {
     expect(
       periodCountsHint({
-        semestrales: 13,
+        semestrales: 10,
         intensivos: 2,
         pandemia: 3,
         extension: 2,
         enProgreso: 0,
       }),
-    ).toBe("13 semestrales (3 de pandemia) · 2 intensivos · 2 de extensión");
+    ).toBe("10 semestrales · 3 de pandemia · 2 intensivos · 2 de extensión");
   });
 });

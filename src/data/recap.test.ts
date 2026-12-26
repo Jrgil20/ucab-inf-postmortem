@@ -469,7 +469,7 @@ describe("dataset real de ucab-inf-postmortem", () => {
 
   it("cuenta los periodos sin duplicar pandemia y lista las 30 materias con trabajo", () => {
     expect(getPeriodCounts(recapData)).toEqual({
-      semestrales: 13,
+      semestrales: 10,
       intensivos: 2,
       pandemia: 3,
       extension: 2,

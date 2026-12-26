@@ -9,7 +9,6 @@ import {
   FileText,
   Flag,
   FolderGit2,
-  Info,
   NotebookPen,
   ScanText,
   Search,
@@ -56,7 +55,11 @@ const PERIOD_FILTER_OPTIONS: { value: PeriodFilter; label: string }[] = [
 function matchesPeriodFilter(period: AcademicPeriod, filter: PeriodFilter): boolean {
   switch (filter) {
     case "semestral":
-      return period.category === "pregrado" && !isIntensivePeriod(period);
+      return (
+        period.category === "pregrado" &&
+        !isIntensivePeriod(period) &&
+        !isPandemicPeriod(period)
+      );
     case "intensivo":
       return isIntensivePeriod(period);
     case "pandemia":
@@ -170,17 +173,6 @@ export function PeriodsPage() {
           <Badge tone="blue">{programCoverageLabel(coverage)}</Badge>
         </div>
       </PageHeader>
-
-      <div className="notice">
-        <Info size={16} aria-hidden="true" />
-        <p>
-          Histórico <strong>no oficial</strong> en el orden en que aparece, con las
-          materias ya cursadas y cerradas. Los créditos se muestran como referencia y solo
-          se conservan las calificaciones de 17 o más. Se omitió la línea administrativa{" "}
-          <code>INFO CREDI</code> (Diferencia de Unidades Crédito por Competencias) por no
-          ser una materia.
-        </p>
-      </div>
 
       <div className="filters panel" role="search" aria-label="Filtrar periodos">
         <div className="filter filter--search">

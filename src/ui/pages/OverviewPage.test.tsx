@@ -20,7 +20,7 @@ describe("OverviewPage", () => {
       ),
     ).toBeTruthy();
     expect(
-      screen.getByText("13 semestrales (3 de pandemia) · 2 intensivos · 2 de extensión"),
+      screen.getByText("10 semestrales · 3 de pandemia · 2 intensivos · 2 de extensión"),
     ).toBeTruthy();
 
     expect(container.querySelectorAll(".subject-card")).toHaveLength(6);
