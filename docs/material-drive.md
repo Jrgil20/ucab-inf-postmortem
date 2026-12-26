@@ -19,7 +19,6 @@
 
 | Carpeta | Materia vinculada | Enlace |
 | --- | --- | --- |
-| `Bd` | Sistemas de Bases de Datos (`sub_sistemas-bases-datos`) | [Abrir carpeta](https://drive.google.com/drive/folders/1IIOqCT4ALXC0WMK9w7H1Qj6Y2zR0xj6q) |
 | `BI` | Inteligencia de Negocios (`sub_inteligencia-negocios`) | [Abrir carpeta](https://drive.google.com/drive/folders/1EUu3TIGHExFp5YwiaTZF5wD7hokDxFJB) |
 | `Ciberseguridad` | Ciberseguridad (`sub_ciberseguridad`) | [Abrir carpeta](https://drive.google.com/drive/folders/1EEsrParGveds9xQevYna___w2LW9ichX) |
 | `Evaluacion` | Evaluación de Sistemas Informáticos (`sub_evaluacion-sistemas-informaticos`) | [Abrir carpeta](https://drive.google.com/drive/folders/1bT3JvsauVDuNaGkfgd0wmuOmmUcWLJYT) |

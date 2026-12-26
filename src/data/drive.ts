@@ -88,14 +88,6 @@ export const driveSemesterFolders: DriveItem[] = [
 
 export const driveSubjectFolders: DriveItem[] = [
   {
-    id: "drv_sub-bd",
-    label: "Bd",
-    url: "https://drive.google.com/drive/folders/1IIOqCT4ALXC0WMK9w7H1Qj6Y2zR0xj6q",
-    kind: "carpeta",
-    parent: "Ing.informáticaPN8/",
-    subjectId: "sub_sistemas-bases-datos",
-  },
-  {
     id: "drv_sub-bi",
     label: "BI",
     url: "https://drive.google.com/drive/folders/1EUu3TIGHExFp5YwiaTZF5wD7hokDxFJB",
