@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { FileText } from "lucide-react";
+import { AlertCircle, FileText, RotateCcw } from "lucide-react";
 import { loadContentRef, recapData } from "../../data/recap";
 import type { Subject } from "../../domain/model";
 import { getNotebook, getNotebookTopics, getSubject } from "../../domain/selectors";
@@ -17,13 +17,17 @@ import { EmptyState } from "../components/EmptyState";
 import { ExternalLinkList } from "../components/ExternalLinkList";
 import { MarkdownView } from "../components/MarkdownView";
 import { PageHeader } from "../components/PageHeader";
-import { useLoadedContent } from "../hooks/useLoadedContent";
+import { ContentSkeleton } from "../components/Skeleton";
+import { useLoadedContentState } from "../hooks/useLoadedContent";
 import { NotFoundPage } from "./NotFoundPage";
 
 export function NotebookDetailPage() {
   const { notebookId } = useParams<{ notebookId: string }>();
   const notebook = notebookId ? getNotebook(recapData, notebookId) : undefined;
-  const content = useLoadedContent(notebook?.contentRef?.ref, loadContentRef);
+  const { content, status, retry } = useLoadedContentState(
+    notebook?.contentRef?.ref,
+    loadContentRef,
+  );
 
   if (!notebook) {
     return (
@@ -38,7 +42,8 @@ export function NotebookDetailPage() {
     .map((id) => getSubject(recapData, id))
     .filter((subject): subject is Subject => subject !== undefined);
   const topicEntries = getNotebookTopics(recapData, notebook);
-  const isLoading = content === undefined && notebook.contentRef !== undefined;
+  const isLoading = status === "loading" && notebook.contentRef !== undefined;
+  const isError = status === "error" && notebook.contentRef !== undefined;
 
   const digitization = DIGITIZATION_STATUS_META[notebook.digitizationStatus];
   const summary = SUMMARY_STATUS_META[notebook.summaryStatus];
@@ -165,9 +170,16 @@ export function NotebookDetailPage() {
         {content ? (
           <MarkdownView source={content} />
         ) : isLoading ? (
-          <p className="panel-note" role="status">
-            Cargando contenido…
-          </p>
+          <ContentSkeleton label="Cargando contenido…" lines={6} />
+        ) : isError ? (
+          <div role="alert">
+            <EmptyState icon={AlertCircle} title="No se pudo cargar el contenido">
+              <p>Ocurrió un problema al obtener el archivo de este material.</p>
+              <button type="button" className="btn btn--ghost" onClick={retry}>
+                <RotateCcw size={15} aria-hidden="true" /> Reintentar
+              </button>
+            </EmptyState>
+          </div>
         ) : (
           <EmptyState icon={FileText} title="Sin contenido extraído todavía">
             <p>Cuando se transcriba este material, su contenido aparecerá aquí.</p>

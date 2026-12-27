@@ -9,6 +9,8 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
+import { PageSkeleton } from "../ui/components/Skeleton";
+
 interface NavItem {
   to: string;
   label: string;
@@ -101,15 +103,7 @@ export function Layout() {
 
       <main id="contenido" className="main" tabIndex={-1}>
         <div className="main__inner">
-          <Suspense
-            fallback={
-              <div className="page">
-                <p className="panel-note" role="status">
-                  Cargando…
-                </p>
-              </div>
-            }
-          >
+          <Suspense fallback={<PageSkeleton />}>
             <Outlet />
           </Suspense>
         </div>

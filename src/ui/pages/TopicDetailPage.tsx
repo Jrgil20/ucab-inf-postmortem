@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, FileText } from "lucide-react";
+import { AlertCircle, ArrowLeft, FileText, RotateCcw } from "lucide-react";
 import { loadContentRef, recapData } from "../../data/recap";
 import { getSubject, getTopicEntry } from "../../domain/selectors";
 import { TOPIC_STATUS_META } from "../labels";
@@ -9,7 +9,8 @@ import { EmptyState } from "../components/EmptyState";
 import { ExternalLinkList } from "../components/ExternalLinkList";
 import { MarkdownView } from "../components/MarkdownView";
 import { PageHeader } from "../components/PageHeader";
-import { useLoadedContent } from "../hooks/useLoadedContent";
+import { ContentSkeleton } from "../components/Skeleton";
+import { useLoadedContentState } from "../hooks/useLoadedContent";
 import { NotFoundPage } from "./NotFoundPage";
 
 export function TopicDetailPage() {
@@ -17,7 +18,11 @@ export function TopicDetailPage() {
   const subject = subjectId ? getSubject(recapData, subjectId) : undefined;
   const entry = topicId ? getTopicEntry(recapData, topicId) : undefined;
   const topic = entry?.topic;
-  const content = useLoadedContent(topic?.contentRef?.ref, loadContentRef);
+  const {
+    content,
+    status: contentStatus,
+    retry,
+  } = useLoadedContentState(topic?.contentRef?.ref, loadContentRef);
 
   if (!subject || !entry || entry.subject.id !== subject.id) {
     return (
@@ -29,7 +34,8 @@ export function TopicDetailPage() {
   }
 
   const activeTopic = entry.topic;
-  const isLoading = content === undefined && activeTopic.contentRef !== undefined;
+  const isLoading = contentStatus === "loading" && activeTopic.contentRef !== undefined;
+  const isError = contentStatus === "error" && activeTopic.contentRef !== undefined;
   const status = TOPIC_STATUS_META[activeTopic.status];
 
   return (
@@ -51,6 +57,8 @@ export function TopicDetailPage() {
           <Badge tone={status.tone}>{status.label}</Badge>
           {isLoading ? (
             <Badge tone="neutral">Cargando…</Badge>
+          ) : isError ? (
+            <Badge tone="red">Error de carga</Badge>
           ) : content ? (
             <Badge tone="gold">Guía desarrollada</Badge>
           ) : (
@@ -83,10 +91,17 @@ export function TopicDetailPage() {
           <MarkdownView source={content} />
         </section>
       ) : isLoading ? (
-        <div className="panel">
-          <p className="panel-note" role="status">
-            Cargando guía de estudio…
-          </p>
+        <div className="panel content-panel">
+          <ContentSkeleton label="Cargando guía de estudio…" lines={6} />
+        </div>
+      ) : isError ? (
+        <div className="panel" role="alert">
+          <EmptyState icon={AlertCircle} title="No se pudo cargar la guía de estudio">
+            <p>Ocurrió un problema al obtener el contenido de este tema.</p>
+            <button type="button" className="btn btn--ghost" onClick={retry}>
+              <RotateCcw size={15} aria-hidden="true" /> Reintentar
+            </button>
+          </EmptyState>
         </div>
       ) : (
         <div className="panel">

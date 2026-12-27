@@ -1,4 +1,4 @@
-import { ExternalLink, FileQuestion, FileText, ScanText } from "lucide-react";
+import { AlertCircle, ExternalLink, FileQuestion, FileText, RotateCcw, ScanText } from "lucide-react";
 import type {
   OfficialProgram,
   ProgramHours,
@@ -9,16 +9,20 @@ import { PROGRAM_STATUS_META } from "../labels";
 import { Badge } from "./Badge";
 import { EmptyState } from "./EmptyState";
 import { MarkdownView } from "./MarkdownView";
+import { ContentSkeleton } from "./Skeleton";
 
 interface OfficialProgramSectionProps {
   program?: OfficialProgram;
   /** Extracto Markdown de los PDFs del plan anterior; `undefined` = cargando. */
   markdown?: string | null | undefined;
+  /** Callback opcional para reintentar la carga del extracto en caso de fallo. */
+  onRetry?: () => void;
 }
 
 export function OfficialProgramSection({
   program,
   markdown,
+  onRetry,
 }: OfficialProgramSectionProps) {
   if (!program) {
     return (
@@ -91,6 +95,7 @@ export function OfficialProgramSection({
         <ProgramAvailable
           program={program}
           markdown={markdown}
+          onRetry={onRetry}
         />
       ) : program.status === "pendiente_ocr" ? (
         <div className="program-block">
@@ -148,9 +153,11 @@ export function OfficialProgramSection({
 function ProgramAvailable({
   program,
   markdown,
+  onRetry,
 }: {
   program: OfficialProgram;
   markdown?: string | null | undefined;
+  onRetry?: () => void;
 }) {
   const facts = buildFacts(program);
 
@@ -203,13 +210,18 @@ function ProgramAvailable({
           {markdown ? (
             <MarkdownView source={markdown} />
           ) : markdown === undefined ? (
-            <p className="panel-note" role="status">
-              Cargando extracto del programa…
-            </p>
+            <ContentSkeleton label="Cargando extracto del programa…" lines={6} />
           ) : (
-            <p className="panel-note">
-              No se pudo cargar el extracto de este programa.
-            </p>
+            <div role="alert">
+              <EmptyState icon={AlertCircle} title="No se pudo cargar el extracto del programa">
+                <p>Ocurrió un problema al leer el extracto de este programa oficial.</p>
+                {onRetry ? (
+                  <button type="button" className="btn btn--ghost" onClick={onRetry}>
+                    <RotateCcw size={15} aria-hidden="true" /> Reintentar
+                  </button>
+                ) : null}
+              </EmptyState>
+            </div>
           )}
         </div>
       ) : null}
