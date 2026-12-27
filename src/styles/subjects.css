@@ -628,6 +628,20 @@
   vertical-align: middle;
 }
 
+.record-table tbody tr {
+  position: relative;
+  transform: translate(0);
+  transition: background-color 0.14s ease;
+}
+
+.record-table tbody tr:hover td {
+  background: var(--surface-muted);
+}
+
+.record-table tbody tr:has(.record-subject a:focus-visible) td {
+  background: var(--blue-soft);
+}
+
 .record-subject {
   min-width: 250px;
   font-weight: 600;
@@ -638,10 +652,25 @@
   text-decoration: none;
 }
 
+.record-subject a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
 .record-subject a:hover {
   color: var(--blue);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.record-subject a:focus-visible {
+  outline: none;
+}
+
+.record-subject a:focus-visible::after {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
 }
 
 .record-submeta {

@@ -41,18 +41,16 @@ export function OverviewPage() {
     (total, entry) => total + entry.links.length,
     0,
   );
-  const recapSubjects = getRecapSubjects(data)
-    .slice()
-    .sort((a, b) => {
-      const aActive = a.progress.topicsTotal + a.progress.activeNotebooks;
-      const bActive = b.progress.topicsTotal + b.progress.activeNotebooks;
-      if ((aActive > 0) !== (bActive > 0)) return bActive > 0 ? 1 : -1;
-      if (aActive !== bActive) return bActive - aActive;
-      if (a.progress.linksCount !== b.progress.linksCount) {
-        return b.progress.linksCount - a.progress.linksCount;
-      }
-      return a.subject.name.localeCompare(b.subject.name, "es");
-    });
+  const recapSubjects = getRecapSubjects(data).toSorted((a, b) => {
+    const aActive = a.progress.topicsTotal + a.progress.activeNotebooks;
+    const bActive = b.progress.topicsTotal + b.progress.activeNotebooks;
+    if ((aActive > 0) !== (bActive > 0)) return bActive > 0 ? 1 : -1;
+    if (aActive !== bActive) return bActive - aActive;
+    if (a.progress.linksCount !== b.progress.linksCount) {
+      return b.progress.linksCount - a.progress.linksCount;
+    }
+    return a.subject.name.localeCompare(b.subject.name, "es");
+  });
   const featuredRecapSubjects = recapSubjects.slice(0, 6);
 
   const periodCounts = getPeriodCounts(data);
@@ -69,7 +67,7 @@ export function OverviewPage() {
       <PageHeader
         eyebrow="Vistazo · Postmortem"
         title="Vistazo al postmortem"
-        description="Recorrido real por Ingeniería Informática (UCAB, Caracas) pensado como guía para cualquiera que quiera estudiar informática: programas oficiales, repositorios y proyectos de las materias esenciales, y Google Drive para ucabistas."
+        description="Guía de Ingeniería Informática (UCAB, Caracas): programas oficiales, repositorios en GitHub y Drive ucabista."
       />
 
       <section className="stat-grid stat-grid--six" aria-label="Resumen del postmortem">
@@ -138,11 +136,8 @@ export function OverviewPage() {
 
             {recapSubjects.length === 0 ? (
               <div className="panel">
-                <EmptyState icon={BookOpen} title="Aún no hay materias con temas o material">
-                  <p>
-                    Cuando agregues temas clave o material de estudio a una materia,
-                    aparecerá aquí con su avance real de análisis.
-                  </p>
+                <EmptyState icon={BookOpen} title="Sin materias en análisis">
+                  <p>Agrega temas o material a una materia para verlos aquí.</p>
                 </EmptyState>
               </div>
             ) : (

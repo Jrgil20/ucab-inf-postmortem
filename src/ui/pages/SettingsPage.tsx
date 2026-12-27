@@ -1,4 +1,5 @@
-import { Database, Download, ShieldCheck } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Check, Database, Download, ShieldCheck } from "lucide-react";
 import { getAvailableContentRefs, recapData } from "../../data/recap";
 import { APP_IDENTITY } from "../../domain/identity";
 import { getOverviewStats } from "../../domain/selectors";
@@ -9,8 +10,20 @@ export function SettingsPage() {
   const stats = getOverviewStats(recapData);
   const contentRefs = getAvailableContentRefs();
   const academicRecord = recapData.academicRecord;
+  const [exportState, setExportState] = useState<"idle" | "exporting" | "done">("idle");
+  const resetTimerRef = useRef<number | null>(null);
+  const revokeTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (resetTimerRef.current !== null) window.clearTimeout(resetTimerRef.current);
+      if (revokeTimerRef.current !== null) window.clearTimeout(revokeTimerRef.current);
+    };
+  }, []);
 
   function handleExport() {
+    if (exportState === "exporting") return;
+    setExportState("exporting");
     const blob = new Blob([JSON.stringify(recapData, null, 2)], {
       type: "application/json",
     });
@@ -18,8 +31,21 @@ export function SettingsPage() {
     const anchor = document.createElement("a");
     anchor.href = url;
     anchor.download = "ucab-inf-postmortem.json";
+    document.body.append(anchor);
     anchor.click();
-    URL.revokeObjectURL(url);
+    anchor.remove();
+
+    revokeTimerRef.current = window.setTimeout(() => {
+      URL.revokeObjectURL(url);
+      revokeTimerRef.current = null;
+    }, 1000);
+
+    setExportState("done");
+    if (resetTimerRef.current !== null) window.clearTimeout(resetTimerRef.current);
+    resetTimerRef.current = window.setTimeout(() => {
+      setExportState("idle");
+      resetTimerRef.current = null;
+    }, 2500);
   }
 
   return (
@@ -27,7 +53,7 @@ export function SettingsPage() {
       <PageHeader
         eyebrow="Ajustes · ucab-inf-postmortem"
         title="Datos y configuración"
-        description="Datos de identidad, procedencia del histórico académico no oficial y estado del dataset local de solo lectura. El histórico ya está depurado (solo materias cursadas y cerradas) e incluye el material de estudio registrado."
+        description="Identidad del proyecto, procedencia del histórico no oficial y exportación del dataset local."
       />
 
       <div className="settings-grid">
@@ -166,11 +192,27 @@ export function SettingsPage() {
           </div>
         </dl>
 
-        <button type="button" className="btn btn--primary" onClick={handleExport}>
-          <Download size={16} aria-hidden="true" /> Exportar dataset JSON
+        <button
+          type="button"
+          className="btn btn--primary"
+          onClick={handleExport}
+          disabled={exportState === "exporting"}
+        >
+          {exportState === "done" ? (
+            <>
+              <Check size={16} aria-hidden="true" /> Exportado
+            </>
+          ) : (
+            <>
+              <Download size={16} aria-hidden="true" />{" "}
+              {exportState === "exporting" ? "Exportando…" : "Exportar JSON"}
+            </>
+          )}
         </button>
-        <p className="panel-note">
-          La exportación descarga el dataset validado tal como está cargado en la app.
+        <p className="panel-note" role="status" aria-live="polite">
+          {exportState === "done"
+            ? "Descarga iniciada: ucab-inf-postmortem.json."
+            : "Descarga el dataset validado en formato JSON."}
         </p>
       </section>
 

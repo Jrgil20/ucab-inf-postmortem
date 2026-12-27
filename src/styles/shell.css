@@ -158,6 +158,7 @@
 
 .main {
   min-width: 0;
+  overflow-x: clip;
   background-color: var(--paper);
   background-image: linear-gradient(rgba(19, 35, 58, 0.032) 1px, transparent 1px),
     linear-gradient(90deg, rgba(19, 35, 58, 0.032) 1px, transparent 1px);

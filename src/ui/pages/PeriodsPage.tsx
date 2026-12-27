@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   BookOpen,
   ChevronDown,
@@ -52,6 +52,18 @@ const PERIOD_FILTER_OPTIONS: { value: PeriodFilter; label: string }[] = [
   { value: "extension", label: "Extensión" },
 ];
 
+function parsePeriodFilter(value: string | null): PeriodFilter {
+  if (
+    value === "semestral" ||
+    value === "intensivo" ||
+    value === "pandemia" ||
+    value === "extension"
+  ) {
+    return value;
+  }
+  return "all";
+}
+
 function matchesPeriodFilter(period: AcademicPeriod, filter: PeriodFilter): boolean {
   switch (filter) {
     case "semestral":
@@ -72,15 +84,23 @@ function matchesPeriodFilter(period: AcademicPeriod, filter: PeriodFilter): bool
 }
 
 export function PeriodsPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const stats = getOverviewStats(recapData);
   const allGroups = useMemo(() => getRecordsByPeriod(recapData), []);
   const coverage = getProgramCoverage(programsData);
   const plans = getStudyPlans(recapData);
 
-  const [query, setQuery] = useState("");
-  const [planFilter, setPlanFilter] = useState("all");
-  const [periodFilter, setPeriodFilter] = useState<PeriodFilter>("all");
+  const query = searchParams.get("q") ?? "";
+  const planFilter = searchParams.get("plan") ?? "all";
+  const periodFilter = parsePeriodFilter(searchParams.get("period"));
   const [openPeriods, setOpenPeriods] = useState<Set<string>>(() => new Set());
+
+  function updateFilterParam(key: "q" | "plan" | "period", value: string, fallback: string) {
+    const next = new URLSearchParams(searchParams);
+    if (value === fallback || value.trim() === "") next.delete(key);
+    else next.set(key, value);
+    setSearchParams(next, { replace: true });
+  }
 
   const workBySubject = useMemo(
     () =>
@@ -144,9 +164,7 @@ export function PeriodsPage() {
   }
 
   function resetFilters() {
-    setQuery("");
-    setPlanFilter("all");
-    setPeriodFilter("all");
+    setSearchParams({}, { replace: true });
   }
 
   return (
@@ -154,7 +172,7 @@ export function PeriodsPage() {
       <PageHeader
         eyebrow="Periodos · Histórico académico UCAB"
         title="Periodos y histórico académico"
-        description="Recorrido por Ingeniería Informática en el orden en que se cursó (histórico no oficial), con el aporte, programa oficial y proyectos o enlaces de cada materia. Filtra por plan o tipo de periodo y expande cada bloque para guiarte."
+        description="Histórico no oficial en orden de cursada, con programa oficial, aporte y enlaces por materia."
       >
         <div className="badge-row">
           <Badge tone="neutral">
@@ -183,8 +201,8 @@ export function PeriodsPage() {
               id="subjects-search"
               type="search"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Materia, código o periodo…"
+              onChange={(event) => updateFilterParam("q", event.target.value, "")}
+              placeholder="Ej. Cálculo, INFO-01…"
             />
           </div>
         </div>
@@ -194,7 +212,7 @@ export function PeriodsPage() {
           <select
             id="subjects-plan"
             value={planFilter}
-            onChange={(event) => setPlanFilter(event.target.value)}
+            onChange={(event) => updateFilterParam("plan", event.target.value, "all")}
           >
             <option value="all">Todos los planes</option>
             {plans.map((plan) => (
@@ -210,7 +228,9 @@ export function PeriodsPage() {
           <select
             id="subjects-period"
             value={periodFilter}
-            onChange={(event) => setPeriodFilter(event.target.value as PeriodFilter)}
+            onChange={(event) =>
+              updateFilterParam("period", event.target.value as PeriodFilter, "all")
+            }
           >
             {PERIOD_FILTER_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
@@ -247,7 +267,7 @@ export function PeriodsPage() {
       {groups.length === 0 ? (
         <div className="panel">
           <EmptyState icon={Search} title="Ninguna materia coincide con los filtros">
-            <p>Prueba con otro término o limpia los filtros para ver todo el histórico.</p>
+            <p>Ajusta o limpia los filtros.</p>
             <button type="button" className="btn btn--ghost" onClick={resetFilters}>
               <X size={15} aria-hidden="true" /> Limpiar filtros
             </button>
