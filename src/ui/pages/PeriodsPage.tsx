@@ -21,6 +21,7 @@ import {
   getProgramCoverage,
   getProgramForSubject,
 } from "../../domain/programSelectors";
+import { matchesSearch } from "../../domain/search";
 import {
   getPeriodMilestonesForPeriod,
   getOverviewStats,
@@ -113,9 +114,9 @@ export function PeriodsPage() {
     [],
   );
 
-  const normalizedQuery = query.trim().toLocaleLowerCase("es");
+  const trimmedQuery = query.trim();
   const hasActiveFilters =
-    normalizedQuery !== "" || planFilter !== "all" || periodFilter !== "all";
+    trimmedQuery !== "" || planFilter !== "all" || periodFilter !== "all";
 
   const groups = useMemo(() => {
     return allGroups
@@ -124,22 +125,18 @@ export function PeriodsPage() {
         return matchesPeriodFilter(period, periodFilter);
       })
       .map(({ period, entries }) => {
-        if (!normalizedQuery) return { period, entries };
-        const periodMatches =
-          (period.code ?? "").toLocaleLowerCase("es").includes(normalizedQuery) ||
-          period.label.toLocaleLowerCase("es").includes(normalizedQuery);
-        if (periodMatches) return { period, entries };
+        if (!trimmedQuery) return { period, entries };
+        const periodHaystack = `${period.code ?? ""} ${period.label}`;
+        if (matchesSearch(periodHaystack, trimmedQuery)) return { period, entries };
         return {
           period,
-          entries: entries.filter(
-            ({ subject }) =>
-              subject.name.toLocaleLowerCase("es").includes(normalizedQuery) ||
-              (subject.code ?? "").toLocaleLowerCase("es").includes(normalizedQuery),
+          entries: entries.filter(({ subject }) =>
+            matchesSearch(`${subject.name} ${subject.code ?? ""}`, trimmedQuery),
           ),
         };
       })
       .filter((group) => group.entries.length > 0);
-  }, [allGroups, normalizedQuery, planFilter, periodFilter]);
+  }, [allGroups, trimmedQuery, planFilter, periodFilter]);
 
   const visibleEntries = useMemo(
     () => groups.reduce((total, group) => total + group.entries.length, 0),

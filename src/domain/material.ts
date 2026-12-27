@@ -1,4 +1,5 @@
 import type { Notebook, RecapData } from "./model";
+import { matchesSearch } from "./search";
 import {
   getNotebookTopics,
   getSubjectsWithLinks,
@@ -69,9 +70,7 @@ function notebookSearchText(data: RecapData, notebook: Notebook): string {
     ...(notebook.instructors ?? []),
     subjectNames,
     topicTitles,
-  ]
-    .join(" ")
-    .toLocaleLowerCase("es");
+  ].join(" ");
 }
 
 /** Material de estudio registrado, filtrado por texto, materia y estado de análisis. */
@@ -79,15 +78,15 @@ export function filterRegisteredMaterial(
   data: RecapData,
   { query, subjectId, materialFilter }: RegisteredMaterialQuery,
 ): Notebook[] {
-  const normalizedQuery = query.trim().toLocaleLowerCase("es");
+  const trimmedQuery = query.trim();
   return data.notebooks
     .filter((notebook) => {
       if (subjectId !== "all" && !notebook.subjectIds.includes(subjectId)) {
         return false;
       }
       if (!matchesMaterialFilter(notebook, materialFilter)) return false;
-      if (!normalizedQuery) return true;
-      return notebookSearchText(data, notebook).includes(normalizedQuery);
+      if (!trimmedQuery) return true;
+      return matchesSearch(notebookSearchText(data, notebook), trimmedQuery);
     })
     .sort(
       (a, b) =>
@@ -101,21 +100,17 @@ export function filterGithubLinks(
   data: RecapData,
   { query, subjectId }: GithubLinksQuery,
 ): SubjectLinksEntry[] {
-  const normalizedQuery = query.trim().toLocaleLowerCase("es");
+  const trimmedQuery = query.trim();
   return getSubjectsWithLinks(data)
     .map((entry): SubjectLinksEntry | null => {
       if (subjectId !== "all" && entry.subject.id !== subjectId) {
         return null;
       }
-      if (!normalizedQuery) return entry;
-      const subjectMatch =
-        entry.subject.name.toLocaleLowerCase("es").includes(normalizedQuery) ||
-        (entry.subject.code ?? "").toLocaleLowerCase("es").includes(normalizedQuery);
-      if (subjectMatch) return entry;
-      const matchingLinks = entry.links.filter(
-        (link) =>
-          link.label.toLocaleLowerCase("es").includes(normalizedQuery) ||
-          link.url.toLocaleLowerCase("es").includes(normalizedQuery),
+      if (!trimmedQuery) return entry;
+      const subjectHaystack = `${entry.subject.name} ${entry.subject.code ?? ""}`;
+      if (matchesSearch(subjectHaystack, trimmedQuery)) return entry;
+      const matchingLinks = entry.links.filter((link) =>
+        matchesSearch(`${link.label} ${link.url}`, trimmedQuery),
       );
       return matchingLinks.length > 0
         ? { subject: entry.subject, links: matchingLinks }

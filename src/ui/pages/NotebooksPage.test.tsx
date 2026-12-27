@@ -105,4 +105,25 @@ describe("NotebooksPage", () => {
     );
     expect(screen.getByText("¿Eres ucabista? Acceso con correo académico")).toBeTruthy();
   });
+
+  it("encuentra material en GitHub, Drive y registrado sin acentos ni puntuación exacta", () => {
+    renderNotebooksPage();
+
+    fireEvent.change(screen.getByLabelText("Buscar"), {
+      target: { value: "tep proyecto" },
+    });
+    expect(screen.getByRole("status").textContent).toContain("1 materia · 1 enlace");
+
+    fireEvent.click(screen.getByRole("tab", { name: /Google Drive/i }));
+    fireEvent.change(screen.getByLabelText("Buscar"), {
+      target: { value: "formato ieee" },
+    });
+    expect(screen.getByText("Formato_IEEE.pdf")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("tab", { name: /Material registrado/i }));
+    fireEvent.change(screen.getByLabelText("Buscar"), {
+      target: { value: "calculo" },
+    });
+    expect(screen.getByRole("status").textContent).toContain("1 material encontrado");
+  });
 });

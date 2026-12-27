@@ -29,6 +29,7 @@ import {
   filterRegisteredMaterial,
   type MaterialFilter,
 } from "../../domain/material";
+import { matchesSearch } from "../../domain/search";
 import {
   getSubject,
   getSubjectsWithLinks,
@@ -97,10 +98,8 @@ function matchesDriveQuery(
     item.updated ?? "",
     item.note ?? "",
     subjectName,
-  ]
-    .join(" ")
-    .toLocaleLowerCase("es");
-  return haystack.includes(query);
+  ].join(" ");
+  return matchesSearch(haystack, query);
 }
 
 export function NotebooksPage() {
@@ -168,34 +167,34 @@ export function NotebooksPage() {
     [filteredGithub],
   );
 
-  const normalizedDriveQuery = query.trim().toLocaleLowerCase("es");
+  const trimmedDriveQuery = query.trim();
   const filteredDriveRoot = useMemo(
     () =>
       driveRootItems.filter((item) =>
-        matchesDriveQuery(item, normalizedDriveQuery, subjectFilter),
+        matchesDriveQuery(item, trimmedDriveQuery, subjectFilter),
       ),
-    [normalizedDriveQuery, subjectFilter],
+    [trimmedDriveQuery, subjectFilter],
   );
   const filteredDriveSemesters = useMemo(
     () =>
       driveSemesterFolders.filter((item) =>
-        matchesDriveQuery(item, normalizedDriveQuery, subjectFilter),
+        matchesDriveQuery(item, trimmedDriveQuery, subjectFilter),
       ),
-    [normalizedDriveQuery, subjectFilter],
+    [trimmedDriveQuery, subjectFilter],
   );
   const filteredDriveSubjects = useMemo(
     () =>
       driveSubjectFolders.filter((item) =>
-        matchesDriveQuery(item, normalizedDriveQuery, subjectFilter),
+        matchesDriveQuery(item, trimmedDriveQuery, subjectFilter),
       ),
-    [normalizedDriveQuery, subjectFilter],
+    [trimmedDriveQuery, subjectFilter],
   );
   const filteredDriveOtherLoose = useMemo(
     () =>
       driveOtherLooseFiles.filter((item) =>
-        matchesDriveQuery(item, normalizedDriveQuery, subjectFilter),
+        matchesDriveQuery(item, trimmedDriveQuery, subjectFilter),
       ),
-    [normalizedDriveQuery, subjectFilter],
+    [trimmedDriveQuery, subjectFilter],
   );
   const filteredDriveCount =
     filteredDriveRoot.length +
