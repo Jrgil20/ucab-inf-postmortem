@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, type KeyboardEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
   ArrowUpRight,
@@ -49,11 +49,26 @@ import { PageHeader } from "../components/PageHeader";
 
 type MaterialTab = "github" | "drive" | "registrado";
 
+const MATERIAL_TABS: readonly MaterialTab[] = ["github", "drive", "registrado"];
+
 function parseMaterialTab(value: string | null): MaterialTab {
   if (value === "drive" || value === "registrado" || value === "github") {
     return value;
   }
   return "github";
+}
+
+function parseMaterialFilter(value: string | null): MaterialFilter {
+  if (
+    value === "digitalizacion-pendiente" ||
+    value === "por-resumir" ||
+    value === "resumido" ||
+    value === "archivado" ||
+    value === "descartado"
+  ) {
+    return value;
+  }
+  return "todos";
 }
 
 const MATERIAL_FILTER_OPTIONS: { value: MaterialFilter; label: string }[] = [
@@ -91,9 +106,21 @@ function matchesDriveQuery(
 export function NotebooksPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const tab = parseMaterialTab(searchParams.get("tab"));
-  const [query, setQuery] = useState("");
-  const [subjectFilter, setSubjectFilter] = useState("all");
-  const [materialFilter, setMaterialFilter] = useState<MaterialFilter>("todos");
+  const query = searchParams.get("q") ?? "";
+  const subjectFilter = searchParams.get("materia") ?? "all";
+  const materialFilter = parseMaterialFilter(searchParams.get("estado"));
+  const tabRefs = useRef<Partial<Record<MaterialTab, HTMLButtonElement | null>>>({});
+
+  function updateFilterParam(
+    key: "q" | "materia" | "estado",
+    value: string,
+    fallback: string,
+  ) {
+    const next = new URLSearchParams(searchParams);
+    if (value === fallback || value.trim() === "") next.delete(key);
+    else next.set(key, value);
+    setSearchParams(next, { replace: true });
+  }
 
   const subjectsWithLinks = useMemo(() => getSubjectsWithLinks(recapData), []);
   const githubLinksCount = useMemo(
@@ -182,14 +209,31 @@ export function NotebooksPage() {
     (tab === "registrado" && materialFilter !== "todos");
 
   function switchTab(next: MaterialTab) {
-    setSearchParams({ tab: next }, { replace: true });
-    setSubjectFilter("all");
+    const params = new URLSearchParams();
+    params.set("tab", next);
+    if (query.trim() !== "") params.set("q", query);
+    setSearchParams(params, { replace: true });
+  }
+
+  function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, current: MaterialTab) {
+    const index = MATERIAL_TABS.indexOf(current);
+    let nextIndex = -1;
+    if (event.key === "ArrowRight") nextIndex = (index + 1) % MATERIAL_TABS.length;
+    else if (event.key === "ArrowLeft")
+      nextIndex = (index - 1 + MATERIAL_TABS.length) % MATERIAL_TABS.length;
+    else if (event.key === "Home") nextIndex = 0;
+    else if (event.key === "End") nextIndex = MATERIAL_TABS.length - 1;
+    if (nextIndex === -1) return;
+    event.preventDefault();
+    const nextTab = MATERIAL_TABS[nextIndex]!;
+    switchTab(nextTab);
+    tabRefs.current[nextTab]?.focus();
   }
 
   function resetFilters() {
-    setQuery("");
-    setSubjectFilter("all");
-    setMaterialFilter("todos");
+    const params = new URLSearchParams();
+    if (tab !== "github") params.set("tab", tab);
+    setSearchParams(params, { replace: true });
   }
 
   const subjectOptions =
@@ -209,13 +253,18 @@ export function NotebooksPage() {
 
       <div className="tabs" role="tablist" aria-label="Secciones de material">
         <button
+          ref={(el) => {
+            tabRefs.current.github = el;
+          }}
           type="button"
           role="tab"
           id="tab-github"
           aria-selected={tab === "github"}
           aria-controls="panel-github"
+          tabIndex={tab === "github" ? 0 : -1}
           className={`tab${tab === "github" ? " is-active" : ""}`}
           onClick={() => switchTab("github")}
+          onKeyDown={(event) => handleTabKeyDown(event, "github")}
         >
           Enlaces de GitHub
           <span className="tab__count">
@@ -224,13 +273,18 @@ export function NotebooksPage() {
           </span>
         </button>
         <button
+          ref={(el) => {
+            tabRefs.current.drive = el;
+          }}
           type="button"
           role="tab"
           id="tab-drive"
           aria-selected={tab === "drive"}
           aria-controls="panel-drive"
+          tabIndex={tab === "drive" ? 0 : -1}
           className={`tab${tab === "drive" ? " is-active" : ""}`}
           onClick={() => switchTab("drive")}
+          onKeyDown={(event) => handleTabKeyDown(event, "drive")}
         >
           <HardDrive size={16} aria-hidden="true" />
           Google Drive
@@ -239,13 +293,18 @@ export function NotebooksPage() {
           </span>
         </button>
         <button
+          ref={(el) => {
+            tabRefs.current.registrado = el;
+          }}
           type="button"
           role="tab"
           id="tab-registrado"
           aria-selected={tab === "registrado"}
           aria-controls="panel-registrado"
+          tabIndex={tab === "registrado" ? 0 : -1}
           className={`tab${tab === "registrado" ? " is-active" : ""}`}
           onClick={() => switchTab("registrado")}
+          onKeyDown={(event) => handleTabKeyDown(event, "registrado")}
         >
           <NotebookPen size={16} aria-hidden="true" />
           Material registrado
@@ -266,7 +325,7 @@ export function NotebooksPage() {
               id="material-search"
               type="search"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => updateFilterParam("q", event.target.value, "")}
               placeholder={
                 tab === "registrado"
                   ? "Título, tema, docente…"
@@ -283,7 +342,7 @@ export function NotebooksPage() {
           <select
             id="material-subject"
             value={subjectFilter}
-            onChange={(event) => setSubjectFilter(event.target.value)}
+            onChange={(event) => updateFilterParam("materia", event.target.value, "all")}
           >
             <option value="all">Todas las materias</option>
             {subjectOptions.map((subject) => (
@@ -300,7 +359,9 @@ export function NotebooksPage() {
             <select
               id="material-status"
               value={materialFilter}
-              onChange={(event) => setMaterialFilter(event.target.value as MaterialFilter)}
+              onChange={(event) =>
+                updateFilterParam("estado", event.target.value as MaterialFilter, "todos")
+              }
             >
               {MATERIAL_FILTER_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
