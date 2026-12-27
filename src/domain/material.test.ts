@@ -58,5 +58,20 @@ describe("filtros de material de estudio", () => {
     expect(
       filterGithubLinks(recapData, { query: "no-existe-xyz", subjectId: "all" }),
     ).toEqual([]);
+
+    expect(
+      filterRegisteredMaterial(recapData, {
+        query: "calculo",
+        subjectId: "all",
+        materialFilter: "todos",
+      }).map((notebook) => notebook.id),
+    ).toEqual(["nb_calculo-vectorial-202420"]);
+
+    expect(
+      filterGithubLinks(recapData, {
+        query: "topicos especiales de programacion",
+        subjectId: "all",
+      }).map((entry) => entry.subject.id),
+    ).toEqual(["sub_topicos-especiales-programacion"]);
   });
 });

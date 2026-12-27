@@ -88,6 +88,20 @@ describe("PeriodsPage", () => {
     expect(screen.queryByText("2 enlaces")).toBeNull();
   });
 
+  it("encuentra materias ignorando acentos, mayúsculas y puntuación", () => {
+    renderPeriodsPage();
+    fireEvent.change(screen.getByLabelText("Buscar"), {
+      target: { value: "calculo vectorial" },
+    });
+    expect(screen.getByRole("status").textContent).toContain("1 materia en 1 periodo");
+    expect(screen.getAllByRole("link", { name: "Cálculo Vectorial" }).length).toBeGreaterThan(0);
+
+    fireEvent.change(screen.getByLabelText("Buscar"), {
+      target: { value: "ALGEBRA" },
+    });
+    expect(screen.getAllByRole("link", { name: "Álgebra Lineal" }).length).toBeGreaterThan(0);
+  });
+
   it("muestra un estado vacío cuando nada coincide", () => {
     renderPeriodsPage();
     fireEvent.change(screen.getByLabelText("Buscar"), {
