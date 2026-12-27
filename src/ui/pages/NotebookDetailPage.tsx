@@ -174,16 +174,14 @@ export function NotebookDetailPage() {
         ) : isError ? (
           <div role="alert">
             <EmptyState icon={AlertCircle} title="No se pudo cargar el contenido">
-              <p>Ocurrió un problema al obtener el archivo de este material.</p>
+              <p>Revisa tu conexión o intenta de nuevo.</p>
               <button type="button" className="btn btn--ghost" onClick={retry}>
                 <RotateCcw size={15} aria-hidden="true" /> Reintentar
               </button>
             </EmptyState>
           </div>
         ) : (
-          <EmptyState icon={FileText} title="Sin contenido extraído todavía">
-            <p>Cuando se transcriba este material, su contenido aparecerá aquí.</p>
-          </EmptyState>
+          <EmptyState icon={FileText} title="Sin contenido transcrito todavía" />
         )}
       </section>
 

@@ -96,8 +96,8 @@ export function TopicDetailPage() {
         </div>
       ) : isError ? (
         <div className="panel" role="alert">
-          <EmptyState icon={AlertCircle} title="No se pudo cargar la guía de estudio">
-            <p>Ocurrió un problema al obtener el contenido de este tema.</p>
+          <EmptyState icon={AlertCircle} title="No se pudo cargar la guía">
+            <p>Revisa tu conexión o intenta de nuevo.</p>
             <button type="button" className="btn btn--ghost" onClick={retry}>
               <RotateCcw size={15} aria-hidden="true" /> Reintentar
             </button>
@@ -105,9 +105,7 @@ export function TopicDetailPage() {
         </div>
       ) : (
         <div className="panel">
-          <EmptyState icon={FileText} title="Este tema aún no tiene guía desarrollada">
-            <p>Cuando se transcriba el desarrollo de este tema, aparecerá aquí.</p>
-          </EmptyState>
+          <EmptyState icon={FileText} title="Sin guía desarrollada todavía" />
         </div>
       )}
     </div>

@@ -248,7 +248,7 @@ export function NotebooksPage() {
       <PageHeader
         eyebrow="Análisis · Material y enlaces"
         title="Material de estudio"
-        description="Repositorios y proyectos de GitHub de las materias esenciales, carpetas y archivos de Google Drive para ucabistas (con correo académico UCAB) y material de estudio registrado (cuadernos, temarios, extractos o apuntes)."
+        description="Repositorios en GitHub, Google Drive ucabista y material registrado."
       />
 
       <div className="tabs" role="tablist" aria-label="Secciones de material">
@@ -328,10 +328,10 @@ export function NotebooksPage() {
               onChange={(event) => updateFilterParam("q", event.target.value, "")}
               placeholder={
                 tab === "registrado"
-                  ? "Título, tema, docente…"
+                  ? "Ej. Álgebra, apuntes…"
                   : tab === "drive"
-                    ? "Carpeta, archivo, materia o tipo…"
-                    : "Materia, repositorio, etiqueta…"
+                    ? "Ej. Formato_IEEE, malla…"
+                    : "Ej. TEP_Proyecto, cálculo…"
               }
             />
           </div>
@@ -409,7 +409,7 @@ export function NotebooksPage() {
           {filteredDriveCount === 0 ? (
             <div className="panel">
               <EmptyState icon={Search} title="Ningún elemento de Drive coincide con los filtros">
-                <p>Prueba con otro término o limpia los filtros para ver toda la estructura.</p>
+                <p>Ajusta o limpia los filtros.</p>
                 {hasActiveFilters ? (
                   <button type="button" className="btn btn--ghost" onClick={resetFilters}>
                     <X size={15} aria-hidden="true" /> Limpiar filtros
@@ -492,8 +492,8 @@ export function NotebooksPage() {
               >
                 <p>
                   {recapData.notebooks.length === 0
-                    ? "Cuando se registre un cuaderno, temario, extracto o ejercicios, aparecerá aquí."
-                    : "Prueba con otro término o limpia los filtros para ver todo el registro."}
+                    ? "Aún no hay material registrado."
+                    : "Ajusta o limpia los filtros."}
                 </p>
                 {hasActiveFilters ? (
                   <button type="button" className="btn btn--ghost" onClick={resetFilters}>
@@ -533,8 +533,7 @@ export function NotebooksPage() {
             </span>
           </div>
           <p className="panel-note material-links__note">
-            Repositorios y carpetas del vault de GitHub vinculados a cada materia. Los
-            enlaces abren GitHub; el contenido no se copia a esta app.
+            Enlaces directos a repositorios externos en GitHub.
           </p>
           {filteredGithub.length === 0 ? (
             <div className="panel">
@@ -548,8 +547,8 @@ export function NotebooksPage() {
               >
                 <p>
                   {subjectsWithLinks.length === 0
-                    ? "Cuando se vinculen repositorios a las materias, aparecerán aquí."
-                    : "Prueba con otro término o limpia los filtros para ver todos los enlaces."}
+                    ? "Aún no hay enlaces vinculados."
+                    : "Ajusta o limpia los filtros."}
                 </p>
                 {hasActiveFilters ? (
                   <button type="button" className="btn btn--ghost" onClick={resetFilters}>
@@ -632,7 +631,7 @@ function NotebookRow({
           <Link to={`/material/${notebook.id}`}>{notebook.title}</Link>
         </h2>
         <p className="notebook-card__summary">
-          {notebook.summary ?? "Sin resumen personal todavía."}
+          {notebook.summary ?? "Sin resumen."}
         </p>
         <div className="badge-row">
           {subjects.length > 0 ? (

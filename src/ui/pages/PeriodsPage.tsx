@@ -172,7 +172,7 @@ export function PeriodsPage() {
       <PageHeader
         eyebrow="Periodos · Histórico académico UCAB"
         title="Periodos y histórico académico"
-        description="Recorrido por Ingeniería Informática en el orden en que se cursó (histórico no oficial), con el aporte, programa oficial y proyectos o enlaces de cada materia. Filtra por plan o tipo de periodo y expande cada bloque para guiarte."
+        description="Histórico no oficial en orden de cursada, con programa oficial, aporte y enlaces por materia."
       >
         <div className="badge-row">
           <Badge tone="neutral">
@@ -202,7 +202,7 @@ export function PeriodsPage() {
               type="search"
               value={query}
               onChange={(event) => updateFilterParam("q", event.target.value, "")}
-              placeholder="Materia, código o periodo…"
+              placeholder="Ej. Cálculo, INFO-01…"
             />
           </div>
         </div>
@@ -267,7 +267,7 @@ export function PeriodsPage() {
       {groups.length === 0 ? (
         <div className="panel">
           <EmptyState icon={Search} title="Ninguna materia coincide con los filtros">
-            <p>Prueba con otro término o limpia los filtros para ver todo el histórico.</p>
+            <p>Ajusta o limpia los filtros.</p>
             <button type="button" className="btn btn--ghost" onClick={resetFilters}>
               <X size={15} aria-hidden="true" /> Limpiar filtros
             </button>

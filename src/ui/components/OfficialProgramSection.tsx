@@ -201,11 +201,7 @@ function ProgramAvailable({
       {program.contentRef ? (
         <div className="program-block program-extract">
           <div className="program-extract__note">
-            <p>
-              Extracto transcrito o extraído del PDF oficial; puede conservar
-              artefactos de maquetación. Usa «Abrir PDF oficial» para consultar la
-              fuente fiel.
-            </p>
+            <p>Extracto del PDF oficial; para la versión fiel abre el PDF.</p>
           </div>
           {markdown ? (
             <MarkdownView source={markdown} />
@@ -213,8 +209,8 @@ function ProgramAvailable({
             <ContentSkeleton label="Cargando extracto del programa…" lines={6} />
           ) : (
             <div role="alert">
-              <EmptyState icon={AlertCircle} title="No se pudo cargar el extracto del programa">
-                <p>Ocurrió un problema al leer el extracto de este programa oficial.</p>
+              <EmptyState icon={AlertCircle} title="No se pudo cargar el extracto">
+                <p>Revisa tu conexión o intenta de nuevo.</p>
                 {onRetry ? (
                   <button type="button" className="btn btn--ghost" onClick={onRetry}>
                     <RotateCcw size={15} aria-hidden="true" /> Reintentar

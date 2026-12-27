@@ -67,7 +67,7 @@ export function OverviewPage() {
       <PageHeader
         eyebrow="Vistazo · Postmortem"
         title="Vistazo al postmortem"
-        description="Recorrido real por Ingeniería Informática (UCAB, Caracas) pensado como guía para cualquiera que quiera estudiar informática: programas oficiales, repositorios y proyectos de las materias esenciales, y Google Drive para ucabistas."
+        description="Guía de Ingeniería Informática (UCAB, Caracas): programas oficiales, repositorios en GitHub y Drive ucabista."
       />
 
       <section className="stat-grid stat-grid--six" aria-label="Resumen del postmortem">
@@ -136,11 +136,8 @@ export function OverviewPage() {
 
             {recapSubjects.length === 0 ? (
               <div className="panel">
-                <EmptyState icon={BookOpen} title="Aún no hay materias con temas o material">
-                  <p>
-                    Cuando agregues temas clave o material de estudio a una materia,
-                    aparecerá aquí con su avance real de análisis.
-                  </p>
+                <EmptyState icon={BookOpen} title="Sin materias en análisis">
+                  <p>Agrega temas o material a una materia para verlos aquí.</p>
                 </EmptyState>
               </div>
             ) : (

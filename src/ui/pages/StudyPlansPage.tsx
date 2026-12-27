@@ -32,7 +32,7 @@ export function StudyPlansPage() {
       <PageHeader
         eyebrow="Trayectoria · Planes de estudio"
         title="Planes de estudio cursados"
-        description="Ingeniería Informática UCAB: cuatro planes por los que pasó el estudiante entre 2019-2020 y 2026-2027, incluido el ajuste 2026 vigente en el semestre actual. Cada periodo de pregrado queda asociado al plan vigente y se contrasta con sus fuentes oficiales."
+        description="Planes cursados entre 2019-2020 y 2026-2027 (incluido el ajuste 2026) con sus fuentes oficiales."
       >
         <div className="badge-row">
           <Badge tone="blue">{plans.length} planes</Badge>

@@ -137,8 +137,7 @@ function SubjectDetailContent({ subject }: { subject: Subject }) {
                 <span className="section-count">{subject.topics.length}</span>
               </div>
               <p className="panel-note program-complement-note">
-                Temas derivados del material de estudio (cuaderno, temario o extracto);
-                complementan el programa oficial, no lo sustituyen.
+                Complementan el programa oficial; no lo sustituyen.
               </p>
               <ol className="topic-list">
                 {subject.topics.map((topic, index) => {
@@ -162,7 +161,7 @@ function SubjectDetailContent({ subject }: { subject: Subject }) {
                             className="text-link topic-item__link"
                           >
                             <FileText size={15} aria-hidden="true" />
-                            Abrir guía de estudio
+                            Abrir guía
                             <ArrowRight size={15} aria-hidden="true" />
                           </Link>
                         ) : null}
@@ -248,10 +247,7 @@ function SubjectDetailContent({ subject }: { subject: Subject }) {
 
             {notebooks.length === 0 && links.length === 0 && driveItems.length === 0 ? (
               <EmptyState icon={NotebookPen} title="Sin material vinculado">
-                <p>
-                  Cuando registres un cuaderno, temario, extracto, enlace de GitHub o de
-                  Google Drive con esta materia aparecerá aquí.
-                </p>
+                <p>Agrega cuadernos, enlaces o Drive para verlos aquí.</p>
               </EmptyState>
             ) : (
               <>

@@ -53,7 +53,7 @@ export function SettingsPage() {
       <PageHeader
         eyebrow="Ajustes · ucab-inf-postmortem"
         title="Datos y configuración"
-        description="Datos de identidad, procedencia del histórico académico no oficial y estado del dataset local de solo lectura. El histórico ya está depurado (solo materias cursadas y cerradas) e incluye el material de estudio registrado."
+        description="Identidad del proyecto, procedencia del histórico no oficial y exportación del dataset local."
       />
 
       <div className="settings-grid">
@@ -200,19 +200,19 @@ export function SettingsPage() {
         >
           {exportState === "done" ? (
             <>
-              <Check size={16} aria-hidden="true" /> Dataset exportado
+              <Check size={16} aria-hidden="true" /> Exportado
             </>
           ) : (
             <>
               <Download size={16} aria-hidden="true" />{" "}
-              {exportState === "exporting" ? "Exportando…" : "Exportar dataset JSON"}
+              {exportState === "exporting" ? "Exportando…" : "Exportar JSON"}
             </>
           )}
         </button>
         <p className="panel-note" role="status" aria-live="polite">
           {exportState === "done"
             ? "Descarga iniciada: ucab-inf-postmortem.json."
-            : "La exportación descarga el dataset validado tal como está cargado en la app."}
+            : "Descarga el dataset validado en formato JSON."}
         </p>
       </section>
 
