@@ -251,7 +251,7 @@ export function getNotebookTopics(data: RecapData, notebook: Notebook): TopicEnt
 // ---------- Periodos e histórico académico ----------
 
 export function getPeriodsInOrder(data: RecapData): AcademicPeriod[] {
-  return [...data.periods].sort(
+  return data.periods.toSorted(
     (a, b) => a.order - b.order || a.label.localeCompare(b.label, "es"),
   );
 }
@@ -277,9 +277,9 @@ export function getSubjectAcademicSummary(
 ): SubjectAcademicSummary {
   const attempts = getSubjectRecords(data, subjectId);
   const latestAttempt = attempts[attempts.length - 1];
-  const gradedAttempt = [...attempts]
-    .reverse()
-    .find((entry) => entry.record.grade !== undefined);
+  const gradedAttempt = attempts.findLast(
+    (entry) => entry.record.grade !== undefined,
+  );
 
   const isExtension =
     attempts.length > 0 &&

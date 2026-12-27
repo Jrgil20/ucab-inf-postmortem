@@ -41,18 +41,16 @@ export function OverviewPage() {
     (total, entry) => total + entry.links.length,
     0,
   );
-  const recapSubjects = getRecapSubjects(data)
-    .slice()
-    .sort((a, b) => {
-      const aActive = a.progress.topicsTotal + a.progress.activeNotebooks;
-      const bActive = b.progress.topicsTotal + b.progress.activeNotebooks;
-      if ((aActive > 0) !== (bActive > 0)) return bActive > 0 ? 1 : -1;
-      if (aActive !== bActive) return bActive - aActive;
-      if (a.progress.linksCount !== b.progress.linksCount) {
-        return b.progress.linksCount - a.progress.linksCount;
-      }
-      return a.subject.name.localeCompare(b.subject.name, "es");
-    });
+  const recapSubjects = getRecapSubjects(data).toSorted((a, b) => {
+    const aActive = a.progress.topicsTotal + a.progress.activeNotebooks;
+    const bActive = b.progress.topicsTotal + b.progress.activeNotebooks;
+    if ((aActive > 0) !== (bActive > 0)) return bActive > 0 ? 1 : -1;
+    if (aActive !== bActive) return bActive - aActive;
+    if (a.progress.linksCount !== b.progress.linksCount) {
+      return b.progress.linksCount - a.progress.linksCount;
+    }
+    return a.subject.name.localeCompare(b.subject.name, "es");
+  });
   const featuredRecapSubjects = recapSubjects.slice(0, 6);
 
   const periodCounts = getPeriodCounts(data);
