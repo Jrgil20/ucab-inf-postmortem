@@ -73,4 +73,4 @@ python scripts/build_programs.py
 - **Histórico, materias, enlaces e hitos:** edita `src/data/recap.json`.
 - **Carpetas y archivos de Drive:** edita `src/data/drive.ts`.
 - **Apuntes y guías en Markdown:** añade archivos en `src/data/content/` y enlázalos vía `contentRef`.
-- **Validación y exportación:** `pnpm test` comprueba todas las invariantes; en `/#/ajustes` puedes exportar el dataset validado en JSON.
+- **Validación y exportación:** `pnpm test` comprueba todas las invariantes; en `/#/acerca` puedes exportar el dataset validado en JSON.

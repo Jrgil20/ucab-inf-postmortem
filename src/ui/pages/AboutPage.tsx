@@ -1,12 +1,20 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, Database, Download, ShieldCheck } from "lucide-react";
+import {
+  Check,
+  Database,
+  Download,
+  ExternalLink,
+  MessageSquarePlus,
+  ShieldCheck,
+  Star,
+} from "lucide-react";
 import { getAvailableContentRefs, recapData } from "../../data/recap";
 import { APP_IDENTITY } from "../../domain/identity";
 import { getOverviewStats } from "../../domain/selectors";
 import { Badge } from "../components/Badge";
 import { PageHeader } from "../components/PageHeader";
 
-export function SettingsPage() {
+export function AboutPage() {
   const stats = getOverviewStats(recapData);
   const contentRefs = getAvailableContentRefs();
   const academicRecord = recapData.academicRecord;
@@ -51,10 +59,45 @@ export function SettingsPage() {
   return (
     <div className="page">
       <PageHeader
-        eyebrow="Ajustes · ucab-inf-postmortem"
-        title="Datos y configuración"
-        description="Identidad del proyecto, procedencia del histórico no oficial y exportación del dataset local."
+        eyebrow="Acerca · ucab-inf-postmortem"
+        title="Acerca del proyecto y datos"
+        description="Propósito de esta guía abierta, procedencia del histórico no oficial, repositorio en GitHub y exportación del dataset local."
       />
+
+      <section className="panel github-star-panel" aria-labelledby="repositorio-github">
+        <div className="section-head section-head--compact">
+          <div>
+            <p className="eyebrow">Código abierto</p>
+            <h2 id="repositorio-github">Repositorio en GitHub</h2>
+          </div>
+          <Badge tone="gold">{APP_IDENTITY.repoSlug}</Badge>
+        </div>
+        <p className="github-star-panel__copy">
+          Esta guía es un sitio estático de código abierto sin backend ni cuentas de usuario. Si te
+          resultó útil, deja una estrella en GitHub para darle visibilidad o abre un issue para
+          aportar programas faltantes y correcciones.
+        </p>
+        <div className="btn-row">
+          <a
+            href={APP_IDENTITY.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn--star"
+          >
+            <Star size={16} aria-hidden="true" /> Dar estrella en GitHub{" "}
+            <ExternalLink size={14} aria-hidden="true" />
+          </a>
+          <a
+            href={APP_IDENTITY.issuesUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn"
+          >
+            <MessageSquarePlus size={16} aria-hidden="true" /> Sugerir o reportar{" "}
+            <ExternalLink size={14} aria-hidden="true" />
+          </a>
+        </div>
+      </section>
 
       <div className="settings-grid">
         <section className="panel" aria-labelledby="identidad-programa">
@@ -85,6 +128,19 @@ export function SettingsPage() {
             <div>
               <dt>Propósito</dt>
               <dd>{APP_IDENTITY.scope}</dd>
+            </div>
+            <div>
+              <dt>Repositorio</dt>
+              <dd>
+                <a
+                  href={APP_IDENTITY.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-link"
+                >
+                  {APP_IDENTITY.repoSlug} <ExternalLink size={14} aria-hidden="true" />
+                </a>
+              </dd>
             </div>
             <div>
               <dt>programId</dt>

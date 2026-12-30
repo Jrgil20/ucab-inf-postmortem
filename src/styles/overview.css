@@ -138,3 +138,22 @@
   transform: translateX(2px);
   color: var(--blue);
 }
+
+.github-star-panel {
+  border-color: #e2c997;
+  background: linear-gradient(180deg, #fffdf8 0%, #fbf5e7 100%);
+}
+
+.github-star-panel__copy {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.github-star-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}

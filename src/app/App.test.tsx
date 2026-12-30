@@ -42,4 +42,21 @@ describe("skip link con HashRouter", () => {
     });
     expect(window.location.hash).toBe("#/periodos");
   });
+
+  it("redirige la ruta anterior /ajustes a /acerca y muestra el enlace para dar estrella en GitHub", async () => {
+    window.location.hash = "#/ajustes";
+    render(<App />);
+    await screen.findByRole("heading", {
+      level: 1,
+      name: /Acerca del proyecto y datos/i,
+    });
+    expect(window.location.hash).toBe("#/acerca");
+
+    const sidebarStar = screen.getByRole("link", { name: /^Estrella en GitHub$/i });
+    expect(sidebarStar.getAttribute("href")).toBe(
+      "https://github.com/Jrgil20/ucab-inf-postmortem",
+    );
+    expect(sidebarStar.getAttribute("rel")).toBe("noopener noreferrer");
+    expect(screen.getByRole("link", { name: /^Acerca$/i })).toBeTruthy();
+  });
 });

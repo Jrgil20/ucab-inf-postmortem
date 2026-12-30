@@ -27,8 +27,8 @@ const NotebookDetailPage = lazy(() =>
     default: module.NotebookDetailPage,
   })),
 );
-const SettingsPage = lazy(() =>
-  import("../ui/pages/SettingsPage").then((module) => ({ default: module.SettingsPage })),
+const AboutPage = lazy(() =>
+  import("../ui/pages/AboutPage").then((module) => ({ default: module.AboutPage })),
 );
 const NotFoundPage = lazy(() =>
   import("../ui/pages/NotFoundPage").then((module) => ({ default: module.NotFoundPage })),
@@ -43,6 +43,11 @@ function LegacyNotebookRedirect() {
 /** Redirige el índice antiguo /materias a /periodos. */
 function LegacySubjectsRedirect() {
   return <Navigate to="/periodos" replace />;
+}
+
+/** Redirige la ruta anterior /ajustes a /acerca. */
+function LegacySettingsRedirect() {
+  return <Navigate to="/acerca" replace />;
 }
 
 export function App() {
@@ -63,7 +68,8 @@ export function App() {
           <Route path="material/:notebookId" element={<NotebookDetailPage />} />
           <Route path="cuadernos" element={<LegacyNotebookRedirect />} />
           <Route path="cuadernos/:notebookId" element={<LegacyNotebookRedirect />} />
-          <Route path="ajustes" element={<SettingsPage />} />
+          <Route path="acerca" element={<AboutPage />} />
+          <Route path="ajustes" element={<LegacySettingsRedirect />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

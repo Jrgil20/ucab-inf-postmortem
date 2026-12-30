@@ -6,4 +6,7 @@ export const APP_IDENTITY = {
   program: "Ingeniería Informática",
   scope: "Postmortem académico",
   programId: "ucab-ing-informatica",
+  repoSlug: "Jrgil20/ucab-inf-postmortem",
+  repoUrl: "https://github.com/Jrgil20/ucab-inf-postmortem",
+  issuesUrl: "https://github.com/Jrgil20/ucab-inf-postmortem/issues",
 } as const;

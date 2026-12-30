@@ -2,13 +2,16 @@ import { Suspense, useEffect, type MouseEvent } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import {
   BookOpen,
+  ExternalLink,
   GraduationCap,
+  Info,
   LayoutDashboard,
   NotebookPen,
-  Settings,
+  Star,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
+import { APP_IDENTITY } from "../domain/identity";
 import { PageSkeleton } from "../ui/components/Skeleton";
 
 interface NavItem {
@@ -89,14 +92,34 @@ export function Layout() {
         </nav>
 
         <div className="sidebar__footer">
-          <NavLink to="/ajustes" className={navLinkClass}>
-            <Settings
+          <a
+            href={APP_IDENTITY.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="sidebar-star"
+          >
+            <Star
+              className="sidebar-star__icon"
+              size={16}
+              strokeWidth={1.9}
+              aria-hidden="true"
+            />
+            <span className="sidebar-star__label">Estrella en GitHub</span>
+            <ExternalLink
+              className="sidebar-star__external"
+              size={13}
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+          </a>
+          <NavLink to="/acerca" className={navLinkClass}>
+            <Info
               className="nav-link__icon"
               size={17}
               strokeWidth={1.75}
               aria-hidden="true"
             />
-            <span className="nav-link__label">Ajustes</span>
+            <span className="nav-link__label">Acerca</span>
           </NavLink>
         </div>
       </aside>

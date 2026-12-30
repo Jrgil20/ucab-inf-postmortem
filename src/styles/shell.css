@@ -148,12 +148,53 @@
 
 .sidebar__footer {
   margin-top: auto;
-  padding-top: 18px;
+  padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .sidebar__footer .nav-link {
   padding: 9px 12px;
+}
+
+.sidebar-star {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid rgba(228, 189, 118, 0.42);
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(196, 145, 58, 0.24), rgba(196, 145, 58, 0.08));
+  color: #fffdf8;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.sidebar-star:hover {
+  border-color: var(--gold-light);
+  background: linear-gradient(135deg, rgba(196, 145, 58, 0.36), rgba(196, 145, 58, 0.16));
+  transform: translateY(-1px);
+}
+
+.sidebar-star__icon {
+  flex: 0 0 auto;
+  color: var(--gold-light);
+}
+
+.sidebar-star__label {
+  min-width: 0;
+  flex: 1;
+}
+
+.sidebar-star__external {
+  flex: 0 0 auto;
+  opacity: 0.72;
 }
 
 .main {

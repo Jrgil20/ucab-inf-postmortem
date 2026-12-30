@@ -193,6 +193,18 @@
   background: #1d3557;
 }
 
+.btn--star {
+  border-color: #b78022;
+  background: var(--gold-soft);
+  color: #5b3b06;
+}
+
+.btn--star:hover:not(:disabled) {
+  border-color: var(--gold-dark);
+  background: #efd9ad;
+  color: #422a03;
+}
+
 .btn--ghost {
   background: transparent;
 }
@@ -201,6 +213,14 @@
   height: 32px;
   padding: 0 11px;
   font-size: 12px;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
 }
 
 .panel > .btn {

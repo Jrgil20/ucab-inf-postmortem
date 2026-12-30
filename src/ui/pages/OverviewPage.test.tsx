@@ -84,5 +84,12 @@ describe("OverviewPage", () => {
     expect(
       screen.getByRole("link", { name: /Recorrido por periodo/i }).getAttribute("href"),
     ).toBe("/periodos");
+
+    expect(screen.getByRole("heading", { name: /Apoya esta guía en GitHub/i })).toBeTruthy();
+    const starLink = screen.getByRole("link", { name: /Dar estrella en GitHub/i });
+    expect(starLink.getAttribute("href")).toBe(
+      "https://github.com/Jrgil20/ucab-inf-postmortem",
+    );
+    expect(starLink.getAttribute("rel")).toBe("noopener noreferrer");
   });
 });

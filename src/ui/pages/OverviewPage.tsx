@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight,
   BookOpen,
+  ExternalLink,
   FileCheck2,
   FolderGit2,
   GraduationCap,
@@ -9,10 +10,12 @@ import {
   History,
   Layers,
   NotebookPen,
+  Star,
 } from "lucide-react";
 import { allDriveItems } from "../../data/drive";
 import { programsData } from "../../data/programs";
 import { recapData } from "../../data/recap";
+import { APP_IDENTITY } from "../../domain/identity";
 import { getProgramCoverage } from "../../domain/programSelectors";
 import {
   getOverviewStats,
@@ -243,6 +246,31 @@ export function OverviewPage() {
                 </Link>
               </li>
             </ul>
+          </section>
+
+          <section className="panel github-star-panel" aria-labelledby="apoya-en-github">
+            <div className="section-head section-head--compact">
+              <div>
+                <p className="eyebrow">Código abierto</p>
+                <h2 id="apoya-en-github">Apoya esta guía en GitHub</h2>
+              </div>
+              <Star size={20} strokeWidth={1.85} aria-hidden="true" />
+            </div>
+            <p className="github-star-panel__copy">
+              Si este recorrido te ayudó a orientarte en la carrera, deja una estrella en el
+              repositorio para que más estudiantes lo encuentren.
+            </p>
+            <div className="github-star-panel__actions">
+              <a
+                href={APP_IDENTITY.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn--star"
+              >
+                <Star size={16} aria-hidden="true" /> Dar estrella en GitHub{" "}
+                <ExternalLink size={14} aria-hidden="true" />
+              </a>
+            </div>
           </section>
         </aside>
       </div>
